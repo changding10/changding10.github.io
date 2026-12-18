@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>01健康知識-4｜第三期｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:0 2px;font-size:1em;line-height:1;vertical-align:middle}
+.spk-ch{font-size:1.05em;margin-left:.3em}
+.spk-p{margin-right:.15em}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="index.html#s4">⬆ 回總覽</a>
+   <a href="https://drive.google.com/file/d/1Oehu1cgHl892UxIePgVmDDMq6MLc9iUi/view?usp=sharing" target="_blank" rel="noopener">📄 回到 PDF</a><span style="font-size:13px">（<a href="https://drive.google.com/file/d/1omPt78-FSDEVcuoFj17M0-k8M0AhrGhW/view?usp=sharing" target="_blank" rel="noopener">💻 電腦版</a>）</span>
+   <a href="https://youtu.be/aSEKIHN4TVM" target="_blank" rel="noopener">▶ YouTube 原片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器開啟」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">01健康知識-4｜第三期</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播到結尾</button></span>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s4e2.html">⏮ 上一期</a><span style="opacity:.4">下一期 ⏭</span>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="index.html#s4">⬆ 回總覽</a></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　01健康知識-4｜Ben Bikman × FoundMyFitness：胰島素阻抗與減重針（3期）（約110分）</p>
+
+<section class="cover">
+
+<div class="series">健康傳聲筒 × Dr. Ben Bikman　三集系列<span style="white-space:nowrap">｜第三期</span></div>
+<h1>打減肥針瘦了幾十斤，為何卻喪失生活樂趣？<br/>
+<span class="tsub">揭秘司美格魯肽「40%肌肉流失」與90天自然逆轉方案</span>
+</h1>
+<div class="meta">原影片：<a href="https://youtu.be/aSEKIHN4TVM" rel="noopener" target="_blank">https://youtu.be/aSEKIHN4TVM</a>（約 28 分鐘，2026-11-18 上傳）<br/>
+頻道：健康傳聲筒　<a href="https://www.youtube.com/channel/UCY6x2kxlikjhsDZhnXhYR3Q" rel="noopener" target="_blank">https://www.youtube.com/channel/UCY6x2kxlikjhsDZhnXhYR3Q</a>
+<br/>
+播放清單（常鼎頻道）：01健康知識　<a href="https://www.youtube.com/playlist?list=PLK84LjGS5Rdw" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLK84LjGS5Rdw</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於「健康傳聲筒」頻道；原始訪談屬於<a href="https://www.foundmyfitness.com/episodes/ben-bikman" rel="noopener" target="_blank">《FoundMyFitness》</a>與 Ben Bikman（本·比克曼）博士、Rhonda Patrick（朗達·帕特里克）博士。本文件僅供學習與分享，不收取任何費用。內容是健康知識，不能取代醫師診斷；正在用藥的人，請不要自行停藥或調整飲食；請帶著自己的血糖、血壓等數據，以及接下來打算怎麼吃的飲食計畫，和醫師討論，由醫師評估調整藥量，不必害怕和醫師討論。</div>
+<h2 id="summary">摘要</h2><div class="summary"><p>這一集是系列的最後一期，整理<a href="https://www.foundmyfitness.com/episodes/ben-bikman" rel="noopener" target="_blank">《FoundMyFitness》</a>訪談下半場 Ben Bikman 博士對減重針（司美格魯肽，GLP-1 類藥物）的看法。影片說，這類藥在人體並不是靠逼胰臟多分泌胰島素，而是用超過天然水準的劑量讓胃排空變慢、壓低食慾，副作用包括食物在胃裡滯留一天以上、全身麻醉時的反流風險；STEP 1 試驗中，減掉的體重約有 40% 是去脂體重；它也調低大腦的獎賞迴路，可能帶來快感缺失和情緒低落，停藥後體重容易反彈。影片也引用 1996 年《腸道》期刊的研究，說明有些肥胖者吃高碳水食物時的天然飽足激素反應較弱，並轉述 Bikman 的看法：若要用藥，應是三個月的微劑量「柺杖」，同時改變飲食、練肌肉。</p><p>後半段整理不靠藥物的 90 天做法：楊百翰大學 11 位新診斷二型糖尿病女性，90 天糖化血色素從 8.9% 降到 5.6%；影片整理出三條餐盤原則（控碳水、優先蛋白質、不怕天然脂肪）、一個啟動開關（明天早上改造早餐，或把空腹延到中午），以及四樣輔助工具（蘋果醋、鎂與小檗鹼、基礎營養素、苦味抑制甜食衝動），最後回顧三期重點。</p></div>
+<h2 id="kp">重點整理</h2><ol class="kp"><li id="kpi0"><b><a class="kpl" href="#kpH0">減重針怎麼作用，胃排空變慢的代價：</a></b>影片說，司美格魯肽在人體的主要作用不是逼胰臟多分泌胰島素，而是抑制升糖的胰高血糖素、讓胃排空變慢，並作用在大腦的食慾與獎賞中樞；高劑量讓食物在胃裡留 20 到 24 小時以上，可能出現打臭嗝、噁心、脹氣，全身麻醉前即使禁食也可能胃裡還有食物，增加反流與吸入性肺炎的風險，也可能影響口服藥物吸收。正在用藥的人，請不要自行停藥，請和醫師討論。</li><li id="kpi1"><b><a class="kpl" href="#kpH1">減掉的體重裡有相當一部分是去脂體重：</a></b>影片引用《新英格蘭醫學雜誌》STEP 1 試驗，說 DEXA 掃描的子族群平均減掉約 10.4 公斤脂肪、約 6.9 公斤瘦體重，瘦體重占近 40%，並說停藥後體重常反彈、增加的多是脂肪（影片把去脂體重說成肌肉與骨骼軟組織，論文的用詞與範圍較廣，見參考資料總整理）。</li><li id="kpi2"><b><a class="kpl" href="#kpH2">大腦獎賞迴路、情緒與微劑量「柺杖」：</a></b>影片說，高劑量藥物調低大腦的多巴胺獎賞反應，有些人連散步、打球、陪家人的樂趣都跟著下降（快感缺失），並引用大型資料說憂鬱與自殺意念的風險上升（影片沒有指出出處）。Bikman 的看法是不必全盤否定藥物，但應像 1996 年《腸道》研究所顯示的肥胖者飽足激素反應較弱，只用三個月的極小劑量當「柺杖」，同時改飲食、練肌肉，再拿掉。</li><li id="kpi3"><b><a class="kpl" href="#kpH3">90 天方案：三條餐盤鐵律：</a></b>影片說，楊百翰大學 11 位新診斷二型糖尿病的女性，不吃降糖藥，90 天糖化血色素從 8.9% 降到 5.6%（論文的做法是每天碳水低於 30 公克的生酮飲食，11 人、沒有對照組，見參考資料總整理）。影片整理成三條：控制碳水（少精緻澱粉、添加糖與含糖飲料）、優先吃蛋白質、不怕天然脂肪（全蛋、魚、肉）。糖尿病用藥者調整飲食前，請先和醫師討論。</li><li id="kpi4"><b><a class="kpl" href="#kpH4">明天早上改造早餐：</a></b>影片說，早上起床時胰島素最低，高碳水早餐會讓胰島素暴漲、之後血糖驟降、更餓；可以不餓就把空腹延到中午 12 點，或吃高蛋白、天然脂肪加低升糖蔬菜的早餐，晚餐後到睡前 4 小時不再進食。影片引用 PREDICT 1 與阿拉巴馬大學早期限時進食研究，數字與論文有出入（見參考資料總整理）。</li><li id="kpi5"><b><a class="kpl" href="#kpH5">四樣輔助工具與三部曲總結：</a></b>影片說，可考慮：碳水大餐前喝稀釋的蘋果醋（影片說可降餐後血糖與胰島素 20% 到 30%）、補足鎂與小檗鹼、基礎營養素（α-硫辛酸、魚油、維生素 D、鋅、B 族與茶氨酸），以及晚上想吃甜時含一點黑可可碎或無糖苦茶。這些是影片的說法；正在用藥的人，請先和醫師討論。最後回顧三期：看穿血糖假象、理解熱量與激素、對藥物保持清醒，並從改造早餐開始。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li><a href="#summary">摘要</a></li><li><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：減重針怎麼作用，胃排空變慢的代價</a><ul><li><a href="#ch0"><span class="tt">00:00</span>　引言：減重針風靡全球，為何瘦下來卻失去了生活樂趣？</a></li><li><a href="#ch1"><span class="tt">02:17</span>　司美格魯肽藥理真相：胃排空延遲 24 小時與全身麻醉反流風險</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：減掉的體重裡有相當一部分是去脂體重</a><ul><li><a href="#ch2"><span class="tt">06:30</span>　《新英格蘭醫學雜誌》數據：減掉的體重裡，約 40% 是去脂體重</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：大腦獎賞迴路、情緒與微劑量「柺杖」</a><ul><li><a href="#ch3"><span class="tt">09:07</span>　大腦獎賞迴路被調低：什麼是「快感缺失」與情緒低落風險？</a></li><li><a href="#ch4"><span class="tt">12:01</span>　1996 年《腸道》經典實驗：科學看待「微劑量臨時柺杖」用法</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH3">重點 4：90 天方案：三條餐盤鐵律</a><ul><li><a href="#ch5"><span class="tt">15:16</span>　不打針不吃藥！楊百翰大學 90 天把糖化血色素從 8.9% 降到 5.6%</a></li><li><a href="#ch6"><span class="tt">17:50</span>　90 天餐盤三鐵律：控碳水、重蛋白質、不怕天然脂肪</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH4">重點 5：明天早上改造早餐</a><ul><li><a href="#ch7"><span class="tt">20:26</span>　最關鍵的啟動開關：明早立刻改造早餐</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH5">重點 6：四樣輔助工具與三部曲總結</a><ul><li><a href="#ch8"><span class="tt">23:24</span>　4 樣輔助控糖工具：蘋果醋、鎂與小檗鹼、基礎營養素與苦味抑制法</a></li><li><a href="#ch9"><span class="tt">26:21</span>　三部曲總結：奪回身體、情緒與人生的掌控權</a></li></ul></li><li class="kpe"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿</h2>
+<p class="note">依影片語音轉成文字後整理成繁體中文，段首時間可點擊跳到影片該處。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<div class="kpb"><h2 class="kph" id="kpH0">重點 1：減重針怎麼作用，胃排空變慢的代價</h2><h3 class="chap" data-sec="1" data-start="1" id="ch0">引言：減重針風靡全球，為何瘦下來卻失去了生活樂趣？<button aria-label="從 00:01 開始播放" class="spk spk-ch" data-end="137" data-sec="1" data-start="1" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi0">↑ 回 重點</a></span></h3></div><p class="para" data-end="63" data-sec="1" data-start="1" id="p1"><button aria-label="從 00:01 開始播放" class="spk spk-p" data-end="63" data-start="1" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">00:00</button>在前兩期節目裡，我們從常規體檢中空腹血糖的假象出發，揭開了潛伏在現代人身體裡，十幾年之久的高胰島素冷戰，同時我們也懂得了如何透過抗阻力量，訓練擴建骨骼肌，這座吞吐80%餐後血糖的超級蓄水池，以及如何斬斷睡前夜宵，與皮質醇飆升的失眠時循環，今天這最後一期節目，我們要直面當下全球醫學界，資本市場乃至無數普通人最關心，也最具有爭議性的終極問題，既然管住嘴，邁開腿，戒掉高碳水夜宵，在現代社會裡顯得如此考驗人性，那麼近年來風靡矽谷，好萊塢乃至全球中產階級的減肥神藥，也就是以司美格魯肽商業名稱為Ozempic，為代表的GLP-1 受體促效劑，到底是不是人類徹底終結肥胖，與胰島素抵抗的救世主，為什麼很多人在打了這種針之後，確實在短短幾個月內瘦了幾十斤，不僅戒掉了甜食和垃圾食品。</p><p class="para" data-end="122" data-sec="1" data-start="63" id="p2"><button aria-label="從 01:03 開始播放" class="spk spk-p" data-end="122" data-start="63" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="63" title="跳到影片這個時間" type="button">01:03</button>連酒都不想喝了，可與此同時，卻有越來越多的人發現自己雖然瘦下來了，眼神裡的光卻消失了，甚至連散步，打球、打遊戲、陪伴家人的快樂都一併喪失了呢，如果化學捷徑背後隱藏著我們承受不起的生命代價，那麼作為一個普通的現代人，在不吃一粒藥不打一針的前提下，我們究竟該如何利用一套符合人類生理演化規律的極簡方案，在短短90天之內，把已經失控的血糖和胰島素抵抗徹底逆轉回健康狀態，今天這期節目，我們就把鏡頭對準這場正在全球上演的藥物狂歡與代謝自救，我不僅會為你深度剖析Ben Bikman博士與Rhonda Patrick博士<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">FoundMyFitness — Episode #104: “Dr. Ben Bikman: How To Reverse Insulin Resistance Through Diet, Exercise, &amp; Sleep” (2025, about 2 h 57 min)</span><span class="fzh">《FoundMyFitness》播客，主持人 Rhonda Patrick 博士，來賓 Ben Bikman 博士（楊百翰大學細胞生物學教授、代謝科學家）；本系列三集的原始訪談，YouTube 影片長約 2 小時 57 分，和健康傳聲筒說明欄寫的「近 3 小時」相符。有出入：這三集的影片和說明欄引用了不少研究（Kraft、白廳二期、ACCORD、梅奧診所神經醯胺、PREDICT 等），其中好幾項在原訪談逐字稿裡沒有出現，是健康傳聲筒另外補充的<br/>官網（含逐字稿）：<a href="https://www.foundmyfitness.com/episodes/ben-bikman" rel="noopener" target="_blank">https://www.foundmyfitness.com/episodes/ben-bikman</a><span class="tsgap"></span><a class="tosum" href="#r-fmf">👉 參考資料總整理</a></span></details>，在這場探討下半場中最犀利最敢言的藥理學交鋒，還會同步引入發表在新英格蘭醫學雜誌上的里程碑式臨床身體成分，掃描資料1996年《腸道》期刊的經典內分泌實驗。</p><p class="para" data-end="137" data-sec="1" data-start="122" id="p3"><button aria-label="從 02:02 開始播放" class="spk spk-p" data-end="137" data-start="122" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="122" title="跳到影片這個時間" type="button">02:02</button>大型真實世界精神疾病隊列研究，以及倫敦國王學院與阿拉巴馬大學的最新營養節律成果，為你奉上一份既有哲學深度，又能從明天早上立刻落地的終極行動指南。</p><h3 class="chap" data-sec="2" data-start="137" id="ch1">司美格魯肽藥理真相：胃排空延遲 24 小時與全身麻醉反流風險<button aria-label="從 02:17 開始播放" class="spk spk-ch" data-end="390" data-sec="2" data-start="137" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi0">↑ 回 重點</a></span></h3><p class="para" data-end="197" data-sec="2" data-start="137" id="p4"><button aria-label="從 02:17 開始播放" class="spk spk-p" data-end="197" data-start="137" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="137" title="跳到影片這個時間" type="button">02:17</button>首先讓我們把目光投向那支，正在改變全球醫藥商業版圖的減肥神針，如果你問身邊正在打司美格魯肽減肥的人，甚至去問很多臨床醫師，這種藥到底是怎麼起作用的，十個人裡可能有八個人會告訴你說，這是因為藥物刺激了胰臟分泌胰島素，降低了血糖，同時讓你覺得肚子飽了，然而在嚴謹的人體生理學面前，這個說法其實只說對了一半，Ben Bikman博士在訪談中，直接引用了多項針對人類的嚴格內分泌實驗指出，在嚙齒類動物身上，這類藥物確實會強行催出胰島β細胞分泌胰島素，但在真實的人類身體裡，單純生理或藥理劑量的GLP-1，本身並不會直接充當強行催促分泌胰島素的鞭子，它在血糖調節上真正幹的核心工作，是去抑制我們在第二期裡講過的那個搗亂分子，也就是胰島α細胞分泌的升糖激素，也就是胰高血糖素。</p><p class="para" data-end="260" data-sec="2" data-start="197" id="p5"><button aria-label="從 03:17 開始播放" class="spk spk-p" data-end="260" data-start="197" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="197" title="跳到影片這個時間" type="button">03:17</button>那麼既然它不是靠拼命壓榨胰島素來讓人變瘦的，那為什麼一針打下去，一個原本每天晚上都要點炸雞，喝奶茶吃薯片的重度美食愛好者，突然之間看見紅燒肉和蛋糕都覺得毫無興趣，甚至聞到油腥味都想吐呢，因為它真正動用重武器進行強行改造的，其實是人體的兩個核心部位，一個是你的胃腸道機械蠕動系統，另一個則是你大腦深處的攝食與獎賞中樞，我們先來看看你的胃腸道裡發生了什麼，在正常情況下，GLP-1其實是我們人類自己的小腸和結腸細胞，在接收到食物刺激後天然分泌的一種腸道激素，它的本質工作就像是腸道派往胃部和大腦的信使，溫和的告訴胃部，主人已經吃的差不多了，你可以把胃排空的速度稍微放慢一點，讓食物在腸道裡慢慢消化吸收，因為天然分泌的這種激素半衰期極短，通常在血液裡存活一兩分鐘就會被分解掉。</p><p class="para" data-end="322" data-sec="2" data-start="260" id="p6"><button aria-label="從 04:20 開始播放" class="spk spk-p" data-end="322" data-start="260" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="260" title="跳到影片這個時間" type="button">04:20</button>所以它只會帶來一兩個小時舒適的餐後飽腹感，絕不會讓你的胃徹底罷工，可是人工合成的藥物分子，為了實現一週只打一針的長效藥效，對分子結構進行了特殊的化學修飾，讓它能夠在人體內抵抗降解，持續轟炸整整七天，而且目前臨床上用於減重的常規劑量，比如每週2毫克以上，折算成注射單位高達25-30個單位，把人體內的激素訊號強度，推高到了遠超天然生理波動的超生理水平，在這種超生理劑量的全天候強力壓制下，胃部的排空和腸道的蠕動，幾乎被按下了慢放鍵甚至是暫停鍵，臨床觀察發現，許多注射了高劑量藥物的患者，吃進去的食物竟然會在胃裡滯留長達20個小時，甚至24個小時以上，這會帶來什麼後果，最輕的後果就是民間俗稱的臭嗝現象，因為食物在溫暖潮溼的胃裡泡了整整一天一夜都排不進小腸。</p><p class="para" data-end="390" data-sec="2" data-start="322" id="p7"><button aria-label="從 05:22 開始播放" class="spk spk-p" data-end="390" data-start="322" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="322" title="跳到影片這個時間" type="button">05:22</button>食物開始在胃裡發酵腐敗，患者會不停地打出帶有腐臭味的嗝，伴隨著持續的噁心與胃脹，而更嚴重的醫療隱患，已經引起了全球麻醉學界的高度警惕，在以往的外科手術常規裡，醫師只要讓患者在全麻手術前禁食12到24個小時，患者的胃就一定是空的，不會在麻醉插管時發生嘔吐窒息，但現在全球各地的醫院，頻繁遇到注射了這類減肥藥的患者，明明已經嚴格禁食了一整天，結果一上手術臺實施全身麻醉，胃裡依然裝滿了昨天還沒排空的食物殘渣，直接引發極其危險的反流與吸入性肺炎，不僅如此，因為胃排空的速度被極大的拖慢了，很多需要按時透過胃部進入小腸吸收的口服藥物，比如口服避孕藥或部分心血管藥物，在胃酸裡泡得太久，吸收率發生劇烈改變，甚至直接失效，更致命的是連你吃進去的優質蛋白質，維生素和礦物質，也因為腸道蠕動與消化吸收節律的全面紊亂，無法被身體高效的攝取利用。</p><div class="kpb"><h2 class="kph" id="kpH1">重點 2：減掉的體重裡有相當一部分是去脂體重</h2><h3 class="chap" data-sec="3" data-start="390" id="ch2">《新英格蘭醫學雜誌》數據：減掉的體重裡，約 40% 是去脂體重<button aria-label="從 06:30 開始播放" class="spk spk-ch" data-end="547" data-sec="3" data-start="390" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi1">↑ 回 重點</a></span></h3></div><p class="para" data-end="451" data-sec="3" data-start="390" id="p8"><button aria-label="從 06:30 開始播放" class="spk spk-p" data-end="451" data-start="390" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="390" title="跳到影片這個時間" type="button">06:30</button>這就直接引出了高劑量藥物減肥背後，第一個慘痛的身體代價，毀滅性的肌肉與瘦體重流失，我們在第二期節目裡剛剛講過，骨骼肌是我們人體消耗80%，餐後血糖的唯一超級蓄水池，是我們對抗胰島素抵抗，和衰老最寶貴的本錢，那麼靠打高肌量減肥針，瘦下來的那幾十斤肉，減掉的到底是不是純粹的肥肉呢，我們可以直接調取，發表在國際頂級醫學期刊，新英格蘭醫學雜誌上的，里程碑式臨床研究，也就是奠定了，司美格魯肽減肥神壇地位的，STEP 1 臨床試驗<sup class="call" id="fnc2">2</sup><details class="fn" data-n="2"><summary>註 2</summary><b>2.</b> <span class="fen">Wilding JPH, Batterham RL, Calanna S, et al. Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med. 2021;384(11):989-1002.</span><span class="fzh">〈過重或肥胖成人每週一次司美格魯肽〉（STEP 1 試驗），刊於《新英格蘭醫學雜誌》。1961 位非糖尿病成人，每週皮下注射 2.4 毫克司美格魯肽或安慰劑，共 68 週；平均體重變化 -14.9%（安慰劑 -2.4%）。DEXA 身體組成子研究的數字（脂肪約減 10.4 公斤、去脂體重約減 6.9 公斤，去脂占約 40%）出自試驗補充附錄與公開分析，本次沿用先前的核對紀錄，這次沒有重新打開附錄。影片沒有寫篇名，原訪談中 Bikman 只說「《新英格蘭醫學雜誌》幾年前一篇論文」，對應到 STEP 1 是本次推定。有出入：影片把「去脂體重」說成「肌肉與骨骼軟組織」，論文的去脂體重還包括水分、器官等，不等於肌肉；這是 140 人的子研究；正文並指出去脂體重占總體重的「比例」反而上升，影片沒有提<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/33567185/</a><span class="tsgap"></span><a class="tosum" href="#r-wilding2021">👉 參考資料總整理</a></span></details>，在這項納入了1900多名受試者，持續68週的大型試驗中，研究人員專門利用代表身體成分，測量金標準的雙能X光吸收儀，對其中一部分受試者減掉的體重，進行了精確的解剖分析，掃描出來的真實資料，給所有盲目樂觀的人潑了一盆刺骨的冷水。</p><p class="para" data-end="516" data-sec="3" data-start="451" id="p9"><button aria-label="從 07:31 開始播放" class="spk spk-p" data-end="516" data-start="451" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="451" title="跳到影片這個時間" type="button">07:31</button>受試者平均減掉了大約10.4公斤的脂肪，但與此同時，他們身上的瘦體重，包括寶貴的骨骼肌和器官組織，竟然也跟著暴跌了整整6.9公斤，你算算這個比例在減掉的所有體重裡面，竟然有接近40%減掉的根本不是肥肉，而是你身上最值錢的肌肉和骨骼軟組織，請你結合我們第二期講過的第一性原理思考一下，這意味著什麼，當你因為藥物導致的噁心，胃排空延遲和食慾喪失而處於半飢餓狀態時，你大幅砍掉了約40%的肌肉蓄水池，緊接著根據美國真實世界的醫療保險處方追蹤統計，有高達70%的注射者，會在使用藥物滿兩年之前，因為無法忍受長期的胃腸道副作用，或者無法承擔高昂的自費藥價而選擇停藥，當那70%的人一旦停藥，胃口重新恢復的時候，等待他們的是什麼，他們的體重迅速反彈回打針之前的水平，甚至比以前還要重。</p><p class="para" data-end="547" data-sec="3" data-start="516" id="p10"><button aria-label="從 08:36 開始播放" class="spk spk-p" data-end="547" data-start="516" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="516" title="跳到影片這個時間" type="button">08:36</button>但這還不是最可怕的，最可怕的是，他們當年打針時丟掉的那40%的肌肉，在缺乏高強度力量訓練的情況下，根本長不回來，而反彈長回來的那幾十斤肉，幾乎百分之百全都是純粹的脂肪，也就是說經歷了一輪打針減肥，在反彈的折騰之後，一個人的體重雖然回到了原點，但它體內的肌肉蓄水池已經被嚴重掏空，它的體脂率和胰島素抵抗程度，陷入了比打針之前還要絕望的多的深淵。</p><div class="kpb"><h2 class="kph" id="kpH2">重點 3：大腦獎賞迴路、情緒與微劑量「柺杖」</h2><h3 class="chap" data-sec="4" data-start="547" id="ch3">大腦獎賞迴路被調低：什麼是「快感缺失」與情緒低落風險？<button aria-label="從 09:07 開始播放" class="spk spk-ch" data-end="721" data-sec="4" data-start="547" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi2">↑ 回 重點</a></span></h3></div><p class="para" data-end="610" data-sec="4" data-start="547" id="p11"><button aria-label="從 09:07 開始播放" class="spk spk-p" data-end="610" data-start="547" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="547" title="跳到影片這個時間" type="button">09:07</button>如果說胃腸道癱瘓和40%的瘦體重，流失還只是肉體層面的折損，那麼高劑量藥物在大腦中樞神經系統裡引發的暗流，則直接觸及了人類之所以為人的哲學與精神底線，為什麼打完針之後，一個人會對甜食和垃圾食品徹底失去興趣，因為這類藥物能夠穿過血腦屏障，直接作用於大腦下丘腦的飽腹中樞，同時強烈干預大腦的中腦邊緣多巴胺獎賞迴路，在人類幾百萬年的演化史上，多巴胺並不是什麼罪惡的東西，它是大自然激勵我們去覓食，去探索世界，去戀愛，去創造，去運動，去和朋友歡聚的核心生命驅動力，當我們吃下一口美食，跑完五公里，打贏一場遊戲，或者和好友散步聊天的時候，大腦分泌的多巴胺會給我們帶來愉悅感和期待感，讓我們覺得活著是一件很有意思，很有奔頭的事情，然而大腦裡的這套多巴胺獎賞系統，是共用同一套底層線路的。</p><p class="para" data-end="671" data-sec="4" data-start="610" id="p12"><button aria-label="從 10:10 開始播放" class="spk spk-p" data-end="671" data-start="610" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="610" title="跳到影片這個時間" type="button">10:10</button>它並沒有一個單獨只管炸雞奶茶的開關，和另一個專門管人生樂趣的開關，當你為了走捷徑，用超生理高劑量的化學藥物，強行把大腦裡的多巴胺獎賞靈敏度，一刀切地調低時，一個令人毛骨悚然的副作用就出現了，醫學上稱之為快感缺失，在大量臨床隨訪與真實患者訪談中，越來越多的人反映，打針之後我確實不想吃薯片和冰淇淋了，我也確實不想喝酒了，可是不知道為什麼，以前那個每天傍晚，最喜歡和閨蜜在小區裡散步聊天的女孩，現在連門都懶得出，以前那個週末最喜歡和朋友去打匹克球，或者下班後開心的打兩局電子遊戲的男士，現在看著球拍和遊戲機只覺得索然無味，甚至有人發現自己連聽音樂，看電影親近伴侶的熱情都徹底熄滅了，正如Ben Bikman博士所感嘆的那樣，也許我們自以為用藥物換來的所謂飲食自制力，在某種程度上。</p><p class="para" data-end="721" data-sec="4" data-start="671" id="p13"><button aria-label="從 11:11 開始播放" class="spk spk-p" data-end="721" data-start="671" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="671" title="跳到影片這個時間" type="button">11:11</button>不過是用化學手段，熄滅了一個人對整個人生和生活本身的熱愛與渴望，這絕不是危言聳聽的哲學感慨，而是有著沉甸甸的流行病學大資料作為支撐的，在近期發表於《自然》子刊《科學報告》，以及多項跨國大型電子健康檔案隊列研究中，研究人員追蹤了數以萬計長期使用高劑量減重藥物的患者後，發現與未使用該類藥物的對照組相比，長期處於高劑量治療下的患者，被臨床確診為重度憂鬱症的風險竟然翻了整整三倍，而出現自殺意念與自殺相關行為的風險，更是翻了整整兩倍以上，在本身就有情緒困擾，或正在服用抗憂鬱藥物的人群中，這種極端精神不良事件的報告率，甚至高出四倍有餘。</p><h3 class="chap" data-sec="5" data-start="721" id="ch4">1996 年《腸道》經典實驗：科學看待「微劑量臨時柺杖」用法<button aria-label="從 12:01 開始播放" class="spk spk-ch" data-end="916" data-sec="5" data-start="721" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi2">↑ 回 重點</a></span></h3><p class="para" data-end="782" data-sec="5" data-start="721" id="p14"><button aria-label="從 12:01 開始播放" class="spk spk-p" data-end="782" data-start="721" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="721" title="跳到影片這個時間" type="button">12:01</button>那麼面對這樣一把鋒利無比，卻又暗藏反噬的雙刃劍，我們是不是就應該把這類藥物，徹底一棍子打死呢，恰恰相反，在這裡我們更能看出一位，頂尖科學家的客觀與智慧，Ben Bikman博士明確表示，他並不是盲目反對這類藥物，而是反對現在這種為了追求快速掉秤，而濫用高劑量，甚至鼓吹終身打針的商業醫療模式，為了找到這類藥物真正合理的使用場景，他翻出了1996年發表在，《腸道》期刊上<sup class="call" id="fnc3">3</sup><details class="fn" data-n="3"><summary>註 3</summary><b>3.</b> <span class="fen">Ranganath LR, Beety JM, Morgan LM, et al. Attenuated GLP-1 secretion in obesity: cause or consequence? Gut. 1996;38(6):916-9.</span><span class="fzh">〈肥胖者的 GLP-1 分泌減弱：是原因還是結果？〉，英國薩里大學團隊，刊於《腸道》。6 位瘦與 6 位肥胖的女性，口服碳水後，肥胖者 GLP-1 分泌明顯較弱；口服脂肪餐則沒有差別。原訪談中 Bikman 說這篇在 1996 年《腸道》，沒說篇名，對應是本次依題目推定。有出入：論文比較的是「碳水餐」與「脂肪餐」，沒有測高蛋白餐，影片說「高脂高蛋白」多了蛋白質；另外只有 12 位女性<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/8984033/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/8984033/</a><span class="tsgap"></span><a class="tosum" href="#r-ranganath1996">👉 參考資料總整理</a></span></details>的，一項被學術界遺忘已久的經典實驗，在這項實驗裡，科學家找來了兩組人，一組是身材苗條的健康人，另一組是重度肥胖者，首先，科學家給這兩組人吃了一頓高脂肪高蛋白的飯菜，然後抽血檢測他們腸道天然分泌GLP-1的反應，結果發現不管是胖子還是瘦子，吃完高脂高蛋白餐後，體內的飽腹激素反應曲線幾乎是一模一樣的。</p><p class="para" data-end="842" data-sec="5" data-start="782" id="p15"><button aria-label="從 13:02 開始播放" class="spk spk-p" data-end="842" data-start="782" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="782" title="跳到影片這個時間" type="button">13:02</button>這說明肥胖者對天然脂肪和蛋白質的飽腹感知系統並沒有壞掉，但是，當科學家給這兩組人換上一頓高碳水化合物的飯菜時，驚人的一幕出現了，身材苗條的那族人，吃完高碳水之後，體內迅速掀起了一波巨大的天然飽腹激素浪潮，提醒他們趕緊放下筷子，而那群肥胖受試者，在吃下同樣一大盤高碳水食物之後，他們體內的天然飽腹激素曲線，竟然像一條死水一樣毫無波瀾，完全沒有產生任何有統計學意義的上升，這項1996年的經典研究，揭示了一個極具同情心的生理真相，為什麼現實生活中有些人吃起紅燒肉和雞蛋來很容易飽，可一旦面對面條，米飯，麵包，薯片和甜點就徹底停不下來，吃完一碗還想要第二碗，第三碗，因為這部分人的腸道在面對高碳水化合物時，天生或者後天喪失了分泌天然飽腹激素的剎車訊號。</p><p class="para" data-end="904" data-sec="5" data-start="842" id="p16"><button aria-label="從 14:02 開始播放" class="spk spk-p" data-end="904" data-start="842" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="842" title="跳到影片這個時間" type="button">14:02</button>對於他們來說，戒掉精緻碳水之所以比登天還難，是因為他們的大腦真的沒有收到吃飽的指令，因此如果真的要在臨床上使用這類藥物，最科學、最人道、也最安全的做法，絕對不是一上來就給患者打每週2毫克，5毫克的高劑量去強行癱瘓他的胃，剝奪他的多巴胺，而是採用微劑量行為矯正法，也就是僅僅使用常規劑量1／10甚至1／20的極微劑量，比如每週0.05毫克到0.1毫克，並且明確告訴患者，這支微劑量的藥絕對不是用來替你減肥的，而是給你配的一副為期三個月的零食柺杖，在這短短三個月裡，微劑量的藥物剛好能幫你補上吃碳水時，缺失的那一丁點剎車訊號，讓你在面對晚上的垃圾食品和精緻碳水時，不再痛苦掙扎，而你要趁著這寶貴的三個月窗口期，徹底重構你的高蛋白低碳水飲食習慣，同時去把肌肉練起來，等三個月期滿。</p><p class="para" data-end="916" data-sec="5" data-start="904" id="p17"><button aria-label="從 15:04 開始播放" class="spk spk-p" data-end="916" data-start="904" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="904" title="跳到影片這個時間" type="button">15:04</button>當你自己的肌肉蓄水池建好了，健康的飲食習慣養成了，就乾脆利落的扔掉這根柺杖，靠自己健康的身體終身走下去，聽到這裡。</p><div class="kpb"><h2 class="kph" id="kpH3">重點 4：90 天方案：三條餐盤鐵律</h2><h3 class="chap" data-sec="6" data-start="916" id="ch5">不打針不吃藥！楊百翰大學 90 天把糖化血色素從 8.9% 降到 5.6%<button aria-label="從 15:16 開始播放" class="spk spk-ch" data-end="1070" data-sec="6" data-start="916" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi3">↑ 回 重點</a></span></h3></div><p class="para" data-end="977" data-sec="6" data-start="916" id="p18"><button aria-label="從 15:16 開始播放" class="spk spk-p" data-end="977" data-start="916" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="916" title="跳到影片這個時間" type="button">15:16</button>相信絕大多數並沒有重度碳水成癮，也不想去冒憂鬱與掉肌肉風險的普通朋友都會問，既然藥物最多隻是一根有代價的零食柺杖，那麼如果我們完全不靠打針吃藥，僅僅依靠自然的生活方式重塑，究竟能不能靠自己的力量，把已經出現的胰島素抵抗，甚至已經確診的二型糖尿病徹底逆轉過來，如果能，到底需要多長時間，對於這個問題，我可以直接給你一個，擲地有聲的肯定回答，完全可以，而且見效的速度比你想像的還要快得多，只需要整整90天，在楊百翰大學與猶他州當地臨床診所<sup class="call" id="fnc4">4</sup><details class="fn" data-n="4"><summary>註 4</summary><b>4.</b> <span class="fen">Walton CM, Perry K, Hart RH, Berry SL, Bikman BT. Improvement in glycemic and lipid profiles in type 2 diabetics with a 90-day ketogenic diet. J Diabetes Res. 2019;2019:8681959.</span><span class="fzh">〈90 天生酮飲食改善二型糖尿病患者的血糖與血脂〉，楊百翰大學與猶他州診所，Bikman 為作者之一，刊於《糖尿病研究期刊》。11 位剛確診二型糖尿病的 18 到 45 歲女性（BMI 約 36），糖化血色素 8.9%，限制每天碳水低於 30 公克共 90 天；糖化血色素降到 5.6%，體重由約 85.7 公斤降到 76.7 公斤，血壓、三酸甘油酯與三酸甘油酯／高密度脂蛋白比值都改善，低密度脂蛋白膽固醇沒有顯著變化，和影片說的 8.9% 到 5.6% 相符。有出入：影片說是「低碳水高蛋白飲食」，論文是每天碳水低於 30 公克的生酮飲食；這是 11 人、沒有對照組的臨床個案整理（作者也稱 clinical cases），不能直接說每個人 90 天都能逆轉；論文也列出作者持有相關事業的利益聲明<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/31485454/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31485454/</a><span class="tsgap"></span><a class="tosum" href="#r-walton2019">👉 參考資料總整理</a></span></details>聯合開展，並公開發表的一項真實臨床干預報告中，研究團隊招募了11名，剛剛被醫院確診為二型糖尿病的女性患者，在剛進入研究的時候，這11名患者的平均糖化血色素高達8.9%，稍微懂一點醫學常識的朋友都知道，糖化血色素只要超過6.5%。</p><p class="para" data-end="1030" data-sec="6" data-start="977" id="p19"><button aria-label="從 16:17 開始播放" class="spk spk-p" data-end="1030" data-start="977" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="977" title="跳到影片這個時間" type="button">16:17</button>就已經是板上釘釘的糖尿病了，8.9%意味著他們體內的血糖，已經常年處於極其危險的失控狀態，當時參與合作的臨床醫師，給了這些患者兩個選擇，第一個選擇，是按照傳統慣例，現在就拿著二甲雙胍等降糖藥的處方，走出診室，開始漫長的服藥生涯，第二個選擇，是暫時不吃一粒藥，不打一針胰島素，而是跟著營養與代謝團隊，嚴格執行一套極簡的生活方式，重塑方案，為期90天，結果當90天期滿，所有患者再次回到醫院抽血化驗的時候，化驗單上的資料創造了奇蹟，這11名患者，在沒有服用任何降糖藥物的情況下，他們的平均糖化血色素，竟然從剛入組時的8.9%，一路斷崖式下降到了5.6%，5.6%是什麼概念？</p><p class="para" data-end="1070" data-sec="6" data-start="1030" id="p20"><button aria-label="從 17:10 開始播放" class="spk spk-p" data-end="1070" data-start="1030" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1030" title="跳到影片這個時間" type="button">17:10</button>不僅徹底摘掉了2型糖尿病的帽子，甚至連糖尿病前期的警戒線5.7%都退到了後面，完全恢復到了健康人的正常生理水平，那麼在這神奇的90天裡，科學家和營養師到底讓他們做了什麼？是不是給了他們一套普通人根本無法堅持的魔鬼訓練營方案？恰恰相反，這套能夠在90天內逆轉重度胰島素抵抗與糖尿病的黃金方案，總結起來只有三條核心飲食鐵律，一個進食時間窗開關，以及四樣平時觸手可及的天然輔助工具，接下來我就把這套價值千斤的90天實操方案一步步拆解給你聽。</p><h3 class="chap" data-sec="7" data-start="1070" id="ch6">90 天餐盤三鐵律：控碳水、重蛋白質、不怕天然脂肪<button aria-label="從 17:50 開始播放" class="spk spk-ch" data-end="1226" data-sec="7" data-start="1070" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi3">↑ 回 重點</a></span></h3><p class="para" data-end="1138" data-sec="7" data-start="1070" id="p21"><button aria-label="從 17:50 開始播放" class="spk spk-p" data-end="1138" data-start="1070" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1070" title="跳到影片這個時間" type="button">17:50</button>首先是重塑日常餐盤的三條核心鐵律，第一條叫做控制碳水，第二條叫做優先保證蛋白質，第三條叫做不要恐懼天然脂肪，什麼叫做控制碳水，它的核心不是讓你去算每一克食物的卡路里，而是砍掉那些會引發血糖與胰島素海嘯的精緻澱粉，白米白麵，添加糖以及一切可以喝下去的液體糖分，包括鮮榨甜果汁，含糖飲料和加糖奶茶，即使是吃天然水果和蔬菜，也要懂得區分升糖負荷，像漿果類的藍莓、草莓，以及綠葉蔬菜，十字花科的紫甘藍，青花菜，西芹，你可以放心吃，而像熟透的香蕉，鳳梨，芒果，這類高糖熱帶水果，在逆轉期，則要嚴格控制，如果你本身在進行高強度的抗阻力量訓練，需要補充像藜麥，馬鈴薯，這類天然全食物碳水，也一定要把它們精準的安排在力量訓練的前後窗口期，讓剛剛收縮完，大門敞開的肌肉，蓄水池，直接把它們吞掉，什麼叫做優先保證蛋白質。</p><p class="para" data-end="1199" data-sec="7" data-start="1138" id="p22"><button aria-label="從 18:58 開始播放" class="spk spk-p" data-end="1199" data-start="1138" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1138" title="跳到影片這個時間" type="button">18:58</button>並且不要恐懼天然脂肪，在現實生活中，很多人為了追求所謂的清淡健康，對任何天然的動物脂肪和蛋黃畏之如虎，然而，現代營養學研究，早就已經為天然食物中的脂肪和蛋黃證明了，在自然界的真實食物裡，優質的蛋白質往往是和天然脂肪伴生在一起的，比如伊利諾伊大學運動營養學團隊<sup class="call" id="fnc5">5</sup><details class="fn" data-n="5"><summary>註 5</summary><b>5.</b> <span class="fen">van Vliet S, Shy EL, Abou Sawan S, et al. Consumption of whole eggs promotes greater stimulation of postexercise muscle protein synthesis than consumption of isonitrogenous amounts of egg whites in young men. Am J Clin Nutr. 2017;106(6):1401-12.</span><span class="fzh">〈年輕男性運動後吃全蛋，比吃等氮量的蛋白更能促進肌肉蛋白合成〉，伊利諾伊大學 Burd 團隊，刊於《美國臨床營養學雜誌》。10 位有阻力訓練經驗的年輕男性，運動後吃全蛋（18 公克蛋白、17 公克脂肪）或純蛋白（18 公克蛋白）；全蛋組的肌原纖維蛋白合成反應較大（P=0.04），方向和影片相符。有出入：摘要沒有寫「40% 以上」這個數字，本次未核對到；樣本只有 10 位年輕男性。原訪談 Bikman 只說「蛋白質加脂肪的合成作用比只吃蛋白高」，沒有講數字<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/28978542/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28978542/</a><span class="tsgap"></span><a class="tosum" href="#r-vanvliet2017">👉 參考資料總整理</a></span></details>，發表在美國《臨床營養學》雜誌上的經典同位素示蹤實驗就明確證實，在力量訓練之後，攝入完整全蛋的受試者，儘管吃進去的蛋白質克數，與只吃純蛋清的人完全一樣，但全蛋組肌肉蛋白質的合成效率，竟然比純蛋清組顯著高出了40%以上，因為蛋黃中富含的天然磷脂、膽固醇，脂溶性維生素以及微量元素，恰恰是修復細胞膜，合成雄激素，以及活化肌肉生長訊號，不可或缺的黃金搭檔，更重要的是，在三大宏量營養素裡面，碳水化合物會強烈刺激胰島素。</p><p class="para" data-end="1226" data-sec="7" data-start="1199" id="p23"><button aria-label="從 19:59 開始播放" class="spk spk-p" data-end="1226" data-start="1199" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1199" title="跳到影片這個時間" type="button">19:59</button>蛋白質只會引起溫和的胰島素，與胰高血糖素同步平衡分泌，而純粹的天然膳食脂肪，對胰島素的刺激幾乎為零，當你每餐優先吃夠足量的優質蛋白質，比如雞胸肉、牛腿肉、魚蝦、雞蛋、黑豆、納豆等，並搭配適量的天然好脂肪和膳食纖維時，你不僅能獲得持久的飽腹感，還能讓餐後胰島素曲線保持在平穩的低位。</p><div class="kpb"><h2 class="kph" id="kpH4">重點 5：明天早上改造早餐</h2><h3 class="chap" data-sec="8" data-start="1226" id="ch7">最關鍵的啟動開關：明早立刻改造早餐<button aria-label="從 20:26 開始播放" class="spk spk-ch" data-end="1404" data-sec="8" data-start="1226" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi4">↑ 回 重點</a></span></h3></div><p class="para" data-end="1285" data-sec="8" data-start="1226" id="p24"><button aria-label="從 20:26 開始播放" class="spk spk-p" data-end="1285" data-start="1226" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1226" title="跳到影片這個時間" type="button">20:26</button>掌握了怎麼吃之後，緊接著就是這套90天方案裡，最能起到四兩撥千斤效果的那個啟動開關，如果從明天早上醒來開始，你只能改變生活中的一件小事，你應該改哪一件，Ben Bikman博士給出的答案極其乾脆利落，從明天早上開始，立刻徹底改造你的早餐，請你順著人體的晝夜節律想一想，當你經過了一整晚8個小時的睡眠和進食之後，到了早上醒來的時候，你體內原本高企的胰島素終於慢慢降到了全天的最低谷，你的身體好不容易從燃燒糖分的模式，切換到了燃燒自身脂肪和酮體的模式，你細胞的胰島素敏感性正在經歷最寶貴的自我修復，然而，在這個極其關鍵的清晨窗口，如果按照傳統早餐習慣，你一醒來就吃下白粥、油條、包子、甜麵包或者含糖豆漿，會發生什麼，不僅你剛剛開啟的脂肪燃燒模式，在瞬間被一棒子打死，更糟糕的是。</p><p class="para" data-end="1345" data-sec="8" data-start="1285" id="p25"><button aria-label="從 21:25 開始播放" class="spk spk-p" data-end="1345" data-start="1285" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1285" title="跳到影片這個時間" type="button">21:25</button>因為清晨醒來時，人體的皮質醇處於生理性的晨峰狀態，這時候塞進去的高碳水化合物，會引發比中午和晚上劇烈的多的胰島素暴漲，這不僅僅是理論，由英國倫敦國王學院薩拉·貝里教授領銜，聯合哈佛大學與麻省總醫院團隊，發表在頂級期刊，自然代謝上的大型營養學專案，也就是著名的PREDICT 1 研究<sup class="call" id="fnc6">6</sup><details class="fn" data-n="6"><summary>註 6</summary><b>6.</b> <span class="fen">Wyatt P, Berry SE, Finlayson G, et al. Postprandial glycaemic dips predict appetite and energy intake in healthy individuals. Nat Metab. 2021;3(4):523-9.</span><span class="fzh">〈餐後血糖低谷可預測健康人的食慾與熱量攝取〉（PREDICT 1 研究），Zoe 團隊（作者單位含倫敦國王學院），刊於《自然·代謝》（有更正聲明）。1070 位英美受試者，餐後 2 到 3 小時的血糖「低谷」，比血糖高峰更能預測飢餓感和之後的熱量攝取。有出入：這是相關性分析，摘要沒有寫「高碳水早餐讓全天多吃 300 多千卡」，這個數字本次找不到；也不能證明因果。原訪談逐字稿沒有提到這項，是健康傳聲筒補充的資料<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/33846643/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/33846643/</a><span class="tsgap"></span><a class="tosum" href="#r-wyatt2021">👉 參考資料總整理</a></span></details>，透過對1000多名受試者連續佩戴動態血糖儀，並追蹤超過7萬頓真實餐食後，得出了一個鐵律，那些在早餐吃下高碳水食物的人，不僅上午會出現劇烈的血糖驟降，而且相比於早餐血糖平穩的人，他們在兩三個小時後會爆發強烈的飢餓感，導致午餐不僅提前進食，而且全天24小時會不知不覺多吃進去，整整300多千卡的額外熱量，所以從明天早上開始，面對早餐，你有兩個最頂級的科學選擇，第一個選擇，如果你早上醒來根本不覺得餓。</p><p class="para" data-end="1404" data-sec="8" data-start="1345" id="p26"><button aria-label="從 22:25 開始播放" class="spk spk-p" data-end="1404" data-start="1345" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1345" title="跳到影片這個時間" type="button">22:25</button>你可以直接採用間歇性斷食策略，跳過早餐，或者只喝一杯不含糖的黑咖啡，清茶或者馬黛茶，把你昨晚開始的空腹低胰島素，燃脂窗口，一路順延到中午12點吃午餐，第二個選擇，如果你早上有訓練安排，或者習慣了吃一頓紮實的早餐，這也是阿拉巴馬大學，考特尼·彼得森教授團隊<sup class="call" id="fnc7">7</sup><details class="fn" data-n="7"><summary>註 7</summary><b>7.</b> <span class="fen">Sutton EF, Beyl R, Early KS, et al. Early time-restricted feeding improves insulin sensitivity, blood pressure, and oxidative stress even without weight loss in men with prediabetes. Cell Metab. 2018;27(6):1212-1221.e3.</span><span class="fzh">〈早期限時進食在沒有減重時也能改善糖尿病前期男性的胰島素敏感性、血壓與氧化壓力〉，路易斯安那州立大學與阿拉巴馬大學伯明罕分校 Peterson（彼得森）團隊，刊於《細胞代謝》。糖尿病前期的男性，隨機分到早期限時進食（6 小時進食窗，晚餐在下午 3 點前）或 12 小時進食窗，各 5 週後交叉；早期限時進食改善胰島素敏感性、β 細胞反應、血壓、氧化壓力和食慾。影片沒有寫篇名，這是本次依「阿拉巴馬大學早期限時進食」推定的論文，作者單位本次未逐一核對。有出入：摘要沒有寫「高碳水早餐全天多吃 300 多千卡」；這是小型研究<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/29754952/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/29754952/</a><span class="tsgap"></span><a class="tosum" href="#r-sutton2018">👉 參考資料總整理</a></span></details>，在細胞代謝期刊上，透過早期限時進食臨床試驗，所極力推崇的模式，那麼請你務必把早餐打造成，一頓高蛋白富含天然脂肪，搭配低升糖蔬菜，與低升糖粗糧的穩糖早餐，比如先喝一杯富含膳食纖維，與植物營養素的西芹蔬菜汁，再吃足量的雞胸肉，雞蛋搭配藜麥與少量天然發酵調味品，把一天的熱量和營養重心，放在白天代謝最旺盛的早午餐時段，而在傍晚晚餐之後徹底關上嘴巴，絕不在睡前4小時內觸碰任何零食。</p><div class="kpb"><h2 class="kph" id="kpH5">重點 6：四樣輔助工具與三部曲總結</h2><h3 class="chap" data-sec="9" data-start="1404" id="ch8">4 樣輔助控糖工具：蘋果醋、鎂與小檗鹼、基礎營養素與苦味抑制法<button aria-label="從 23:24 開始播放" class="spk spk-ch" data-end="1581" data-sec="9" data-start="1404" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi5">↑ 回 重點</a></span></h3></div><p class="para" data-end="1468" data-sec="9" data-start="1404" id="p27"><button aria-label="從 23:24 開始播放" class="spk spk-p" data-end="1468" data-start="1404" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1404" title="跳到影片這個時間" type="button">23:24</button>最後在這套90天生活方式重塑的基礎上，如果你還想給自己的胰島素敏感性，再裝上4個天然的渦輪增壓器，在這場深度探討中，兩位科學家共同梳理出了，目前經過嚴格人體臨床試驗驗證，真正能夠有效輔助降低血糖與胰島素的，四樣天然補劑與食物工具，第一樣也是最便宜，家家戶戶廚房裡都有，被臨床試驗證據反覆確認的天然神器，就是蘋果醋，或者富含乙酸的天然釀造醋，為什麼在吃含有碳水化合物的大餐之前，用一大杯水稀釋一到兩勺蘋果醋喝下去，就能讓餐後血糖和胰島素峰值下降20%到30%，因為蘋果醋裡的核心活性成分，乙酸在進入人體後具有雙重藥力作用，在肝臟端，乙酸能直接抑制肝臟內部的糖異生作用，不讓肝臟亂放糖，而在骨骼肌端，乙酸竟然能直接活化我們在第二期裡，講過的那個能量感受器AMPK。</p><p class="para" data-end="1530" data-sec="9" data-start="1468" id="p28"><button aria-label="從 24:28 開始播放" class="spk spk-p" data-end="1530" data-start="1468" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1468" title="跳到影片這個時間" type="button">24:28</button>促進肌肉細胞內部的4號葡萄糖轉運蛋白，向細胞膜表面移位，當肌肉敞開大門，把餐後血糖迅速吸走，同樣在餐後立刻進行10到15分鐘的快走，或輕度身體活動，也能起到完全相同的協同降糖效果，第二樣天然工具是礦物質鎂，以及天然植物提取物小檗鹼，也就是黃連素的核心成分，鎂離子是人體細胞內超過300種，酶促反應的必需輔因子，其中就包括胰島素受體的，酪氨酸激酶磷酸化過程，補足鎂元素能直接潤滑生鏽的，胰島素受體鎖孔，而小檗鹼則在多項與一線降糖藥，二甲雙胍頭對頭對比的臨床試驗中，展現出了毫不遜色的活化AMPK通路，改善腸道菌群並降低空腹血糖與血脂的能力，第三樣天然工具，則是兼具水溶性與脂溶性的強效抗氧化劑α-硫辛酸，以及能夠直接改善細胞膜流動性的高純度。</p><p class="para" data-end="1581" data-sec="9" data-start="1530" id="p29"><button aria-label="從 25:30 開始播放" class="spk spk-p" data-end="1581" data-start="1530" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1530" title="跳到影片這個時間" type="button">25:30</button>深海魚油與維生素D、鋅、B族維生素及茶氨酸等基礎營養矩陣，它們能夠協同清除粒線體內部的氧化壓力與自由基，減少神經醯胺對胰島素訊號鏈條的破壞，並在夜間幫你平復交感神經，壓低皮質醇，守住深度睡眠的防線，第四樣小竅門，則是利用味覺神經的反射機制，當你在晚上七八點鐘吃完晚飯，卻依然在九點十點鐘感到大腦深處，泛起對甜食的渴望時，除了喝一杯溫水稀釋的蘋果醋之外，你還可以含一點帶有天然苦味或酸澀味的食物，比如純黑巧克力的可可碎或無糖苦味茶，因為舌頭上的苦味受體一旦被活化，會透過迷走神經，直接向大腦下丘腦傳送抑制訊號，在幾分鐘之內迅速澆滅你對甜食的衝動。</p><h3 class="chap" data-sec="10" data-start="1581" id="ch9">三部曲總結：奪回身體、情緒與人生的掌控權<button aria-label="從 26:21 開始播放" class="spk spk-ch" data-sec="10" data-start="1581" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi5">↑ 回 重點</a></span></h3><p class="para" data-end="1644" data-sec="10" data-start="1581" id="p30"><button aria-label="從 26:21 開始播放" class="spk spk-p" data-end="1644" data-start="1581" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1581" title="跳到影片這個時間" type="button">26:21</button>各位朋友講到這裡，我們這三期深度代謝認知系列，就要畫上一個圓滿的句號了，回望這三期節目的旅程，我們從一張看似正常的體檢化驗單出發，看穿了血糖中心主義背後的高胰島素冷戰與共同土壤假說，我們深入到培養皿裡的脂肪細胞與粒線體內部，解開了熱量與激素的世紀之爭，直面了我們亞洲人外瘦內胖的基因底牌，而在今天的終章裡，我們又在減肥神藥的狂歡面前保持了清醒的理性，看清了用高劑量藥物透支40%，肌肉與多巴胺生命樂趣的沉重代價，並最終握住了那套在90天內憑自己雙手就能逆轉代謝宿命的黃金鑰匙，健康的真相從來都不藏在某一種昂貴的神藥裡，也不藏在違背人性的飢餓苦行裡，而是藏在你對自己身體底層運作規律的深刻敬畏與認知覺醒之中，當你從明天早上開始調整第一口早餐的結構。</p><p class="para" data-sec="10" data-start="1644" id="p31"><button aria-label="從 27:24 開始播放" class="spk spk-p" data-start="1644" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1644" title="跳到影片這個時間" type="button">27:24</button>認認真真地完成每一次通向力竭的抗阻訓練，在夜幕降臨時給自己的腸胃和胰臟，留出安靜修復的空白，你不僅是在降低一個冰冷的化驗指標，你更是在親手奪回對自己大腦身體情緒，乃至整個人生的絕對掌控權，如果你覺得這三期深度內容，為你開啟了一扇全新的認知大門，歡迎把整個系列收藏起來反覆重溫，更歡迎轉發給身邊每一個，你真正在乎的家人與朋友，感謝你一路以來的深度思考與陪伴，祝你擁有充沛的精力與強悍的體魄，我們下一個深度專題再見。</p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kp">↑ 回 重點</a></span></h2>
+<p class="note">共 7 筆：已核實 7 筆（本次以 PubMed、Crossref 或出版者頁面逐筆確認），未能確認 0 筆。</p></div>
+<div class="ref" id="r-fmf"><div class="rst ok"><span class="fnl">註 1</span>・已核實・來源訪談</div><div class="fen">FoundMyFitness — Episode #104: “Dr. Ben Bikman: How To Reverse Insulin Resistance Through Diet, Exercise, &amp; Sleep” (2025, about 2 h 57 min)</div><div>《FoundMyFitness》播客，主持人 Rhonda Patrick 博士，來賓 Ben Bikman 博士（楊百翰大學細胞生物學教授、代謝科學家）；本系列三集的原始訪談，YouTube 影片長約 2 小時 57 分，和健康傳聲筒說明欄寫的「近 3 小時」相符。有出入：這三集的影片和說明欄引用了不少研究（Kraft、白廳二期、ACCORD、梅奧診所神經醯胺、PREDICT 等），其中好幾項在原訪談逐字稿裡沒有出現，是健康傳聲筒另外補充的</div><div class="rl">官網（含逐字稿）：<a href="https://www.foundmyfitness.com/episodes/ben-bikman" rel="noopener" target="_blank">https://www.foundmyfitness.com/episodes/ben-bikman</a></div><div class="rl">YouTube：<a href="https://www.youtube.com/watch?v=gMyosH19G24" rel="noopener" target="_blank">https://www.youtube.com/watch?v=gMyosH19G24</a></div><div class="rl">Apple Podcasts：<a href="https://podcasts.apple.com/us/podcast/104-dr-ben-bikman-how-to-reverse-insulin-resistance/id818198322?i=1000717375694" rel="noopener" target="_blank">https://podcasts.apple.com/us/podcast/104-dr-ben-bikman-how-to-reverse-insulin-resistance/id818198322?i=1000717375694</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<div class="ref" id="r-wilding2021"><div class="rst ok"><span class="fnl">註 2</span>・已核實・論文</div><div class="fen">Wilding JPH, Batterham RL, Calanna S, et al. Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med. 2021;384(11):989-1002.</div><div>〈過重或肥胖成人每週一次司美格魯肽〉（STEP 1 試驗），刊於《新英格蘭醫學雜誌》。1961 位非糖尿病成人，每週皮下注射 2.4 毫克司美格魯肽或安慰劑，共 68 週；平均體重變化 -14.9%（安慰劑 -2.4%）。DEXA 身體組成子研究的數字（脂肪約減 10.4 公斤、去脂體重約減 6.9 公斤，去脂占約 40%）出自試驗補充附錄與公開分析，本次沿用先前的核對紀錄，這次沒有重新打開附錄。影片沒有寫篇名，原訪談中 Bikman 只說「《新英格蘭醫學雜誌》幾年前一篇論文」，對應到 STEP 1 是本次推定。有出入：影片把「去脂體重」說成「肌肉與骨骼軟組織」，論文的去脂體重還包括水分、器官等，不等於肌肉；這是 140 人的子研究；正文並指出去脂體重占總體重的「比例」反而上升，影片沒有提</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/33567185/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1056/NEJMoa2032183" rel="noopener" target="_blank">https://doi.org/10.1056/NEJMoa2032183</a></div><div class="rl">公開分析（PMC）：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8089287/" rel="noopener" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC8089287/</a></div><div class="rback"><a class="rb" href="#fnc2">↩ 回 註2</a></div></div>
+<div class="ref" id="r-ranganath1996"><div class="rst ok"><span class="fnl">註 3</span>・已核實・論文</div><div class="fen">Ranganath LR, Beety JM, Morgan LM, et al. Attenuated GLP-1 secretion in obesity: cause or consequence? Gut. 1996;38(6):916-9.</div><div>〈肥胖者的 GLP-1 分泌減弱：是原因還是結果？〉，英國薩里大學團隊，刊於《腸道》。6 位瘦與 6 位肥胖的女性，口服碳水後，肥胖者 GLP-1 分泌明顯較弱；口服脂肪餐則沒有差別。原訪談中 Bikman 說這篇在 1996 年《腸道》，沒說篇名，對應是本次依題目推定。有出入：論文比較的是「碳水餐」與「脂肪餐」，沒有測高蛋白餐，影片說「高脂高蛋白」多了蛋白質；另外只有 12 位女性</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/8984033/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/8984033/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1136/gut.38.6.916" rel="noopener" target="_blank">https://doi.org/10.1136/gut.38.6.916</a></div><div class="rback"><a class="rb" href="#fnc3">↩ 回 註3</a></div></div>
+<div class="ref" id="r-walton2019"><div class="rst ok"><span class="fnl">註 4</span>・已核實・論文</div><div class="fen">Walton CM, Perry K, Hart RH, Berry SL, Bikman BT. Improvement in glycemic and lipid profiles in type 2 diabetics with a 90-day ketogenic diet. J Diabetes Res. 2019;2019:8681959.</div><div>〈90 天生酮飲食改善二型糖尿病患者的血糖與血脂〉，楊百翰大學與猶他州診所，Bikman 為作者之一，刊於《糖尿病研究期刊》。11 位剛確診二型糖尿病的 18 到 45 歲女性（BMI 約 36），糖化血色素 8.9%，限制每天碳水低於 30 公克共 90 天；糖化血色素降到 5.6%，體重由約 85.7 公斤降到 76.7 公斤，血壓、三酸甘油酯與三酸甘油酯／高密度脂蛋白比值都改善，低密度脂蛋白膽固醇沒有顯著變化，和影片說的 8.9% 到 5.6% 相符。有出入：影片說是「低碳水高蛋白飲食」，論文是每天碳水低於 30 公克的生酮飲食；這是 11 人、沒有對照組的臨床個案整理（作者也稱 clinical cases），不能直接說每個人 90 天都能逆轉；論文也列出作者持有相關事業的利益聲明</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/31485454/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31485454/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1155/2019/8681959" rel="noopener" target="_blank">https://doi.org/10.1155/2019/8681959</a></div><div class="rl">PMC 全文：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6710763/" rel="noopener" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC6710763/</a></div><div class="rback"><a class="rb" href="#fnc4">↩ 回 註4</a></div></div>
+<div class="ref" id="r-vanvliet2017"><div class="rst ok"><span class="fnl">註 5</span>・已核實・論文</div><div class="fen">van Vliet S, Shy EL, Abou Sawan S, et al. Consumption of whole eggs promotes greater stimulation of postexercise muscle protein synthesis than consumption of isonitrogenous amounts of egg whites in young men. Am J Clin Nutr. 2017;106(6):1401-12.</div><div>〈年輕男性運動後吃全蛋，比吃等氮量的蛋白更能促進肌肉蛋白合成〉，伊利諾伊大學 Burd 團隊，刊於《美國臨床營養學雜誌》。10 位有阻力訓練經驗的年輕男性，運動後吃全蛋（18 公克蛋白、17 公克脂肪）或純蛋白（18 公克蛋白）；全蛋組的肌原纖維蛋白合成反應較大（P=0.04），方向和影片相符。有出入：摘要沒有寫「40% 以上」這個數字，本次未核對到；樣本只有 10 位年輕男性。原訪談 Bikman 只說「蛋白質加脂肪的合成作用比只吃蛋白高」，沒有講數字</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/28978542/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28978542/</a></div><div class="rl">DOI：<a href="https://doi.org/10.3945/ajcn.117.159855" rel="noopener" target="_blank">https://doi.org/10.3945/ajcn.117.159855</a></div><div class="rback"><a class="rb" href="#fnc5">↩ 回 註5</a></div></div>
+<div class="ref" id="r-wyatt2021"><div class="rst ok"><span class="fnl">註 6</span>・已核實・論文</div><div class="fen">Wyatt P, Berry SE, Finlayson G, et al. Postprandial glycaemic dips predict appetite and energy intake in healthy individuals. Nat Metab. 2021;3(4):523-9.</div><div>〈餐後血糖低谷可預測健康人的食慾與熱量攝取〉（PREDICT 1 研究），Zoe 團隊（作者單位含倫敦國王學院），刊於《自然·代謝》（有更正聲明）。1070 位英美受試者，餐後 2 到 3 小時的血糖「低谷」，比血糖高峰更能預測飢餓感和之後的熱量攝取。有出入：這是相關性分析，摘要沒有寫「高碳水早餐讓全天多吃 300 多千卡」，這個數字本次找不到；也不能證明因果。原訪談逐字稿沒有提到這項，是健康傳聲筒補充的資料</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/33846643/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/33846643/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1038/s42255-021-00383-x" rel="noopener" target="_blank">https://doi.org/10.1038/s42255-021-00383-x</a></div><div class="rback"><a class="rb" href="#fnc6">↩ 回 註6</a></div></div>
+<div class="ref" id="r-sutton2018"><div class="rst ok"><span class="fnl">註 7</span>・已核實・論文</div><div class="fen">Sutton EF, Beyl R, Early KS, et al. Early time-restricted feeding improves insulin sensitivity, blood pressure, and oxidative stress even without weight loss in men with prediabetes. Cell Metab. 2018;27(6):1212-1221.e3.</div><div>〈早期限時進食在沒有減重時也能改善糖尿病前期男性的胰島素敏感性、血壓與氧化壓力〉，路易斯安那州立大學與阿拉巴馬大學伯明罕分校 Peterson（彼得森）團隊，刊於《細胞代謝》。糖尿病前期的男性，隨機分到早期限時進食（6 小時進食窗，晚餐在下午 3 點前）或 12 小時進食窗，各 5 週後交叉；早期限時進食改善胰島素敏感性、β 細胞反應、血壓、氧化壓力和食慾。影片沒有寫篇名，這是本次依「阿拉巴馬大學早期限時進食」推定的論文，作者單位本次未逐一核對。有出入：摘要沒有寫「高碳水早餐全天多吃 300 多千卡」；這是小型研究</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/29754952/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/29754952/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1016/j.cmet.2018.04.010" rel="noopener" target="_blank">https://doi.org/10.1016/j.cmet.2018.04.010</a></div><div class="rback"><a class="rb" href="#fnc7">↩ 回 註7</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>影片說司美格魯肽在人體不是靠催促胰島素分泌、胃內食物可滯留 20 到 24 小時以上、全身麻醉前禁食後胃裡仍有食物殘留：影片沒有指出出處，本次未能確認。</li><li>影片說美國真實世界資料顯示約 70% 的使用者在兩年內停藥，停藥後體重反彈、反彈的多是脂肪：影片沒有指出出處，本次未能確認。</li><li>影片說長期使用高劑量減重藥物的人，憂鬱症風險高三倍、自殺意念風險高兩倍以上，在本來就有情緒困擾或服用抗憂鬱藥的人中高四倍：影片只說是「《自然》子刊《科學報告》與多項跨國電子健康檔案研究」，本次未能確認出處，請不要把它當成已證實的數字。</li><li>影片說蘋果醋可降低餐後血糖與胰島素 20% 到 30%、鎂與小檗鹼的作用、苦味受體經迷走神經抑制甜食衝動：影片沒有指出出處，本次未能確認。</li></ul>
+<p class="back-end"><a href="#toc">↑ 回 目錄</a>　<a href="#kp">↑ 回 重點</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">空腹血糖正常，體內卻已打了20年「高胰島素冷戰」？ | 第一期<br/><span class="tsub">代謝權威 Ben Bikman：別被體檢單騙了！</span></span><br/><a href="https://drive.google.com/file/d/1-dpA44nESPUa1hY9QFtNSbF92-ggBCQQ/view?usp=sharing" rel="noopener" target="_blank">電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-dpA44nESPUa1hY9QFtNSbF92-ggBCQQ/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/19iU4JyfxPiNaKmQ-IYtWAe2Gq7lI99zu/view?usp=sharing" rel="noopener" target="_blank">手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/19iU4JyfxPiNaKmQ-IYtWAe2Gq7lI99zu/view?usp=sharing</span></a><span class="weblink"><br/><a href="s4e1.html">🌐 整理稿網頁版</a></span></span><span class="epgrp"><span class="stitle">為什麼歐美人胖到300斤還沒事，亞洲人剛有點小肚子就查出脂肪肝、糖尿病？ | 第二期<br/><span class="tsub">代謝權威 Ben Bikman 揭開基因底牌！</span></span><br/><a href="https://drive.google.com/file/d/1BpX7G7RxUkqiAEYq0MTSPqsuFPbPcNoh/view?usp=sharing" rel="noopener" target="_blank">電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1BpX7G7RxUkqiAEYq0MTSPqsuFPbPcNoh/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1NSfxI9QFhyMzmGs8huSO5qLIebwSW685/view?usp=sharing" rel="noopener" target="_blank">手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1NSfxI9QFhyMzmGs8huSO5qLIebwSW685/view?usp=sharing</span></a><span class="weblink"><br/><a href="s4e2.html">🌐 整理稿網頁版</a></span></span><span class="epgrp"><span class="stitle">打減肥針瘦了幾十斤，為何卻喪失生活樂趣？ | 第三期（收官篇）<br/><span class="tsub">揭秘司美格魯肽「40%肌肉流失」與90天自然逆轉方案</span></span><br/><a href="https://drive.google.com/file/d/1omPt78-FSDEVcuoFj17M0-k8M0AhrGhW/view?usp=sharing" rel="noopener" target="_blank">電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1omPt78-FSDEVcuoFj17M0-k8M0AhrGhW/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1Oehu1cgHl892UxIePgVmDDMq6MLc9iUi/view?usp=sharing" rel="noopener" target="_blank">手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1Oehu1cgHl892UxIePgVmDDMq6MLc9iUi/view?usp=sharing</span></a>（目前）<span class="weblink"><br/><a href="s4e3.html">🌐 整理稿網頁版</a><span>（目前）</span></span></span></p></div>
+</section>
+<p class="back-end"><a href="index.html#s4">⬆ 回總覽</a></p>
+</main>
+<script>window.EP={"vid": "aSEKIHN4TVM", "chapters": [{"sec": 1, "id": "ch0", "start": 1, "title": "引言：減重針風靡全球，為何瘦下來卻失去了生活樂趣？", "end": 137}, {"sec": 2, "id": "ch1", "start": 137, "title": "司美格魯肽藥理真相：胃排空延遲 24 小時與全身麻醉反流風險", "end": 390}, {"sec": 3, "id": "ch2", "start": 390, "title": "《新英格蘭醫學雜誌》數據：減掉的體重裡，約 40% 是去脂體重", "end": 547}, {"sec": 4, "id": "ch3", "start": 547, "title": "大腦獎賞迴路被調低：什麼是「快感缺失」與情緒低落風險？", "end": 721}, {"sec": 5, "id": "ch4", "start": 721, "title": "1996 年《腸道》經典實驗：科學看待「微劑量臨時柺杖」用法", "end": 916}, {"sec": 6, "id": "ch5", "start": 916, "title": "不打針不吃藥！楊百翰大學 90 天把糖化血色素從 8.9% 降到 5.6%", "end": 1070}, {"sec": 7, "id": "ch6", "start": 1070, "title": "90 天餐盤三鐵律：控碳水、重蛋白質、不怕天然脂肪", "end": 1226}, {"sec": 8, "id": "ch7", "start": 1226, "title": "最關鍵的啟動開關：明早立刻改造早餐", "end": 1404}, {"sec": 9, "id": "ch8", "start": 1404, "title": "4 樣輔助控糖工具：蘋果醋、鎂與小檗鹼、基礎營養素與苦味抑制法", "end": 1581}, {"sec": 10, "id": "ch9", "start": 1581, "title": "三部曲總結：奪回身體、情緒與人生的掌控權", "end": null}], "paras": [{"id": "p1", "start": 1, "end": 63, "sec": 1}, {"id": "p2", "start": 63, "end": 122, "sec": 1}, {"id": "p3", "start": 122, "end": 137, "sec": 1}, {"id": "p4", "start": 137, "end": 197, "sec": 2}, {"id": "p5", "start": 197, "end": 260, "sec": 2}, {"id": "p6", "start": 260, "end": 322, "sec": 2}, {"id": "p7", "start": 322, "end": 390, "sec": 2}, {"id": "p8", "start": 390, "end": 451, "sec": 3}, {"id": "p9", "start": 451, "end": 516, "sec": 3}, {"id": "p10", "start": 516, "end": 547, "sec": 3}, {"id": "p11", "start": 547, "end": 610, "sec": 4}, {"id": "p12", "start": 610, "end": 671, "sec": 4}, {"id": "p13", "start": 671, "end": 721, "sec": 4}, {"id": "p14", "start": 721, "end": 782, "sec": 5}, {"id": "p15", "start": 782, "end": 842, "sec": 5}, {"id": "p16", "start": 842, "end": 904, "sec": 5}, {"id": "p17", "start": 904, "end": 916, "sec": 5}, {"id": "p18", "start": 916, "end": 977, "sec": 6}, {"id": "p19", "start": 977, "end": 1030, "sec": 6}, {"id": "p20", "start": 1030, "end": 1070, "sec": 6}, {"id": "p21", "start": 1070, "end": 1138, "sec": 7}, {"id": "p22", "start": 1138, "end": 1199, "sec": 7}, {"id": "p23", "start": 1199, "end": 1226, "sec": 7}, {"id": "p24", "start": 1226, "end": 1285, "sec": 8}, {"id": "p25", "start": 1285, "end": 1345, "sec": 8}, {"id": "p26", "start": 1345, "end": 1404, "sec": 8}, {"id": "p27", "start": 1404, "end": 1468, "sec": 9}, {"id": "p28", "start": 1468, "end": 1530, "sec": 9}, {"id": "p29", "start": 1530, "end": 1581, "sec": 9}, {"id": "p30", "start": 1581, "end": 1644, "sec": 10}, {"id": "p31", "start": 1644, "end": null, "sec": 10}], "duration": 1687, "next": null, "series": 4, "label": "第三期"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播到結尾, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播到結尾';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播到結尾」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>

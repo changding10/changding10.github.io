@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>01健康知識-6｜第四期｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:0 2px;font-size:1em;line-height:1;vertical-align:middle}
+.spk-ch{font-size:1.05em;margin-left:.3em}
+.spk-p{margin-right:.15em}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="index.html#s6">⬆ 回總覽</a>
+   <a href="https://drive.google.com/file/d/14LlRltLfzDw0eyNBQ6zOEtIVtwUNJWJX/view?usp=sharing" target="_blank" rel="noopener">📄 回到 PDF</a><span style="font-size:13px">（<a href="https://drive.google.com/file/d/1AvD722ZbbxwzyYLaiHRBj8PXc4gKPQCA/view?usp=sharing" target="_blank" rel="noopener">💻 電腦版</a>）</span>
+   <a href="https://youtu.be/23LAXJsg1gs" target="_blank" rel="noopener">▶ YouTube 原片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器開啟」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">01健康知識-6｜第四期</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播到結尾</button></span>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s6e3.html">⏮ 上一期</a><span style="opacity:.4">下一期 ⏭</span>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="index.html#s6">⬆ 回總覽</a></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　01健康知識-6｜Lustig × Mark Hyman：外瘦內胖與代謝健康（4期）（約160分）</p>
+
+<section class="cover">
+
+<div class="series">健康傳聲筒 × Dr. Robert Lustig　四集系列<span style="white-space:nowrap">｜第四期</span></div>
+<h1>久坐喝蛋白粉竟會傷肝？<br/>
+<span class="tsub">內分泌教授揭秘超市4大粒線體陷阱、「零蔗糖」套路與4週全食物採購指南！</span>
+</h1>
+<div class="meta">原影片：<a href="https://youtu.be/23LAXJsg1gs" rel="noopener" target="_blank">https://youtu.be/23LAXJsg1gs</a>（約 41 分鐘，2026-11-28 上傳）<br/>
+頻道：健康傳聲筒　<a href="https://www.youtube.com/channel/UCY6x2kxlikjhsDZhnXhYR3Q" rel="noopener" target="_blank">https://www.youtube.com/channel/UCY6x2kxlikjhsDZhnXhYR3Q</a>
+<br/>
+播放清單（常鼎頻道）：01健康知識　<a href="https://www.youtube.com/playlist?list=PLK84LjGS5Rdw" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLK84LjGS5Rdw</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於「健康傳聲筒」頻道；原始訪談屬於<a href="https://www.youtube.com/watch?v=Lpsmq6S7BMQ" rel="noopener" target="_blank">Mark Hyman《The Doctor's Farmacy》</a>節目與主持人 Mark Hyman（馬克·海曼）醫師、Robert Lustig（羅伯特·拉斯蒂格）教授。本文件僅供學習與分享，不收取任何費用。內容是健康知識，不能取代醫師診斷；正在用藥的人，請不要自行停藥或調整飲食；請帶著自己的血糖、血壓等數據，以及接下來打算怎麼吃的飲食計畫，和醫師討論，由醫師評估調整藥量，不必害怕和醫師討論。</div>
+<h2 id="summary">摘要</h2><div class="summary"><p>這一集是「健康傳聲筒」四集系列的第四期（收官篇），整理<a href="https://www.youtube.com/watch?v=Lpsmq6S7BMQ" rel="noopener" target="_blank">Mark Hyman《The Doctor's Farmacy》</a>節目中，主持人 Mark Hyman（馬克·海曼）醫師與 Robert Lustig（羅伯特·拉斯蒂格）教授的對談。影片從微觀細胞回到超市貨架，說明為什麼戒掉奶茶後，仍可能踩到其他飲食陷阱。</p><p>影片列出摧毀粒線體的 4 大食物負擔：果糖、酒精、反式脂肪，以及中式炒菜用油的誤區；說明支鏈胺基酸（BCAA）與蛋白粉在久坐、活動量少時，為何可能增加肝臟負擔；談 FDA「GRAS 清單」讓大量添加劑合法進入食品的漏洞與化學乳化劑；並從 1933 年與 1971 年的美國農業政策，談垃圾食品為何比蔬菜便宜，以及土壤菌根的退化。後半段給出超市採購的 5 條原則，拆穿「零蔗糖」「全麥」「人造肉」等標籤，提供不製造焦慮的 4 週漸進式方案與上班族外食的 3 個護肝技巧，最後做四集總結與醫療健康邊界提醒。</p></div>
+<h2 id="kp">重點整理</h2><ol class="kp"><li id="kpi0"><b><a class="kpl" href="#kpH0">4 大粒線體食物負擔：</a></b>影片說，果糖、酒精、反式脂肪會增加粒線體的負擔；也提醒中式炒菜常用的油與高溫烹調可能產生不利物質。影片主張回到原型食物，減少這些負擔。</li><li id="kpi1"><b><a class="kpl" href="#kpH1">蛋白粉、BCAA 與食品添加劑：</a></b>影片說，支鏈胺基酸與蛋白粉對有大量運動的人可能有幫助，但久坐、活動量少的人額外補充，身體用不完，反而可能增加肝臟負擔。影片也說，美國「一般認為安全」（GRAS）制度讓許多添加劑由業者自行認定後上市，並談到乳化劑可能影響腸道菌與腸壁。</li><li id="kpi2"><b><a class="kpl" href="#kpH2">農業政策、採購原則與標籤：</a></b>影片從 1933 年與 1971 年的美國農業政策談起，說明玉米、大豆等作物獲得支持，讓以這些原料做成的加工食品變便宜；也談到長期化學農業使土壤菌根退化。影片給出 5 條採購原則，並提醒「零蔗糖」「全麥」「人造肉」等標籤不一定代表健康。部分政策與價格的說法本次未能確認，見參考資料總整理。</li><li id="kpi3"><b><a class="kpl" href="#kpH3">4 週方案與系列總結：</a></b>影片把原則濃縮成 4 週漸進式方案，一次改一點，不製造焦慮；並給上班族外食的 3 個技巧，例如先吃蔬菜與蛋白質、準備原味堅果墊肚子。最後總結四集：看清外瘦內胖與果糖、看懂 6 個隱藏指標、關閉 8 大衰老開關、避開飲食陷阱，並提醒調整飲食或用藥前先和醫師討論。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li><a href="#summary">摘要</a></li><li><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：4 大粒線體食物負擔</a><ul><li><a href="#ch0"><span class="tt">00:00</span>　引言：從微觀細胞回到超市貨架，為何戒掉奶茶後依然可能踩坑？</a></li><li><a href="#ch1"><span class="tt">02:31</span>　摧毀粒線體的4大食物負擔：果糖、酒精、反式脂肪與中式炒菜用油誤區</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：蛋白粉、BCAA 與食品添加劑</a><ul><li><a href="#ch2"><span class="tt">07:24</span>　健身族必看：支鏈胺基酸（BCAA）與蛋白粉為何在久坐時會給肝臟添堵？</a></li><li><a href="#ch3"><span class="tt">15:22</span>　上萬種添加劑如何合法進超市？FDA「GRAS清單」漏洞與化學乳化劑</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：農業政策、採購原則與標籤</a><ul><li><a href="#ch4"><span class="tt">20:54</span>　為何垃圾食品比蔬菜便宜？1933與1971年美國農業補貼與土壤菌根退化</a></li><li><a href="#ch5"><span class="tt">29:30</span>　超市採購「5條防坑鐵律」與拆穿「零蔗糖、全麥、人造肉」4大標籤陷阱</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH3">重點 4：4 週方案與系列總結</a><ul><li><a href="#ch6"><span class="tt">34:15</span>　零焦慮「4週漸進式重塑方案」與上班族外食點餐3大護肝技巧</a></li><li><a href="#ch7"><span class="tt">37:37</span>　四部曲系列總結與個人醫療健康邊界提醒</a></li></ul></li><li class="kpe"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿</h2>
+<p class="note">依影片語音轉成文字後整理成繁體中文，段首時間可點擊跳到影片該處。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<div class="kpb"><h2 class="kph" id="kpH0">重點 1：4 大粒線體食物負擔</h2><h3 class="chap" data-sec="1" data-start="1" id="ch0">引言：從微觀細胞回到超市貨架，為何戒掉奶茶後依然可能踩坑？<button aria-label="從 00:01 開始播放" class="spk spk-ch" data-end="151" data-sec="1" data-start="1" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi0">↑ 回 重點</a></span></h3></div><p class="para" data-end="27" data-sec="1" data-start="1" id="p1"><button aria-label="從 00:01 開始播放" class="spk spk-p" data-end="27" data-start="1" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">00:00</button>歡迎回到40分鐘深度健康科普系列的第四期，也是整個代謝真相系列的收官大作，在過去的三期節目裡，我們一起完成了一場從宏觀人體，到微觀細胞的長途跋涉，第一期我們打破了體重秤的迷思，看清了外瘦內胖人群體內的肝臟異位脂肪，以及果糖在肝臟裡，繞開限速閥門，模擬酒精毒性的生化路徑，第二期。</p><p class="para" data-end="92" data-sec="1" data-start="27" id="p2"><button aria-label="從 00:27 開始播放" class="spk spk-p" data-end="92" data-start="27" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="27" title="跳到影片這個時間" type="button">00:27</button>我們把常規體檢單攤開在桌面上，學會了用腰圍，空腹胰島素，谷丙轉氨酶漂移，尿酸以及三酸甘油酯，與高密度脂蛋白比值，提前十年揪出隱匿的代謝警報，也用極其嚴謹的臨床循證，梳理了臨床藥物與生活方式，干預的各自邊界，第三期我們潛入細胞內部，逐一拆解了糖化反應，氧化應激，粒線體三合一中毒，細胞膜不穩定性，腸道腸漏與內毒素血症，甲基化失衡以及細胞自噬，這八大細胞衰老開關，走到今天這第四期收官篇，我們要把鏡頭從微觀的細胞進一步拉遠，一直拉伸到你每天推著購物車走近的，現代超市貨架，甚至拉回到近百年來的食品安全監管歷史，和現代農業政策大幕後，為什麼今天這最後一期，對每一個真正想管住自己健康的人來說，同樣至關重要呢，因為很多朋友在看完前三期之後，可能會立刻付諸行動，把家裡的奶茶，可樂和甜品全部戒掉。</p><p class="para" data-end="151" data-sec="1" data-start="92" id="p3"><button aria-label="從 01:32 開始播放" class="spk spk-p" data-end="151" data-start="92" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="92" title="跳到影片這個時間" type="button">01:32</button>甚至開始每天自己做飯，去健身房打卡，如果你不知道，現代食品工業，藏在配料表背後的，四個粒線體隱形毒素，不知道為什麼，看似健康的普通肉禽或者補劑，在特定條件下，竟然也會給肝臟添堵，也不知道為什麼，今天的西紅柿和綠葉蔬菜，吃起來越來越沒有味道，營養密度也大不如前，你依然很可能在不知不覺中，交了智商稅，甚至在努力養生的路上，踩進新的深坑，今天這期節目的骨架，依然源自功能醫學醫師，馬克·海曼<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">The Doctor's Farmacy with Mark Hyman, MD — “You’ll NEVER Reverse Insulin Resistance Until You Fix THIS | Dr. Robert Lustig” (2022-11-02, 1 h 15 min)</span><span class="fzh">Mark Hyman 醫師主持的播客《The Doctor's Farmacy》，來賓 Robert Lustig（羅伯特·拉斯蒂格）教授（加州大學舊金山分校兒科內分泌學榮譽教授）；本系列四集的原始訪談。節目說明列出的主題包括外瘦內胖、把兒童飲食中的糖換成澱粉的試驗、檢查胰島素抵抗的化驗，以及從糖化到自噬的八個生物過程，和四集的主題相符。頻道說明本系列不直接使用原始節目音訊，並加入已發表的研究。<br/>YouTube：<a href="https://www.youtube.com/watch?v=Lpsmq6S7BMQ" rel="noopener" target="_blank">https://www.youtube.com/watch?v=Lpsmq6S7BMQ</a><span class="tsgap"></span><a class="tosum" href="#r-src">👉 參考資料總整理</a></span></details>，與加州大學舊金山分校，榮譽教授Robert Lustig的深度對談，我們同樣不搬運原影片的，任何片段和音訊，而是結合美國食品藥品監督管理局，細胞代謝期刊，以及農業經濟學領域的權威公開文獻，為你把最後一塊拼圖徹底補齊，並在節目尾聲送上一套，直接能在現代超市裡落地的，全食物防坑採購清單。</p><h3 class="chap" data-sec="2" data-start="151" id="ch1">摧毀粒線體的4大食物負擔：果糖、酒精、反式脂肪與中式炒菜用油誤區<button aria-label="從 02:31 開始播放" class="spk spk-ch" data-end="444" data-sec="2" data-start="151" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi0">↑ 回 重點</a></span></h3><p class="para" data-end="212" data-sec="2" data-start="151" id="p4"><button aria-label="從 02:31 開始播放" class="spk spk-p" data-end="212" data-start="151" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="151" title="跳到影片這個時間" type="button">02:31</button>好了，讓我們直接切入，今天第一個最反常識，甚至讓很多健身達人，都感到意外的硬核話題，在我們的現代食物供應鏈裡，究竟有哪四種物質，最擅長精準摧毀粒線體，這座細胞發電廠，當主持人問出這個問題時，Robert Lustig，毫不猶豫地列出了四樣東西，前三種大家其實都有心理準備，分別是游離果糖，工業反式脂肪和酒精，但第四樣東西一出口，連見多識廣的海曼博士，都立刻追問細節，因為這第四樣毒素，竟然是很多健身人士，天天往搖搖杯裡猛舀的營養成分，叫做BCAA，也就是支鏈胺基酸，先別急著把家裡的蛋白粉扔進垃圾桶，為了嚴守科學嚴謹性，絕不混淆任何概念，我們必須把前三種相對明確，再把第四種存在條件邊界的BCAA徹底講清楚，先快速回顧一下前三種粒線體毒素，第一種果糖。</p><p class="para" data-end="277" data-sec="2" data-start="212" id="p5"><button aria-label="從 03:32 開始播放" class="spk spk-p" data-end="277" data-start="212" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="212" title="跳到影片這個時間" type="button">03:32</button>我們在第一期和第三期已經剖析的非常透徹了，它在肝臟裡繞開限速閥門，消耗三磷酸腺苷（ATP）產生尿酸，進而同時鎖死脂肪酸轉運酶，能量總管和燃燒酶，是典型的三合一粒線體破壞者，第二種是酒精，酒精也就是乙醇，人類喝下去之後，大約80%以上直接進入肝臟代謝，生成的乙醛不僅具有明確的致癌性和細胞毒性，還會消耗大量菸鹼醯胺腺嘌呤二核苷酸（NAD+）輔酶，迫使肝臟停止燃燒脂肪，轉而瘋狂合成三酸甘油酯，並損傷粒線體呼吸鏈，最終把肝細胞推進脂肪肝，酒精性肝炎甚至肝硬化的深淵，第三種毒素，在英文裡叫做反式脂肪（Trans Fat），也就是工業生產的反式脂肪酸，按理說，美國食品藥品監督管理局，早在2015年就已經正式認定部分氫化植物油，不再被視為安全食品，並在隨後幾年推動全面禁用，中國和世界衛生組織。</p><p class="para" data-end="337" data-sec="2" data-start="277" id="p6"><button aria-label="從 04:37 開始播放" class="spk spk-p" data-end="337" data-start="277" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="277" title="跳到影片這個時間" type="button">04:37</button>也一直在力推消除工業反式脂肪的行動，但為什麼今天在現代食品供應鏈裡，依然需要高度警惕反式脂肪（Trans Fat）呢，原因有兩個，第一，在食品標籤法規裡，往往存在一個極易被利用的微量豁免門檻，只要每份食品裡的反式脂肪含量低於0.5克，或者國內標準每百克低於0.3克，包裝正面的營養成分表就可以合法的標成0，可如果配料表裡寫著氫化植物油，植脂末，人造奶油，代可可脂或者起酥油，當你一天吃好幾包餅乾，蛋糕或者喝植脂末奶茶時，這些微量零頭疊加起來依然非常可觀，第二在家裡或者街邊餐館，用不飽和植物油反覆高溫油炸，冒煙爆炒的過程中，油脂分子的順式雙鍵，也會在高溫下發生熱異構化，偷偷生成一部分反式結構，反式脂肪一旦嵌入你的細胞膜和粒線體膜，由於它的分子鏈像一根筆直僵硬的鐵棍。</p><p class="para" data-end="403" data-sec="2" data-start="337" id="p7"><button aria-label="從 05:37 開始播放" class="spk spk-p" data-end="403" data-start="337" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="337" title="跳到影片這個時間" type="button">05:37</button>不像天然順式脂肪那樣帶有彎曲的彈性，它就會把原本柔軟流動的粒線體膜，變成一塊硬邦邦的塑膠板，直接破壞電子傳遞鏈的正常發電效率，同時在臨床流行病學中，被公認為推高心血管疾病，和全身炎症的頭號危險分子，這裡面還有一個中式廚房，極其容易踩中的油脂加熱誤區，值得我們順帶從食品化學的角度講透，很多家庭在炒菜時喜歡追求鍋氣，非要把鍋燒到冒出滾滾濃煙，才把菜倒進去，而且平時為了省錢，或者聽信了某些廣告，喜歡用大桶裝的精煉大豆油，玉米油或者葵花籽油來爆炒，甚至反覆油炸，從分子結構上看，這類精煉植物油裡含有極高比例的多不飽和脂肪酸，分子鏈上帶有兩個甚至多個極其不穩定的雙鍵，當油溫超過180度甚至200度以上時，空氣中的氧氣就會猛烈攻擊這些不穩定的雙鍵，不僅會產生一部分反式結構，還會裂解生成大量叫做丙烯醛。</p><p class="para" data-end="444" data-sec="2" data-start="403" id="p8"><button aria-label="從 06:43 開始播放" class="spk spk-p" data-end="444" data-start="403" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="403" title="跳到影片這個時間" type="button">06:43</button>和4-羥基壬烯醛（4-HNE）的強毒性醛類氧化物，這些油煙和氧化油脂一旦進入人體，會在血管內皮和肝細胞膜上，直接引發劇烈的氧化應激，相比之下，以單不飽和脂肪酸為主的，初榨橄欖油和酪梨油，或者飽和度較高，分子結構穩固的天然奶油和椰子油，在正常家庭烹飪溫度下的化學穩定性，反而要高得多，記住一條廚房基本原則，選油不要只看所謂的煙點數字，更要看油脂，在高溫下的抗氧化穩定性，並且永遠不要重複食用炸過食物的回鍋油，講完了果糖、酒精和反式脂肪（Trans Fat）。</p><div class="kpb"><h2 class="kph" id="kpH1">重點 2：蛋白粉、BCAA 與食品添加劑</h2><h3 class="chap" data-sec="3" data-start="444" id="ch2">健身族必看：支鏈胺基酸（BCAA）與蛋白粉為何在久坐時會給肝臟添堵？<button aria-label="從 07:24 開始播放" class="spk spk-ch" data-end="922" data-sec="3" data-start="444" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi1">↑ 回 重點</a></span></h3></div><p class="para" data-end="506" data-sec="3" data-start="444" id="p9"><button aria-label="從 07:24 開始播放" class="spk spk-p" data-end="506" data-start="444" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="444" title="跳到影片這個時間" type="button">07:24</button>現在終於輪到最容易引起誤解，也最需要用嚴格科學邏輯來剖析的第四大成員，叫做BCAA，也就是亮氨酸、異亮氨酸和纈氨酸，這三種支鏈胺基酸，首先必須正本清源，亮氨酸、異亮氨酸和纈氨酸這三種胺基酸，是人體九種必需胺基酸裡的核心成員，人體自己無法合成，必須從食物蛋白質裡獲取，它們在維持肌肉品質，修復組織，以及防止老年人肌肉衰減症（肌少症）方面，發揮著不可替代的作用，而且在健身運動營養學裡，肌肉蛋白的大約35%的必需胺基酸，正是支鏈胺基酸，其中亮氨酸更是直接啟用肌肉合成開關的關鍵訊號，既然它是人體必須的優質營養素，為什麼Robert Lustig和細胞代謝期刊上發表的多項重磅研究，卻把過量支鏈胺基酸列為和胰島素抵抗，粒線體擁堵高度相關的第四大推手呢，秘密全在於一個核心前提。</p><p class="para" data-end="570" data-sec="3" data-start="506" id="p10"><button aria-label="從 08:26 開始播放" class="spk spk-p" data-end="570" data-start="506" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="506" title="跳到影片這個時間" type="button">08:26</button>那就是你究竟有沒有在長肌肉，早在2009年，杜克大學醫學院的克里斯托弗·紐加德<sup class="call" id="fnc2">2</sup><details class="fn" data-n="2"><summary>註 2</summary><b>2.</b> <span class="fen">Newgard CB, An J, Bain JR, et al. A branched-chain amino acid-related metabolic signature that differentiates obese and lean humans and contributes to insulin resistance. Cell Metab. 2009;9(4):311-26.</span><span class="fzh">〈區分肥胖與瘦者、並促成胰島素抵抗的支鏈胺基酸相關代謝特徵〉，杜克大學 Newgard（紐加德）等人，刊於《細胞代謝》。肥胖且有胰島素抵抗的人，血液中支鏈胺基酸較高；在高脂飲食中加入支鏈胺基酸的大鼠出現胰島素抵抗。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/19356713/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/19356713/</a><span class="tsgap"></span><a class="tosum" href="#r-newgard2009">👉 參考資料總整理</a></span></details>教授團隊，就在頂級期刊細胞代謝上，發表了一篇震撼營養學界的論文，研究團隊運用代謝組學技術，對比了肥胖，且存在胰島素抵抗的人群，與健康瘦型人群的血液代謝指紋，驚訝地發現，在所有與胰島素抵抗高度相關的，血液分子特徵裡，關聯度最強，甚至比某些血脂指標，更能精準預測未來糖尿病風險的，竟然就是血液裡顯著升高的，BCAA及其分解代謝產物，隨後多項動物餵養實驗進一步揭示，當高脂肪、高熱量飲食，與過量的支鏈胺基酸疊加在一起時，實驗動物會更快地出現，粒線體代謝擁堵和胰島素抵抗，這背後的肝臟生物化學機制，其實非常清晰，請你把你每天吃進去的BCAA想象成，運往建築工地的一卡車，一卡車的高階鋼筋水泥，如果你是一個。</p><p class="para" data-end="632" data-sec="3" data-start="570" id="p11"><button aria-label="從 09:30 開始播放" class="spk spk-p" data-end="632" data-start="570" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="570" title="跳到影片這個時間" type="button">09:30</button>每天在健身房進行規律抗阻力量訓練的健身者，或者你正在積極運動，肌肉纖維在微損傷後急需重建修復，那麼這些剛吃進去的BCAA，就會在運動訊號的召喚下，被肌肉細胞興高采烈的全部收走，用來澆築成結實的新肌肉，一丁點也不會浪費，但是如果一個人平時久坐不動，根本不做什麼抗阻力量訓練，卻偏偏吃進去了遠遠超出身體，維持日常更新所需的過量BCAA，結果會怎樣呢，身體裡是沒有一個專門用來，存放多餘胺基酸的倉庫的，脂肪可以存進脂肪細胞，葡萄糖可以變成糖原，可多餘的胺基酸沒地方放，於是這批沒有被肌肉工地，領走的過量支鏈胺基酸，只能全部被打包，送往肝臟和骨骼肌進行降解處理，在脫胺基酶的作用下，胺基酸上面的胺基被剝離下來，變成尿素排走，而剩下的碳骨架則變成了一堆支鏈有機酸，接著。</p><p class="para" data-end="694" data-sec="3" data-start="632" id="p12"><button aria-label="從 10:32 開始播放" class="spk spk-p" data-end="694" data-start="632" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="632" title="跳到影片這個時間" type="button">10:32</button>這些支鏈有機酸必須全部擠進粒線體內部的三羧酸循環，也就是英文裡常說的克雷布斯循環去燃燒產能，請注意，現在同一座粒線體爐膛裡，本來就已經堆滿了你平時吃進來的葡萄糖和脂肪酸燃料，結果現在突然又有一大波支鏈有機酸，橫衝直撞的擠進來搶佔燃燒通道，就像晚高峰時期，本來就水洩不通的高速公路，突然又併進來幾百輛大貨車，整個粒線體三羧酸循環，瞬間發生嚴重堵車，導致脂肪酸無法被完全氧化燃燒，只能被迫在中間環節停下來，變成一滴滴新的脂肪滯留在肝臟細胞裡，同時產生大量醯基肉鹼等脂質中間體，進一步卡死胰島素訊號通路，推高肝臟脂肪和胰島素抵抗，杜克大學與美國農業部，西部人類營養研究中心的科學家們，隨後在《自然評論·內分泌學》等期刊上進一步完善了這個代謝模型，揭示了脂質與支鏈胺基酸之間。</p><p class="para" data-end="759" data-sec="3" data-start="694" id="p13"><button aria-label="從 11:34 開始播放" class="spk spk-p" data-end="759" data-start="694" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="694" title="跳到影片這個時間" type="button">11:34</button>協同破壞粒線體靈活性的關鍵細節，他們發現單純餵食高比例的支鏈胺基酸，在低脂高消耗的瘦型動物身上，往往不會輕易引發糖尿病，真正出問題的致命組合，是高脂高糖的過剩能量背景，再疊加上過量的支鏈胺基酸，在這個雙重擠壓的環境下，骨骼肌和肝臟的粒線體內部出現了一種叫做代謝不靈活的現象，原本健康的粒線體就像一輛極其聰明的油電混動汽車，吃飯後燒葡萄糖，空腹時切回燒脂肪，切換自如，可一旦過量的支鏈有機酸湧入粒線體三羧酸循環，消耗掉了關鍵的輔酶儲備，脂肪酸的完全氧化通道就被半路腰斬，結果大量沒燒完的半成品脂肪酸碎片，也就是各種長鏈醯基肉鹼，在細胞內越積越多，這些半成品垃圾不僅直接毒害粒線體膜電位，還會像我們在第一期講過的二醯甘油一樣，觸發細胞內的炎症激酶，把胰島素受體大門徹底鎖死。</p><p class="para" data-end="822" data-sec="3" data-start="759" id="p14"><button aria-label="從 12:39 開始播放" class="spk spk-p" data-end="822" data-start="759" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="759" title="跳到影片這個時間" type="button">12:39</button>同時在慢性高胰島素和炎症環境下，胰島素原本能夠抑制骨骼肌分解蛋白質的剎車功能也會失靈，導致血液裡的支鏈胺基酸濃度進一步反常升高，形成越抵抗，血液濃度越高的惡性循環，聽到這裡，可能有些觀眾會說，我平時又不健身，也不吃健身房那種，大罐的支鏈胺基酸補劑，或者蛋白粉，我怎麼可能攝入過量呢，這正是Robert Lustig，緊接著揭開的，另一個現代畜牧業，與食品供應鏈真相，普通的久坐現代人，之所以會不知不覺，攝入比例失衡的過量，BCAA，很大程度上來自於，現代工業化玉米飼養的肉類、禽類和養殖魚類，原來大自然裡的牛羊，本來是吃青草長大的，青草裡的胺基酸和脂肪酸比例天然均衡，而為了加快出欄速度，壓低肉價，現代集約化養殖場普遍給牛豬，雞甚至養殖魚類，餵食大量的工業轉基因玉米，和大豆粕飼料。</p><p class="para" data-end="858" data-sec="3" data-start="822" id="p15"><button aria-label="從 13:42 開始播放" class="spk spk-p" data-end="858" data-start="822" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="822" title="跳到影片這個時間" type="button">13:42</button>而玉米這種穀物本身恰好，富含極高比例的支鏈胺基酸，再加上飼料配方，推動動物迅速催肥長肉，結果使得普通人，每天在超市裡買到的，穀飼牛肉，工業肉雞和養殖魚類，不僅脂肪酸比例，向促炎的Omega-6 大幅傾斜，其中的支鏈胺基酸負荷，也顯著偏高，也加上很多人日常飲食，本身就熱量過剩，缺乏運動，這批多餘的胺基酸，就會順理成章地演變成，粒線體爐膛裡的交通堵塞，講到這裡，我們必須用絕對嚴謹的態度。</p><p class="para" data-end="922" data-sec="3" data-start="858" id="p16"><button aria-label="從 14:18 開始播放" class="spk spk-p" data-end="922" data-start="858" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="858" title="跳到影片這個時間" type="button">14:18</button>辨明科學邊界，免得有人走極端，去搞純素飢餓，或者不敢吃肉，蛋白質依然是，人體極其重要的營養素，尤其是對於中老年人，預防肌肉衰減症（肌少症），維持基礎代謝和免疫系統，每天保證充足且優質的蛋白質，至關重要，真正的解決之道，絕對不是不吃蛋白質，而是做到兩點，第一，把肌肉工地開起來，每週堅持，兩到三次規律的，抗阻力量訓練，哪怕是在家裡做深蹲，俯臥撐，彈力帶或者啞鈴，讓肌肉主動把吃進去的胺基酸吸收利用掉，變成保護代謝的超級海綿，第二，在預算和條件允許的範圍內，儘量減少來歷不明的廉價加工肉製品和不必要的孤立補劑，多選擇草飼放養肉類，散養禽蛋，野生深海小魚以及豆類，堅果等植物與動物結合的多元天然蛋白來源，千萬不要在每天躺著刷手機的同時，還盲目狂喝兩三勺純蛋白粉，或者支鏈胺基酸沖劑。</p><h3 class="chap" data-sec="4" data-start="922" id="ch3">上萬種添加劑如何合法進超市？FDA「GRAS清單」漏洞與化學乳化劑<button aria-label="從 15:22 開始播放" class="spk spk-ch" data-end="1254" data-sec="4" data-start="922" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi1">↑ 回 重點</a></span></h3><p class="para" data-end="984" data-sec="4" data-start="922" id="p17"><button aria-label="從 15:22 開始播放" class="spk spk-p" data-end="984" data-start="922" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="922" title="跳到影片這個時間" type="button">15:22</button>講完了摧毀粒線體的四大食物毒素，在節目後半段，我們要把視野推向更宏觀的維度，很多觀眾在看完前三期和剛才的內容後，心裡一定會憋著一個很大的疑問，既然超加工食品，添加糖，劣質添加劑和工業飼料帶來的代謝代價，如此慘重，為什麼食品監管機構允許這麼多亂七八糟的東西，合法的擺在超市貨架上呢，為什麼垃圾食品反而賣的比新鮮蔬菜和優質肉類便宜那麼多呢，要回答這兩個問題，我們不能靠陰謀論，而必須回到公開的法律條文，FDA的監管歷史以及近百年的農業政策檔案裡，去尋找真實發生過的歷史軌跡，先來看第一個制度漏洞，這在歐美食品安全政策界，幾乎是一個公開討論了幾十年的著名爭議，叫做GRAS 清單漏洞<sup class="call" id="fnc3">3</sup><details class="fn" data-n="3"><summary>註 3</summary><b>3.</b> <span class="fen">U.S. Code of Federal Regulations, 21 CFR 170.30 — Eligibility for classification as generally recognized as safe (GRAS).</span><span class="fzh">美國聯邦法規 21 CFR 170.30，規定一種物質可被認定為「一般認為安全」（GRAS）的條件。影片說業者可自行認定添加劑為 GRAS 而不必事先經 FDA 核准，這是對該制度常見的批評；本次核對的是法規條文本身。<br/>eCFR：<a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-170/subpart-B/section-170.30" rel="noopener" target="_blank">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-170/subpart-B/section-170.30</a><span class="tsgap"></span><a class="tosum" href="#r-gras">👉 參考資料總整理</a></span></details>，這個英文縮寫代表的意思是，公認安全物質清單，故事要從1958年說起，當年美國國會修訂了。</p><p class="para" data-end="1047" data-sec="4" data-start="984" id="p18"><button aria-label="從 16:24 開始播放" class="spk spk-p" data-end="1047" data-start="984" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="984" title="跳到影片這個時間" type="button">16:24</button>聯邦食品藥品和化妝品法案，制定了著名的食品添加劑修正案，立法者的初衷是非常嚴謹且善良的，他們要求任何新加入食品裡的化學添加劑，都必須先向FDA提交詳盡的，毒理學安全實驗資料，經過政府科學家的嚴格審批後才能上市，國會當時考慮到一個現實問題，像食醋，食鹽，小蘇打，黑胡椒，麵粉，這類人類吃了幾千年的家常基礎配料，總不能也要求商家去做昂貴的，動物毒理實驗再審批吧，於是法律就在條款裡開了一個豁免通道，規定那些在合格專家群體中，已經普遍公認為安全的傳統基礎成分，可以免除上市前的強制審批流程，在1958年法案剛剛設立時，整個清單上大約只有170多種常見物質，而且很多早期工作是由監管部門主導梳理的，然而隨著後來幾十年食品工業的爆炸式擴張，為了減輕人手不足的審批壓力。</p><p class="para" data-end="1111" data-sec="4" data-start="1047" id="p19"><button aria-label="從 17:27 開始播放" class="spk spk-p" data-end="1111" data-start="1047" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1047" title="跳到影片這個時間" type="button">17:27</button>FDA在上世紀90年代末，逐漸把原本的審批確認機制，改為了一套自願通報，甚至允許企業自我認定的程式，也就是說，食品公司自己花錢，請幾名顧問專家，開個內部評審會，寫一份評估報告，只要企業內部宣佈，某種新合成的化學乳化劑，代糖，增稠劑，或者防腐劑，符合公認安全標準，它甚至可以不向FDA通報，就直接合法的，把這種全新的化學物質，加進超市的零食和飲料裡，賣給全社會，更耐人尋味的是，如果某家公司主動向FDA，遞交了通報材料，而FDA的科學家看後提出安全疑問，公司甚至可以直接撤回通報，然後轉頭透過自我認定渠道，照樣悄悄使用，正是靠著這條自我認定的超級快車道，當年那個只有170多種，傳統食材的清單，在短短幾十年裡，像滾雪球一樣瘋狂膨脹，如今進入現代食品供應鏈的，各類添加劑，香料防腐劑和化學修飾成分。</p><p class="para" data-end="1171" data-sec="4" data-start="1111" id="p20"><button aria-label="從 18:31 開始播放" class="spk spk-p" data-end="1171" data-start="1111" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1111" title="跳到影片這個時間" type="button">18:31</button>已經多達上萬種，直到最近這兩年，美國公共衛生界和FDA，才終於開始正視這個延續了半個多世紀的監管盲區，陸續啟動了旨在強制通報，關閉企業秘密自我認定，漏洞的法規改革探討，而對我們普通消費者來說，在法規徹底完善之前，唯一能保護自己的護身符，就是學會看懂包裝背面的配料表，如果配料表裡出現了一大串你家裡廚房，根本不可能有的化學名詞，不管它包裝正面印著多麼誘人的，零蔗糖或者高蛋白標籤，最好的選擇就是放回貨架，說到這上萬種透過各種途徑，進入現代食品供應鏈的工業添加劑，很多人以為它們無非就是延長保質期的防腐劑，或者讓食品好看的色素，其實真正對我們代謝健康殺傷力最大的，是另外兩類隱形工程師，第一類叫做化學乳化劑，比如配料表裡常見到的羧甲基纖維素（CMC）、聚山梨醇酯-80（P80）以及卡拉膠等等。</p><p class="para" data-end="1236" data-sec="4" data-start="1171" id="p21"><button aria-label="從 19:31 開始播放" class="spk spk-p" data-end="1236" data-start="1171" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1171" title="跳到影片這個時間" type="button">19:31</button>它們的作用是讓本來水油不相容的飲料，冰淇淋，植物奶和麵包保持絲滑濃稠，永不分層，然而，法國與美國佐治亞州立大學<sup class="call" id="fnc4">4</sup><details class="fn" data-n="4"><summary>註 4</summary><b>4.</b> <span class="fen">Chassaing B, Koren O, Goodrich JK, et al. Dietary emulsifiers impact the mouse gut microbiota promoting colitis and metabolic syndrome. Nature. 2015;519(7541):92-6.</span><span class="fzh">〈飲食乳化劑影響小鼠腸道菌群，促進結腸炎與代謝症候群〉，喬治亞州立大學 Chassaing（夏桑）等人，刊於《自然》。小鼠飲用含常見乳化劑（羧甲基纖維素或聚山梨醇酯 80）的水後，腸道菌改變，出現低度發炎、代謝症候群，易感小鼠並出現結腸炎。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/25731162/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/25731162/</a><span class="tsgap"></span><a class="tosum" href="#r-chassaing2015">👉 參考資料總整理</a></span></details>的免疫學家團隊，曾經在頂級期刊，自然上發表過一項轟動性的研究，研究人員給實驗小鼠，餵食了常見食用濃度範圍內的化學乳化劑，結果發現，這些在傳統毒理測試裡沒有急性毒性的乳化劑，進入腸道後竟然就像強力洗潔精一樣，直接把腸壁表面那層寶貴的黏液保護層給洗薄，溶解掉了，導致腸道細菌長驅直入，貼近腸壁上皮細胞，迅速誘發了嚴重的腸道慢性炎症，腸漏以及代謝症候群，第二類則是食品風味實驗室專門設計出來的極樂點配方，工業食品科學家透過成千上萬次的腦電波，和味覺測試，精準計算出，把多少比例的糖，多少比例的精煉油脂，和多少比例的鈉鹽，混合在一起，能夠在人類大腦的，獎賞迴路裡。</p><p class="para" data-end="1254" data-sec="4" data-start="1236" id="p22"><button aria-label="從 20:36 開始播放" class="spk spk-p" data-end="1254" data-start="1236" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1236" title="跳到影片這個時間" type="button">20:36</button>引爆最高濃度的多巴胺，同時又剛好繞開，胃腸道的飽腹感神經訊號，你以為自己管不住嘴，半夜總想拆開一包薯片，或者餅乾，是因為意志力太差，其實你對抗的是，整個現代食品工程實驗室，傾盡全力研發出來的，神經成癮配方。</p><div class="kpb"><h2 class="kph" id="kpH2">重點 3：農業政策、採購原則與標籤</h2><h3 class="chap" data-sec="5" data-start="1254" id="ch4">為何垃圾食品比蔬菜便宜？1933與1971年美國農業補貼與土壤菌根退化<button aria-label="從 20:54 開始播放" class="spk spk-ch" data-end="1770" data-sec="5" data-start="1254" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi2">↑ 回 重點</a></span></h3></div><p class="para" data-end="1318" data-sec="5" data-start="1254" id="p23"><button aria-label="從 20:54 開始播放" class="spk spk-p" data-end="1318" data-start="1254" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1254" title="跳到影片這個時間" type="button">20:54</button>搞明白了添加劑是怎麼進超市的，接下來我們要解開第二個終極謎題，為什麼那些高糖高精製澱粉，深加工的垃圾食品，價格往往便宜到不可思議，而新鮮的有機綠葉菜和草飼肉類，卻貴得讓人肉痛，甚至連普通蔬菜裡的營養成分，都比一百年前縮水了呢，答案藏在始於上世紀三十年代，並在七十年代徹底定型的，美國農業法案與農業補貼歷史裡，讓我們把歷史指針撥回到1933年，那一年，美國正深陷可怕的經濟大蕭條，和席捲中西部大平原的黑風暴沙塵暴災難之中，西南部和各地大量民眾瀕臨饑荒，而中西部和東北部依然產出了不少糧食，當時政府面臨一個極其現實的物流難題，如果把剛剛收割下來的完整全麥和穀物，裝上火車運往遙遠的災區，因為完整穀物裡保留著富含油脂的胚芽和麩皮，在當時沒有冷鏈運輸的火車車廂裡。</p><p class="para" data-end="1383" data-sec="5" data-start="1318" id="p24"><button aria-label="從 21:58 開始播放" class="spk spk-p" data-end="1383" data-start="1318" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1318" title="跳到影片這個時間" type="button">21:58</button>走不了幾天就會氧化發酸，變質甚至長蟲，於是，為了能讓糧食在長途運輸和長時間儲存中不腐爛，1933年的第一部農業法案大力推動，並補貼了穀物的精細加工，把穀物最營養的麩皮和胚芽剝離掉，做成了只剩下純澱粉，保質期極長的10磅裝白麵粉，在那個饑荒蔓延，和緊接著爆發第二次世界大戰的特殊年代裡，這種去纖維化，延長保質期的食品工業技術，立下了汗馬功勞，它救活了無數災民和前線士兵，但歷史性的拐點出現在1946年戰後，戰爭結束了，大蕭條過去了，冷鏈和物流技術也飛速發展起來，按理說人類本該回歸完整天然的食物結構，然而食品加工企業已經嚐到了低成本，超長保質期和高利潤的甜頭，巨大的商業利益鏈條已經形成，政策不僅沒有退場，反而在戰後一步步加碼固化和擴大，緊接著在1971年。</p><p class="para" data-end="1446" data-sec="5" data-start="1383" id="p25"><button aria-label="從 23:03 開始播放" class="spk spk-p" data-end="1446" data-start="1383" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1383" title="跳到影片這個時間" type="button">23:03</button>另一個徹底改變全世界餐桌的歷史時刻降臨了，當時由於食品價格波動引發通脹壓力，尼克松總統向他的農業部長，厄爾·巴茨下達了一個死命令，不惜一切代價把食品價格壓低，於是厄爾·巴茨走遍美國中西部玉米帶，向農場主們喊出了那句載入農業史冊的口號，要麼做大要麼出局，為了響應做大做強的政策，並拿到政府豐厚的農業補貼，美國農業徹底告別了延續幾千年的傳統輪作，與混合農牧模式，全面轉向了單一作物超大規模工業化種植，也就是愛荷華州一望無際全是轉基因玉米，堪薩斯州全是集中育肥牛廠的局面，政府每年把鉅額農業補貼，源源不斷的砸向四種核心初級農產品，玉米、小麥、大豆和糖料作物，而與此同時，美國對本土糖產業又實施了，長達80多年的進口配額和價格保護政策，人為抬高了傳統蔗糖的國內採購成本。</p><p class="para" data-end="1509" data-sec="5" data-start="1446" id="p26"><button aria-label="從 24:06 開始播放" class="spk spk-p" data-end="1509" data-start="1446" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1446" title="跳到影片這個時間" type="button">24:06</button>食品巨頭們算了一筆賬，既然蔗糖因為配額變貴了，而政府又給玉米發了鉅額補貼，把玉米加工成高果糖玉米糖漿，既便宜的像自來水一樣，甜度又高，保質期又長，何樂而不為呢，於是從上世紀70年代末開始，高果糖玉米糖漿就像決堤的洪水一樣，瞬間灌滿了全世界的可樂瓶，番茄醬，沙拉醬，麵包和優格，而同樣靠補貼壓低成本的玉米和大豆，則變成了廉價的動物飼料，以及工業植物油的原料，這也就是加州大學伯克利分校，詹尼尼農業經濟學基金會<sup class="call" id="fnc5">5</sup><details class="fn" data-n="5"><summary>註 5</summary><b>5.</b> <b class="nc">【未能確認】</b><span class="fen">U.S. farm policy since 1933 and 1970s commodity policy, and the effect on food prices (not confirmed)</span><span class="fzh">影片說 1933 年與 1970 年代的美國農業政策支持玉米、大豆等作物，使加工食品比蔬菜水果便宜；並提到加州大學的詹尼尼農業經濟學基金會與羅代爾研究所的研究。詹尼尼基金會網站存在，但本次沒有找到能核對這些具體說法的資料，因此列為未能確認。<br/>詹尼尼基金會：<a href="https://giannini.ucop.edu/" rel="noopener" target="_blank">https://giannini.ucop.edu/</a><span class="tsgap"></span><a class="tosum" href="#r-subsidy">👉 參考資料總整理</a></span></details>，曾經做過的一項經典經濟學測算，所揭示的真相，經濟學家們在電腦模型裡模擬了一個場景，如果美國把所有的農業補貼全部取消，讓市場自由定價，日常食品價格到底會發生什麼變化，結果令人驚訝，絕大多數天然食物的價格，幾乎不會出現劇烈波動，真正會因為失去補貼而價格上漲的，幾乎只有兩樣東西。</p><p class="para" data-end="1575" data-sec="5" data-start="1509" id="p27"><button aria-label="從 25:09 開始播放" class="spk spk-p" data-end="1575" data-start="1509" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1509" title="跳到影片這個時間" type="button">25:09</button>玉米和糖，換句話說，我們今天在超市裡買到的超加工食品，之所以顯得這麼便宜，其實並不是食物本身沒有成本，而是納稅人用農業補貼，預先替食品工業墊付了原料差價，而在幾年十幾年之後，公眾又不得不花上十倍，百倍的醫保費用去為慢性代謝疾病買單，更令人痛心的是，這種持續半個多世紀的單一作物工業化種植，還對地球表層最寶貴的土壤微生物生態，造成了毀滅性的打擊，在健康的自然生態裡，植物並不是直接靠死土長大的，真正養育植物的，是富含腐殖質的肥沃土壤裡，數以億計的真菌和共生細菌，它們就像植物根系的外部腸道菌群，負責把土壤岩石裡的礦物質，比如鐵、鎂、鉀和微量元素，分解轉化成植物能夠吸收的活性營養，但是，當你連續幾十年在同一塊土地上只種玉米或者大豆，每年還要狂噴殺蟲劑，除草劑，並用重型拖拉機翻耕土地時。</p><p class="para" data-end="1637" data-sec="5" data-start="1575" id="p28"><button aria-label="從 26:15 開始播放" class="spk spk-p" data-end="1637" data-start="1575" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1575" title="跳到影片這個時間" type="button">26:15</button>土壤裡的真菌和微生物群落被殺得乾乾淨淨，原本生機勃勃的活土徹底退化成了毫無生氣的死泥巴，為了能讓莊稼在這種死泥巴裡繼續長出個頭，農民只能拼命往地裡撒氮磷鉀化肥，靠化學氮肥吹出來的西紅柿，青椒和生菜看起來個頭又大，顏色又水靈，但多項跨世紀的農產品營養成分，對比追蹤資料都顯示，與半個世紀甚至100年前相比，現代部分集約化種植，蔬菜裡的鎂、鐵、鈣和維生素含量，出現了大幅度的斷崖式下滑，而且過量噴灑化學氮肥，還會向大氣中釋放大量氧化亞氮，這種氣體，在百年尺度上的溫室效應，捕獲能力大約是二氧化碳的近300倍，對全球氣候同樣造成了沉重負擔，好訊息是，全球的農業科學家，生態學家，以及越來越多覺醒的醫師們，已經開始推動一場，旨在拯救土壤和人類健康的綠色變革。</p><p class="para" data-end="1700" data-sec="5" data-start="1637" id="p29"><button aria-label="從 27:17 開始播放" class="spk spk-p" data-end="1700" data-start="1637" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1637" title="跳到影片這個時間" type="button">27:17</button>在英文裡叫做regenerative，也就是再生農業，與消耗土壤的工業單一種植完全相反，再生農業透過免耕覆蓋作物，多樣化輪作，以及讓食草動物迴歸草地，自然放牧踩踏施肥，重新喚醒土壤裡的微生物和菌根真菌網路，像美國著名的羅代爾研究所等機構，長達幾十年的對比試驗，已經證明在再生土壤裡長出來的蔬菜和草飼肉類，不僅植物化學物，抗氧化劑和礦物質含量顯著高於普通工業農產品，健康的土壤還能像海綿一樣，把大氣中的二氧化碳重新封存回地下，實現農業生態與人類代謝健康的雙贏，要真正看懂這種差距，我們可以看一看微觀土壤生態裡，那場極其精妙的以物易物交易，在沒有噴灑劇毒殺菌劑，和過量合成化肥的肥沃土地上，植物葉片透過光合作用，製造出碳水化合物，然後主動把其中大約20%到40%的液態碳糖分。</p><p class="para" data-end="1765" data-sec="5" data-start="1700" id="p30"><button aria-label="從 28:20 開始播放" class="spk spk-p" data-end="1765" data-start="1700" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1700" title="跳到影片這個時間" type="button">28:20</button>順著根系分泌到土壤裡，去餵養依附在植物根部的叢枝菌根真菌，作為回報，這些像蜘蛛網一樣，向地下延伸幾十倍的真菌菌絲，會幫植物從深層岩石礦脈裡抓取，原本植物根系根本夠不著的，鎂、鋅、鐵、硒以及磷元素，源源不斷的輸送回植物的莖葉和果實裡，而在高強度化肥耕作的工業農田裡，農民直接往根部澆灌大量速效氮磷鉀，植物覺得既然免費快餐就擺在嘴邊，乾脆就不再分泌碳水化合物去養活菌根真菌了，真菌網路於是迅速餓死萎縮，結果就是莊稼雖然靠氮肥吹得枝葉碩大，水分飽滿，賣相極好，但因為失去了真菌搬運工，果實和葉片裡的微量礦物質，和次生代謝抗氧化植物化學物卻大幅縮水，這也是為什麼美國羅代爾研究所，長達40多年的田間系統對比試驗發現，真正採用再生農業模式培育出來的土壤，不僅有機質含量穩步上升。</p><p class="para" data-end="1770" data-sec="5" data-start="1765" id="p31"><button aria-label="從 29:25 開始播放" class="spk spk-p" data-end="1770" data-start="1765" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1765" title="跳到影片這個時間" type="button">29:25</button>抗旱抗澇能力更強，種出來的作物在關鍵營養密度上，也展現出了顯著優勢。</p><h3 class="chap" data-sec="6" data-start="1770" id="ch5">超市採購「5條防坑鐵律」與拆穿「零蔗糖、全麥、人造肉」4大標籤陷阱<button aria-label="從 29:30 開始播放" class="spk spk-ch" data-end="2055" data-sec="6" data-start="1770" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi2">↑ 回 重點</a></span></h3><p class="para" data-end="1836" data-sec="6" data-start="1770" id="p32"><button aria-label="從 29:30 開始播放" class="spk spk-p" data-end="1836" data-start="1770" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1770" title="跳到影片這個時間" type="button">29:30</button>把這四期龐大的知識版圖全部鋪開之後，我知道很多觀眾此刻最想要的，一定是一句落地的話，我們普通人既不是農業部長，也沒法一夜之間改變食品監管法，明天早上醒來走進菜市場和超市，到底該怎麼用這套底層認知，去保護自己和家人的健康呢，在今天這期收官之作的最後，我為你提煉了五條，無需購買任何昂貴補劑，明天就能立刻執行的超市採購，與餐桌防坑鐵律，幫你把前四期學到的所有知識，真正轉化為行動，第一條鐵律，買菜和逛超市時，儘量只沿著超市外圍那一圈轉，你仔細觀察過任何一家，大型超市的佈局嗎，最外圍一圈冷櫃和貨架上擺的，通常是新鮮蔬菜，水果，鮮肉，海鮮，雞蛋和無添加奶製品，這些絕大多數是沒有複雜配料表的原型食物，而超市正中間一排又一排貨架上琳琅滿目，色彩鮮豔的紙盒與塑膠袋裡，裝的幾乎全是去掉了膳食纖維。</p><p class="para" data-end="1903" data-sec="6" data-start="1836" id="p33"><button aria-label="從 30:36 開始播放" class="spk spk-p" data-end="1903" data-start="1836" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1836" title="跳到影片這個時間" type="button">30:36</button>塞滿了添加糖，精煉植物油和各種化學添加劑的超加工食品，少進中間的貨架區，你就已經避開了80%的代謝陷阱，第二條鐵律，在購買任何帶有包裝的食品前，養成三秒鐘看配料表的習慣，而不是看包裝正面的廣告詞，記住兩句口訣，第一，配料表裡的成分是按照添加量從高到低排列的，如果白砂糖，果葡糖漿，濃縮果汁，麥芽糖漿或者任何帶糖字的成分出現在前三位，不管它印著多麼健康的宣傳語，果斷放回去，第二，如果配料表超過五行字，裡面充滿了一串你根本念不順口，也絕對不會在自家廚房調味架上看到的化學名詞，或者出現了氫化植物油，精煉大豆玉米油，說明它經過了高度工業重構，儘量減少購買，在這裡順便幫你拆穿四個超市裡，最常見的包裝文字遊戲陷阱，第一個陷阱叫做零蔗糖或者無添加糖，很多商家雖然沒放白砂糖，卻往配料表裡加了大量的麥芽糖漿。</p><p class="para" data-end="1966" data-sec="6" data-start="1903" id="p34"><button aria-label="從 31:43 開始播放" class="spk spk-p" data-end="1966" data-start="1903" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1903" title="跳到影片這個時間" type="button">31:43</button>濃縮蘋果汁濃縮梨汁或者果葡糖漿，這些成分在肝臟裡的果糖和升糖負擔，絲毫不亞於白砂糖，第二個陷阱叫做全麥或者高纖維宣傳，只要配料表第一位寫著小麥粉，而不是百分之百全麥粉，那它本質上依然是以精製白麵為主，只是撒了一點點麩皮染色而已，第三個陷阱就是我們在前面提到的，零反式脂肪標註，一定要往下翻配料表，只要看到氫化植物油，起酥油，植脂末或者精煉植物油，就說明裡面依然可能含有微量隱藏反式脂肪，積少成多同樣傷血管，第四個陷阱則是近年來非常流行的植物基人造肉或者代餐棒，很多產品打著純素環保健康的旗號，翻開背面卻發現有大豆分離蛋白，麥芽糊精，精煉菜籽油以及十幾種增稠乳化劑強行壓制而成，完全脫離了天然原型食物的結構，學會穿透包裝正面的營銷話術，只看背面的真實配料表。</p><p class="para" data-end="2035" data-sec="6" data-start="1966" id="p35"><button aria-label="從 32:46 開始播放" class="spk spk-p" data-end="2035" data-start="1966" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="1966" title="跳到影片這個時間" type="button">32:46</button>你就能在一瞬間省下無數交智商稅的錢，第三條鐵律，徹底戒掉所有液體形態的糖分，把水果留給牙齒去嚼，無論是碳酸飲料，瓶裝茶飲，風味優格，還是家裡破壁機打出來的純果汁和果昔，都會繞開膳食纖維的減速帶，在十幾分鍾內，讓海量果糖順著門靜脈衝刷肝臟，喝水就喝白開水，蘇打水，純茶或者黑咖啡，想吃甜味時，老老實實直接啃一顆完整的蘋果，藍莓或者草莓，第四條鐵律，最佳化廚房裡的烹飪油脂與肉蛋選擇，把家裡用來高溫煎炒的，精煉大豆油，玉米油等高Omega-6 植物油，逐步替換成初榨橄欖油，酪梨油或者適量的天然奶油和椰子油，多吃深海野生小魚如沙丁魚，青花魚來修補細胞膜，買肉類時在預算範圍內，優先選擇草飼散養來源，並且儘量多用清蒸水煮低溫慢燉，來替代高溫明火焦烤，同時搭配大量富含膳食纖維的，十字花科和深綠色葉菜。</p><p class="para" data-end="2055" data-sec="6" data-start="2035" id="p36"><button aria-label="從 33:55 開始播放" class="spk spk-p" data-end="2055" data-start="2035" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="2035" title="跳到影片這個時間" type="button">33:55</button>把腸道裡的有益菌餵飽，第五條鐵律，也是串聯起我們第一期到第四期的核心靈魂，把吃好飯和規律動起來，睡好覺綁在一起，不要在每天長時間久坐的同時，還盲目疊加大量蛋白粉或者補劑，每週安排兩到三次抗阻力量訓練。</p><div class="kpb"><h2 class="kph" id="kpH3">重點 4：4 週方案與系列總結</h2><h3 class="chap" data-sec="7" data-start="2055" id="ch6">零焦慮「4週漸進式重塑方案」與上班族外食點餐3大護肝技巧<button aria-label="從 34:15 開始播放" class="spk spk-ch" data-end="2257" data-sec="7" data-start="2055" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi3">↑ 回 重點</a></span></h3></div><p class="para" data-end="2123" data-sec="7" data-start="2055" id="p37"><button aria-label="從 34:15 開始播放" class="spk spk-p" data-end="2123" data-start="2055" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="2055" title="跳到影片這個時間" type="button">34:15</button>讓肌肉幫你吸收多餘的血糖和胺基酸，儘量做到睡前三小時不再進食，給細胞裡的自噬環衛工人，留出充足的夜間清理視窗，最後為了防止很多朋友，聽完四期乾貨後感到千頭萬緒，不知道明天早上第一步該從哪裡改起，我幫你把這五條採購與廚房原則，濃縮成了一個完全不製造焦慮的，四周漸進式過渡方案，普通上班族和家庭主婦，都能輕鬆照著執行，第一週，你什麼主食和肉菜都不用大改，只做一件事，那就是徹底清零所有的液體糖，把冰箱裡的碳酸飲料，瓶裝果汁，含糖乳酸菌飲品和風味咖啡，全部請出去，日常只喝白開水，純茶或者黑咖啡，僅僅這一步，就已經能把絕大多數人，每天最兇猛的肝臟果糖，衝擊砍掉一半以上，第二週，把注意力集中到每天的第一頓飯和廚房用油上，把精製甜麵包，油條配甜豆漿或者含糖麥片，替換成兩顆水煮蛋或者炒蛋，搭配無糖全脂優格。</p><p class="para" data-end="2170" data-sec="7" data-start="2123" id="p38"><button aria-label="從 35:23 開始播放" class="spk spk-p" data-end="2170" data-start="2123" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="2123" title="跳到影片這個時間" type="button">35:23</button>一把低糖藍莓或者樹莓，以及一小把原味堅果，同時把炒菜鍋旁邊的精煉玉米油，大豆油換成橄欖油或者酪梨油，當你早上不再用精製碳水引爆血糖過山車時，你會驚訝的發現，上午十點半那種飢腸轆轆，急著找零食吃的衝動，竟然自然消失了，第三週，開始把餐後散步15分鐘，每週兩次的居家抗阻力量練習，以及睡前三小時不再進食，這三件低成本的生物鐘習慣融入日常作息，等到堅持完四周，身體已經初步適應，這種清爽平穩的能量代謝節奏之後，你就可以在下一輪年度體檢時，帶著我們在第二期，梳理出的化驗單自查清單。</p><p class="para" data-end="2232" data-sec="7" data-start="2170" id="p39"><button aria-label="從 36:10 開始播放" class="spk spk-p" data-end="2232" data-start="2170" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="2170" title="跳到影片這個時間" type="button">36:10</button>內分泌科或家庭醫師，做一次高品質的面對面評估，用實實在在的化驗數字，去見證自己肝臟脂肪，和代謝指標的積極變化，說到這裡，可能還有不少，每天加班的上班族會問，我平時中午和晚上，經常沒時間自己做飯，只能點外賣，或者去餐廳吃工作餐，難道就沒辦法實踐這套方案了嗎，其實只要掌握三個點餐，防坑小技巧，你在餐廳裡，照樣能吃的既美味又護肝，第一，點菜時儘量避開糖醋，照燒，蜜汁，拔絲這類重糖重油勾芡的菜餚，那些濃稠亮晶晶的醬汁，往往就是高果糖玉米糖漿，和精煉澱粉的重災區，如果點沙拉或者涼拌菜，主動要求把沙拉醬單獨裝在小碟裡蘸著吃，第二，哪怕桌上擺著一碗白米飯或者麵條，也請刻意調整一下進食順序，先吃掉盤子裡的綠葉蔬菜，和富含纖維的菌菇豆製品，再吃優質蛋白質的魚肉蛋，把主食留在最後吃幾口。</p><p class="para" data-end="2257" data-sec="7" data-start="2232" id="p40"><button aria-label="從 37:12 開始播放" class="spk spk-p" data-end="2257" data-start="2232" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="2232" title="跳到影片這個時間" type="button">37:12</button>臨床連續血糖監測已經反覆證實，僅僅改變進食順序，就能把同一頓飯的餐後血糖峰值，削平30%以上，大幅減輕胰臟負擔，第三，學會帶著幾小包原味混合堅果，或者無糖黑巧克力放在辦公室抽屜裡，下午實在餓了的時候拿來墊肚子，千萬不要讓極度飢餓，把你推向樓下便利店的甜麵包和含糖飲料。</p><h3 class="chap" data-sec="8" data-start="2257" id="ch7">四部曲系列總結與個人醫療健康邊界提醒<button aria-label="從 37:37 開始播放" class="spk spk-ch" data-sec="8" data-start="2257" title="從這裡開始播放" type="button">🔊</button> <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kpi3">↑ 回 重點</a></span></h3><p class="para" data-end="2322" data-sec="8" data-start="2257" id="p41"><button aria-label="從 37:37 開始播放" class="spk spk-p" data-end="2322" data-start="2257" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="2257" title="跳到影片這個時間" type="button">37:37</button>寫到這裡，我們這套總計超過5萬字，橫跨4個篇章的代謝真相深度科普系列，就要正式畫上一個圓滿的句號了，從第一期揭開體重秤背後的外瘦內胖，與果糖肝臟密碼，到第二期帶你看懂化驗單上，提前10年報警的6個隱藏指標，與臨床循證邊界，再到第三期潛入細胞深處，關閉8大衰老開關，直到今天第四期看清支鏈胺基酸的條件規律，食品添加劑監管演變與百年農業補貼的底層劇本，我們希望帶給你的從來不是對食物的恐慌，也不是對現代醫學的排斥，而是一種真正屬於成年人的清醒與自主權，當你徹底看清了哪些食品工業的誘餌，只是為了製造短期的味覺成癮，而哪些真正的全食物營養能夠滋養你的細胞和粒線體時，你就不再需要被鋪天蓋地的網紅，養生廣告牽著鼻子走，也不會因為偶爾在聚會時，吃了一塊蛋糕，而陷入無謂的焦慮和自責。</p><p class="para" data-end="2385" data-sec="8" data-start="2322" id="p42"><button aria-label="從 38:42 開始播放" class="spk spk-p" data-end="2385" data-start="2322" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="2322" title="跳到影片這個時間" type="button">38:42</button>你知道自己身體底層的引擎，是如何運轉的，你也知道第二天，該用怎樣的一頓天然全食物，和一次輕鬆的散步，把身體的平衡穩穩的拉回來，這種建立在科學認知之上的，從容與篤定，才是健康管理最迷人的地方，當然在系列落幕的最後一刻，我們依然要重申那句，最嚴謹也最負責任的健康提醒，科普影片提供的是，科學原理與生活方式的底層框架，絕不能代替專業醫師的個體化臨床診斷，如果你已經存在明確的心腦血管疾病，脂肪肝，糖尿病或者腎臟問題，任何飲食調整，運動強度的增加，以及藥物的變動，都一定要帶著科學的知識，去和你的主治醫師，充分溝通後穩步推進，如果你完整追完了這四期，長達近三個小時的深度長影片，我相信你現在看待一頓飯，一張體檢單，甚至整個食品世界的眼光，都已經和以前完全不一樣了，如果這個系列真正幫到了你，或者你的家人。</p><p class="para" data-sec="8" data-start="2385" id="p43"><button aria-label="從 39:45 開始播放" class="spk spk-p" data-start="2385" title="從這裡開始播放" type="button">🔊</button><button class="ts tsbtn" data-start="2385" title="跳到影片這個時間" type="button">39:45</button>歡迎點個讚，在評論區留下你的思考與收穫，也可以把這個四集系列收藏，並轉發給身邊最在乎健康的朋友，照顧好你的肝臟，餵飽你的腸道菌群，守住你的粒線體活力，我是你們的科普夥伴，我們下一個硬核深度系列，再見，感謝觀看。</p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc">↑ 回 目錄</a>　<a href="#kp">↑ 回 重點</a></span></h2>
+<p class="note">共 5 筆：已核實 4 筆（本次以 PubMed、Crossref 或出版者頁面逐筆確認），未能確認 1 筆。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">註 1</span>・已核實・來源訪談</div><div class="fen">The Doctor's Farmacy with Mark Hyman, MD — “You’ll NEVER Reverse Insulin Resistance Until You Fix THIS | Dr. Robert Lustig” (2022-11-02, 1 h 15 min)</div><div>Mark Hyman 醫師主持的播客《The Doctor's Farmacy》，來賓 Robert Lustig（羅伯特·拉斯蒂格）教授（加州大學舊金山分校兒科內分泌學榮譽教授）；本系列四集的原始訪談。節目說明列出的主題包括外瘦內胖、把兒童飲食中的糖換成澱粉的試驗、檢查胰島素抵抗的化驗，以及從糖化到自噬的八個生物過程，和四集的主題相符。頻道說明本系列不直接使用原始節目音訊，並加入已發表的研究。</div><div class="rl">YouTube：<a href="https://www.youtube.com/watch?v=Lpsmq6S7BMQ" rel="noopener" target="_blank">https://www.youtube.com/watch?v=Lpsmq6S7BMQ</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<div class="ref" id="r-newgard2009"><div class="rst ok"><span class="fnl">註 2</span>・已核實・論文</div><div class="fen">Newgard CB, An J, Bain JR, et al. A branched-chain amino acid-related metabolic signature that differentiates obese and lean humans and contributes to insulin resistance. Cell Metab. 2009;9(4):311-26.</div><div>〈區分肥胖與瘦者、並促成胰島素抵抗的支鏈胺基酸相關代謝特徵〉，杜克大學 Newgard（紐加德）等人，刊於《細胞代謝》。肥胖且有胰島素抵抗的人，血液中支鏈胺基酸較高；在高脂飲食中加入支鏈胺基酸的大鼠出現胰島素抵抗。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/19356713/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/19356713/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1016/j.cmet.2009.02.002" rel="noopener" target="_blank">https://doi.org/10.1016/j.cmet.2009.02.002</a></div><div class="rback"><a class="rb" href="#fnc2">↩ 回 註2</a></div></div>
+<div class="ref" id="r-gras"><div class="rst ok"><span class="fnl">註 3</span>・已核實・法規資料</div><div class="fen">U.S. Code of Federal Regulations, 21 CFR 170.30 — Eligibility for classification as generally recognized as safe (GRAS).</div><div>美國聯邦法規 21 CFR 170.30，規定一種物質可被認定為「一般認為安全」（GRAS）的條件。影片說業者可自行認定添加劑為 GRAS 而不必事先經 FDA 核准，這是對該制度常見的批評；本次核對的是法規條文本身。</div><div class="rl">eCFR：<a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-170/subpart-B/section-170.30" rel="noopener" target="_blank">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-170/subpart-B/section-170.30</a></div><div class="rback"><a class="rb" href="#fnc3">↩ 回 註3</a></div></div>
+<div class="ref" id="r-chassaing2015"><div class="rst ok"><span class="fnl">註 4</span>・已核實・論文</div><div class="fen">Chassaing B, Koren O, Goodrich JK, et al. Dietary emulsifiers impact the mouse gut microbiota promoting colitis and metabolic syndrome. Nature. 2015;519(7541):92-6.</div><div>〈飲食乳化劑影響小鼠腸道菌群，促進結腸炎與代謝症候群〉，喬治亞州立大學 Chassaing（夏桑）等人，刊於《自然》。小鼠飲用含常見乳化劑（羧甲基纖維素或聚山梨醇酯 80）的水後，腸道菌改變，出現低度發炎、代謝症候群，易感小鼠並出現結腸炎。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/25731162/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/25731162/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1038/nature14232" rel="noopener" target="_blank">https://doi.org/10.1038/nature14232</a></div><div class="rback"><a class="rb" href="#fnc4">↩ 回 註4</a></div></div>
+<div class="ref" id="r-subsidy"><div class="rst nc"><span class="fnl">註 5</span>・未能確認・資料</div><div class="fen">U.S. farm policy since 1933 and 1970s commodity policy, and the effect on food prices (not confirmed)</div><div>影片說 1933 年與 1970 年代的美國農業政策支持玉米、大豆等作物，使加工食品比蔬菜水果便宜；並提到加州大學的詹尼尼農業經濟學基金會與羅代爾研究所的研究。詹尼尼基金會網站存在，但本次沒有找到能核對這些具體說法的資料，因此列為未能確認。</div><div class="rl">詹尼尼基金會：<a href="https://giannini.ucop.edu/" rel="noopener" target="_blank">https://giannini.ucop.edu/</a></div><div class="rback"><a class="rb" href="#fnc5">↩ 回 註5</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>影片說久坐時喝蛋白粉或補充支鏈胺基酸會傷肝：影片沒有指出直接的人體研究，本次未能確認。</li><li>影片說土壤菌根因化學農業而退化：影片沒有指出出處，本次未能確認。</li><li>影片說反式脂肪與某些炒菜用油會損害粒線體的具體機制：影片沒有指出出處，本次未能確認。</li></ul>
+<p class="back-end"><a href="#toc">↑ 回 目錄</a>　<a href="#kp">↑ 回 重點</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">體重正常甚至偏瘦，為何也得脂肪肝與糖尿病？ | 第一期<br/><span class="tsub">揭開「外瘦內胖」、果糖代謝與胰島素抵抗的底層真相！</span></span><br/><a href="https://drive.google.com/file/d/1hWqufEOqSVJOl_nSYrM2E7sSZz6hWBrO/view?usp=sharing" rel="noopener" target="_blank">電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1hWqufEOqSVJOl_nSYrM2E7sSZz6hWBrO/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/100SPt-D3LaO_6k0AKeRpl_JfZHAqnzu_/view?usp=sharing" rel="noopener" target="_blank">手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/100SPt-D3LaO_6k0AKeRpl_JfZHAqnzu_/view?usp=sharing</span></a><span class="weblink"><br/><a href="s6e1.html">🌐 整理稿網頁版</a></span></span><span class="epgrp"><span class="stitle">年年體檢正常，為何突然心梗或得糖尿病？ | 第二期<br/><span class="tsub">內分泌泰斗教你看懂6大隱藏指標，提前10年揪出胰島素抵抗！</span></span><br/><a href="https://drive.google.com/file/d/1bm4Sg5jBGx21nG-bVfQUsfCnu4xv8JFt/view?usp=sharing" rel="noopener" target="_blank">電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1bm4Sg5jBGx21nG-bVfQUsfCnu4xv8JFt/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1KI6W59teuS9uTn1zPlg2uAShaoU8lxLB/view?usp=sharing" rel="noopener" target="_blank">手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1KI6W59teuS9uTn1zPlg2uAShaoU8lxLB/view?usp=sharing</span></a><span class="weblink"><br/><a href="s6e2.html">🌐 整理稿網頁版</a></span></span><span class="epgrp"><span class="stitle">揭秘驅動衰老與慢性病的8大細胞開關！ | 第三期<br/><span class="tsub">從抗糖化、粒線體、腸漏到諾獎「細胞自噬」，為何運動跑不贏飲食？</span></span><br/><a href="https://drive.google.com/file/d/1eiKr-QqN1oVOuHW_i4U4oe-Fj7zT01Oh/view?usp=sharing" rel="noopener" target="_blank">電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1eiKr-QqN1oVOuHW_i4U4oe-Fj7zT01Oh/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1OiLeRkNy3V6yqd6HL_5CG4VmxMGCSiEE/view?usp=sharing" rel="noopener" target="_blank">手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1OiLeRkNy3V6yqd6HL_5CG4VmxMGCSiEE/view?usp=sharing</span></a><span class="weblink"><br/><a href="s6e3.html">🌐 整理稿網頁版</a></span></span><span class="epgrp"><span class="stitle">久坐喝蛋白粉竟會傷肝？ | 第四期（收官篇）<br/><span class="tsub">內分泌教授揭秘超市4大粒線體陷阱、「零蔗糖」套路與4週全食物採購指南！</span></span><br/><a href="https://drive.google.com/file/d/1AvD722ZbbxwzyYLaiHRBj8PXc4gKPQCA/view?usp=sharing" rel="noopener" target="_blank">電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1AvD722ZbbxwzyYLaiHRBj8PXc4gKPQCA/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/14LlRltLfzDw0eyNBQ6zOEtIVtwUNJWJX/view?usp=sharing" rel="noopener" target="_blank">手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/14LlRltLfzDw0eyNBQ6zOEtIVtwUNJWJX/view?usp=sharing</span></a>（目前）<span class="weblink"><br/><a href="s6e4.html">🌐 整理稿網頁版</a><span>（目前）</span></span></span></p></div>
+</section>
+<p class="back-end"><a href="index.html#s6">⬆ 回總覽</a></p>
+</main>
+<script>window.EP={"vid": "23LAXJsg1gs", "chapters": [{"sec": 1, "id": "ch0", "start": 1, "title": "引言：從微觀細胞回到超市貨架，為何戒掉奶茶後依然可能踩坑？", "end": 151}, {"sec": 2, "id": "ch1", "start": 151, "title": "摧毀粒線體的4大食物負擔：果糖、酒精、反式脂肪與中式炒菜用油誤區", "end": 444}, {"sec": 3, "id": "ch2", "start": 444, "title": "健身族必看：支鏈胺基酸（BCAA）與蛋白粉為何在久坐時會給肝臟添堵？", "end": 922}, {"sec": 4, "id": "ch3", "start": 922, "title": "上萬種添加劑如何合法進超市？FDA「GRAS清單」漏洞與化學乳化劑", "end": 1254}, {"sec": 5, "id": "ch4", "start": 1254, "title": "為何垃圾食品比蔬菜便宜？1933與1971年美國農業補貼與土壤菌根退化", "end": 1770}, {"sec": 6, "id": "ch5", "start": 1770, "title": "超市採購「5條防坑鐵律」與拆穿「零蔗糖、全麥、人造肉」4大標籤陷阱", "end": 2055}, {"sec": 7, "id": "ch6", "start": 2055, "title": "零焦慮「4週漸進式重塑方案」與上班族外食點餐3大護肝技巧", "end": 2257}, {"sec": 8, "id": "ch7", "start": 2257, "title": "四部曲系列總結與個人醫療健康邊界提醒", "end": null}], "paras": [{"id": "p1", "start": 1, "end": 27, "sec": 1}, {"id": "p2", "start": 27, "end": 92, "sec": 1}, {"id": "p3", "start": 92, "end": 151, "sec": 1}, {"id": "p4", "start": 151, "end": 212, "sec": 2}, {"id": "p5", "start": 212, "end": 277, "sec": 2}, {"id": "p6", "start": 277, "end": 337, "sec": 2}, {"id": "p7", "start": 337, "end": 403, "sec": 2}, {"id": "p8", "start": 403, "end": 444, "sec": 2}, {"id": "p9", "start": 444, "end": 506, "sec": 3}, {"id": "p10", "start": 506, "end": 570, "sec": 3}, {"id": "p11", "start": 570, "end": 632, "sec": 3}, {"id": "p12", "start": 632, "end": 694, "sec": 3}, {"id": "p13", "start": 694, "end": 759, "sec": 3}, {"id": "p14", "start": 759, "end": 822, "sec": 3}, {"id": "p15", "start": 822, "end": 858, "sec": 3}, {"id": "p16", "start": 858, "end": 922, "sec": 3}, {"id": "p17", "start": 922, "end": 984, "sec": 4}, {"id": "p18", "start": 984, "end": 1047, "sec": 4}, {"id": "p19", "start": 1047, "end": 1111, "sec": 4}, {"id": "p20", "start": 1111, "end": 1171, "sec": 4}, {"id": "p21", "start": 1171, "end": 1236, "sec": 4}, {"id": "p22", "start": 1236, "end": 1254, "sec": 4}, {"id": "p23", "start": 1254, "end": 1318, "sec": 5}, {"id": "p24", "start": 1318, "end": 1383, "sec": 5}, {"id": "p25", "start": 1383, "end": 1446, "sec": 5}, {"id": "p26", "start": 1446, "end": 1509, "sec": 5}, {"id": "p27", "start": 1509, "end": 1575, "sec": 5}, {"id": "p28", "start": 1575, "end": 1637, "sec": 5}, {"id": "p29", "start": 1637, "end": 1700, "sec": 5}, {"id": "p30", "start": 1700, "end": 1765, "sec": 5}, {"id": "p31", "start": 1765, "end": 1770, "sec": 5}, {"id": "p32", "start": 1770, "end": 1836, "sec": 6}, {"id": "p33", "start": 1836, "end": 1903, "sec": 6}, {"id": "p34", "start": 1903, "end": 1966, "sec": 6}, {"id": "p35", "start": 1966, "end": 2035, "sec": 6}, {"id": "p36", "start": 2035, "end": 2055, "sec": 6}, {"id": "p37", "start": 2055, "end": 2123, "sec": 7}, {"id": "p38", "start": 2123, "end": 2170, "sec": 7}, {"id": "p39", "start": 2170, "end": 2232, "sec": 7}, {"id": "p40", "start": 2232, "end": 2257, "sec": 7}, {"id": "p41", "start": 2257, "end": 2322, "sec": 8}, {"id": "p42", "start": 2322, "end": 2385, "sec": 8}, {"id": "p43", "start": 2385, "end": null, "sec": 8}], "duration": 2465, "next": null, "series": 6, "label": "第四期"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播到結尾, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播到結尾';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播到結尾」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>
