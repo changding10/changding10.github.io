@@ -92,14 +92,23 @@ details.fn summary{cursor:pointer;color:var(--navy)}
 .chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
 button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
 .tocplay{margin-left:.4em}
+/* jump to current paragraph */
+.nowrow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:3px}
+.nowrow .now{margin-top:0}
+button.nowcur{border:0;background:none;padding:0;margin:0;font:inherit;color:#555;cursor:pointer;text-align:left}
+button.nowcur:hover b,button.nowcur:focus-visible b{text-decoration:underline}
+button.jumpnow{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:1px 9px;font-size:13px;white-space:nowrap;cursor:pointer;line-height:1.6}
+button.jumpnow:active{background:#f3e6c4}
+.jumpflash{animation:jumpflash 2.2s ease-out}
+@keyframes jumpflash{0%{background:#ffd76a;box-shadow:0 0 0 6px #ffd76a}60%{background:#ffe9a3;box-shadow:0 0 0 6px #ffe9a3}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
 @media (min-width:800px){ :root{--fs:19px} }
 </style></head>
 <body>
 <div class="player-shell" id="playerShell">
  <div class="player-inner">
   <div class="utility">
-   <a href="index.html#s4">⬆ 回總覽</a>
-   <a href="https://drive.google.com/file/d/19iU4JyfxPiNaKmQ-IYtWAe2Gq7lI99zu/view?usp=sharing" target="_blank" rel="noopener">📄 回到 PDF</a><span style="font-size:13px">（<a href="https://drive.google.com/file/d/1-dpA44nESPUa1hY9QFtNSbF92-ggBCQQ/view?usp=sharing" target="_blank" rel="noopener">💻 電腦版</a>）</span>
+   <a href="index.html#s4">← 01健康知識 總覽</a>
+   PDF：<a href="https://drive.google.com/file/d/19iU4JyfxPiNaKmQ-IYtWAe2Gq7lI99zu/view?usp=sharing" target="_blank" rel="noopener">手機版</a> ／ <a href="https://drive.google.com/file/d/1-dpA44nESPUa1hY9QFtNSbF92-ggBCQQ/view?usp=sharing" target="_blank" rel="noopener">電腦版</a>
    <a href="https://youtu.be/Ug4UPsJ2Zg0" target="_blank" rel="noopener">▶ YouTube 原片</a>
    <span class="grow"></span>
    <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
@@ -220,7 +229,7 @@ button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
     var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
     var c = chapOf(t);
     var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
-    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+    el.innerHTML = '<button type="button" class="nowcur" data-jumpnow="1" title="跳到目前播放的段落">' + (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '目前：') + fmt(t) + '</button>　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
   }
 
   function doSeek(sec, play){
@@ -288,6 +297,43 @@ button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
   }
   var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
   setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  // 📍 跳到目前段落
+  function jumpToNow(){
+    var t = 0;
+    try { if (ready && player && player.getCurrentTime) t = player.getCurrentTime() || 0; } catch(e){}
+    var p = paraOf(t);
+    var el = p ? document.getElementById(p.id) : null;
+    if (!el && curPara) el = curPara;
+    if (!el){ var c = chapOf(t); el = c ? document.getElementById(c.id) : null; }
+    if (!el){ el = document.querySelector('section.transcript') || document.querySelector('main'); }
+    if (!el) return;
+    highlight(t);
+    setStick();
+    var sh = shell ? shell.offsetHeight : 0;
+    var r = el.getBoundingClientRect();
+    var avail = window.innerHeight - sh;
+    var off = r.height < avail - 16 ? (avail - r.height) / 2 : 8;
+    var top = r.top + window.pageYOffset - sh - off;
+    window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
+    var fe = el;
+    fe.classList.remove('jumpflash'); void fe.offsetWidth; fe.classList.add('jumpflash');
+    setTimeout(function(){ fe.classList.remove('jumpflash'); }, 2300);
+  }
+  (function(){
+    var nowEl = $('#now'); if (!nowEl) return;
+    var row = document.createElement('div'); row.className = 'nowrow';
+    nowEl.parentNode.insertBefore(row, nowEl); row.appendChild(nowEl);
+    var jb = document.createElement('button'); jb.type = 'button'; jb.id = 'jumpNow'; jb.className = 'jumpnow';
+    jb.textContent = '📍 跳到目前段落'; jb.title = '捲動到影片目前播放到的段落';
+    row.appendChild(jb);
+    jb.onclick = jumpToNow;
+  })();
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-jumpnow]') : null;
+    if (!b) return;
+    e.preventDefault(); jumpToNow();
+  });
 
   function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
   var paramsHandled = false;
