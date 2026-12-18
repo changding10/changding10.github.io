@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 發酵食物｜發酵食物精選｜羅伊氏乳酸菌 3/5｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{display:inline-block;float:none;margin:0 4px 0 0;padding:1px 2px;vertical-align:-0.12em}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+.utility .pdf-links{font-size:13.5px;white-space:nowrap}
+.jump-cur{background:#e8f0fe;color:#1d3557;border:1px solid #b6c9e8;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;font-weight:600}
+.jump-cur:hover{background:#d4e3fc}
+.para.jump-flash{outline:2px solid #1a5fb4;background:#fff4cc !important;transition:background .4s ease}
+
+.switch3.webnow{font-size:.86em;color:#444;line-height:1.7;margin:.15em 0 .35em}
+.switch3.webnow .cur{font-weight:bold;color:var(--navy)}
+
+/* L. reuteri additions */
+.spk-lbl{display:block;font-size:.76em;color:#6b5a2e;font-weight:bold;margin:.6em 0 .1em;line-height:1.6}
+.callout{background:#fff6d9;border:1px solid #ecdca4;border-left:5px solid #e9c46a;border-radius:8px;padding:8px 12px;margin:.6em 0 1em;font-size:.95em;line-height:1.85}
+.callout p{margin:0 0 .6em}
+.callout .src{font-size:.85em;color:#555}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 1em}
+table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:.8em;line-height:1.65}
+table.cmp th,table.cmp td{border:1px solid #d8cdb4;padding:6px 8px;vertical-align:top;text-align:left}
+table.cmp th{background:#ebe3d0;color:#1d3557}
+table.cmp td:first-child{font-weight:bold;color:#1d3557;background:#fffaf0}
+table.cmp tr:nth-child(even) td{background:#fffdf7}
+table.cmp tr:nth-child(even) td:first-child{background:#fbf6ec}
+.cmp-note{font-size:.8em;color:#555;line-height:1.7}
+</style><link rel="stylesheet" href="../assets/hw-upgrade.css?v=20261218a">
+</head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="catalog.html#ep-s10e4">← Dr. Berg 總覽</a>
+   <span class="pdfsw">整理稿 PDF：<a href="https://drive.google.com/file/d/1xhiCY_SJToxmlzRBmnB2CB9cUfyA6KxS/view?usp=sharing" target="_blank" rel="noopener">手機版</a><span class="sl">／</span><a href="https://drive.google.com/file/d/1mHT8XsUduJLzx2YHa0dVHDht1d6sk3pS/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></span>
+   <a href="https://youtu.be/AUdebnut7fM" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器瀏覽」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">發酵食物｜發酵食物精選｜羅伊氏乳酸菌 3/5</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="jumpCur" class="jump-cur" title="捲動到目前播放的段落">📍 跳到目前段落</button>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s10e3.html">⏮ 上一支</a><a href="s10e5.html">下一支 ⏭</a>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="catalog.html#ep-s10e4">← Dr. Berg 總覽</a></div>
+ </div>
+</div>
+<main class="wrap">
+<section class="cover">
+<div class="series">發酵食物精選｜羅伊氏乳酸菌 3/5</div>
+<div class="switch3 webnow"><span class="cur">🌐 網頁版（同步朗讀）（目前）</span></div>
+<h1>羅伊氏乳酸菌優格「新版簡化做法」：不再需要壓碎 10 顆益生菌錠！（附三種官方配方差異對照表）</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/AUdebnut7fM" rel="noopener" target="_blank">https://youtu.be/AUdebnut7fM</a>（約 4 分 39 秒）<br/>
+原影片（英文）：<a href="https://www.youtube.com/watch?v=aHfqE_zLPxE" rel="noopener" target="_blank">https://www.youtube.com/watch?v=aHfqE_zLPxE</a>（約 4 分 39 秒，頻道：William Davis, MD）<br/>講者：Dr. William Davis（William Davis 醫師）<br/>系列：發酵食物精選｜羅伊氏乳酸菌 3/5<br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLe8F2MgYXwN8" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLe8F2MgYXwN8</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 William Davis 醫師（William Davis, MD 頻道）原影片；中文翻譯與整理稿由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；開始補充劑、改變飲食或正在用藥、懷孕或哺乳者，不用害怕跟醫師討論，可以帶著自己的健康紀錄、飲食計畫和問題一起跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬇ 回目錄</a></span></h2><div class="summary"><p>心臟科出身、著有《小麥完全真相》（Wheat Belly）與《超級腸道》（Super Gut）的 William Davis 醫師，在這支精簡實作教學中示範最新簡化版的羅伊氏乳酸菌（Lactobacillus reuteri）優格做法。過去的早期配方因使用嬰兒用低菌數益生菌錠，必須一次壓碎 10 顆錠劑且仍偶有失敗；如今改用高菌數膠囊（如 100 億～500 億菌數的 MyReuteri）或單包菌種粉，只需 1 顆膠囊或 1 包菌粉，搭配 1 大匙菊苣纖維（inulin）與有機半脂鮮奶油（或全脂鮮奶），在接近體溫的華氏 100 度（約攝氏 37.8 度）下發酵 36 小時，就能做出濃稠到用湯匙舀起可站立的高菌數發酵成品。</p><p>本整理稿也一併收錄「三種官方配方差異對照表」，將 William Davis 醫師這支 4 分 39 秒新版簡化做法、Dr. Berg 官方網站提供的免費文字指南（How to Make L. Reuteri Yogurt PDF），以及 Dr. Berg 訪談片尾 2 分 43 秒實作示範的菌種用量、菊苣纖維比例、溫度設定與後續續種重點逐項比對，幫助大家一次看懂、輕鬆做成功。</p><p>如您本身有嚴重免疫功能低下、正在住院治療或服用特定處方藥物，開始食用高菌數自製發酵乳品前不用害怕跟醫師討論，可以帶著自己的健康紀錄、飲食計畫和問題一起跟醫師討論，找出最適合自己身體的步調。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬇ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>【告別壓碎 10 顆錠劑】</b>早期配方使用嬰兒專用低菌數益生菌錠才需要壓碎 10 顆；改用高菌數膠囊（100 億／200 億／500 億 CFU）或單包菌種粉後，每次只需 1 顆或 1 包即可穩定發酵。</li><li id="kpi1"><b>【三大核心材料】</b>1 顆高菌數羅伊氏乳酸菌膠囊（或 1 包菌種粉）＋ 1 大匙菊苣纖維粉（inulin，作為益生菌的「肥料」）＋ 1 夸脫（約 946 毫升）有機半脂鮮奶油（half-and-half）或全脂鮮奶。</li><li id="kpi2"><b>【避免結塊的關鍵手法】</b>乾燥的菌粉與菊苣纖維一次倒入大量液體容易結塊；先只加 2～3 大匙鮮奶油徹底攪散壓勻成滑順糊狀（約 1 分鐘），再倒入剩餘液體攪拌均勻。</li><li id="kpi3"><b>【溫度與時間缺一不可】</b>選擇可精準控溫的發酵設備，維持接近人體體溫的華氏 98～102 度（本片設定 100°F／約 37.8°C），完整發酵 36 小時才能達到高菌數與濃稠立勺質地。</li><li id="kpi4"><b>【改用罐裝椰奶的額外提醒】</b>若對乳製品過敏想改用罐裝椰奶，因椰奶容易油水分離，須在「加菌前」先加入少量關華豆膠（guar gum）並用手持攪拌棒打勻，再進行接種與發酵。</li><li id="kpi5"><b>【三種官方版本重點一致、僅微幅差異】</b>無論是 Davis 醫師 4:39 版（100°F、1 大匙菊苣纖維）、Dr. Berg 官方 PDF 指南（99°F／37°C、1 大匙菊苣纖維），或訪談片尾 2:43 示範（99°F、2 大匙菊苣纖維、每日食用半杯），核心皆為「高菌數起始菌種＋水浴均溫控溫＋發酵滿 36 小時＋冷藏定型」。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#transcript">整理逐字稿（英中對照）</a><ul><li id="toc-sec-1"><a href="#ch1"><span class="tt">0:00</span>　為什麼不用再壓碎 10 顆錠劑？高菌數膠囊與菌種粉介紹</a></li><li id="toc-sec-2"><a href="#ch2"><span class="tt">0:48</span>　必備器具與乳品／椰奶基底選擇</a></li><li id="toc-sec-3"><a href="#ch3"><span class="tt">2:13</span>　實作調配：加菌、加菊苣纖維與「少量液體化開結塊」技巧</a></li><li id="toc-sec-4"><a href="#ch4"><span class="tt">3:30</span>　100°F 發酵 36 小時與濃稠立勺成品開箱</a></li></ul></li><li class="kpe" id="toc-cmp"><a class="tk" href="#cmp">三種官方羅伊氏乳酸菌優格做法差異對照表</a></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2 id="transcript">整理逐字稿（英中對照） <span class="back"><a href="#toc">⬆ 回目錄</a></span></h2>
+<p class="note">依原片英文字幕整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段中文第一行左側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。本集英文字幕來自 YouTube 頁面全文逐字稿，段落時間戳為依字數比例推算之參考位置。</p>
+<h3 class="chap" data-sec="1" data-start="0" id="ch1">第 1 段：為什麼不用再壓碎 10 顆錠劑？高菌數膠囊與菌種粉介紹<button aria-label="從 00:00:00 開始播放" class="spk spk-ch" data-sec="1" data-start="0" data-end="48" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a></span></h3>
+<div class="spk-lbl">William Davis 醫師</div>
+<p class="bp para" data-sec="1" data-start="0" data-end="24" id="p1"><button class="ts tsbtn" data-start="0" data-end="24" title="跳到影片這個時間" type="button">0:00</button><span class="en" lang="en">It&#x27;s become a lot easier to make lactobacillus reuteri yogurt. You recall in the original recipe, we had to start with 10 tablets and then crush them to get the starting microbes that then ferment into the L. reuteri yogurt. Well, the reason we did that was because the tablets were made for infants. So each tablet had a very low number of microbes.</span><span class="zh"><button aria-label="從 00:00:00 開始播放" class="spk spk-p" data-start="0" data-end="24" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>現在製作羅伊氏乳酸菌（Lactobacillus reuteri）優格變得簡單多了。還記得在最早的配方裡，我們必須先拿 10 顆益生菌錠並把它們壓碎，才能取得足夠的起始菌種來發酵成羅伊氏乳酸菌優格。當初之所以得這麼做，是因為那些錠劑原本是專為嬰兒設計的，所以每一顆的菌數非常低。</span></p>
+<p class="bp para" data-sec="1" data-start="24" data-end="48" id="p2"><button class="ts tsbtn" data-start="24" data-end="48" title="跳到影片這個時間" type="button">0:24</button><span class="en" lang="en">We had to combine 10 and even then sometimes we had difficulty in getting it a final end product that was satisfactory. That&#x27;s the reason I came out with these two alternatives as my reuteri in capsule form in 10, 20, or 50 billion counts per per capsule or as just little packets as a starter culture. All All will work.</span><span class="zh"><button aria-label="從 00:00:24 開始播放" class="spk spk-p" data-start="24" data-end="48" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>我們必須一次用上 10 顆，即便如此，有時候還是很難發酵出令人滿意的成品。這正是我推出這兩種替代方案的原因：一款是膠囊形式的 MyReuteri，每顆含有 100 億、200 億或 500 億菌數；另一款則是小包裝的菌種粉。這兩種方式全都能順利發酵。</span></p>
+<h3 class="chap" data-sec="2" data-start="48" id="ch2">第 2 段：必備器具與乳品／椰奶基底選擇<button aria-label="從 00:00:48 開始播放" class="spk spk-ch" data-sec="2" data-start="48" data-end="133" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a></span></h3>
+<div class="spk-lbl">William Davis 醫師</div>
+<p class="bp para" data-sec="2" data-start="47" data-end="74" id="p3"><button class="ts tsbtn" data-start="47" data-end="74" title="跳到影片這個時間" type="button">0:48</button><span class="en" lang="en">So we&#x27;re going to need a number of things. We&#x27;re going to need a device that can keep the yogurt fermenting at about human body temperature, roughly 100° Fahrenheit, not really 98 to 102° Fahrenheit. Going to need a container, of course, to preferably glass or ceramic. You need a means to cover it. Could be Saran wrap, could be just the cover for a device for a for a bowl.</span><span class="zh"><button aria-label="從 00:00:48 開始播放" class="spk spk-p" data-start="47" data-end="74" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>接下來我們會需要幾樣工具。首先是一台能將優格維持在接近人體體溫（大約華氏 100 度，精確來說是華氏 98 至 102 度，約攝氏 36.7 至 38.9 度）持續發酵的機器。當然還需要一個容器，最好是玻璃或陶瓷材質，以及用來覆蓋容器的蓋子——保鮮膜也可以，或是容器／機器附的專用蓋子都行。</span></p>
+<p class="bp para" data-sec="2" data-start="74" data-end="106" id="p4"><button class="ts tsbtn" data-start="74" data-end="106" title="跳到影片這個時間" type="button">1:14</button><span class="en" lang="en">You will need clean utensils, of course, and you&#x27;ll need some I like to use organic half and half. It doesn&#x27;t have to be half and half. It could be whole milk. Some people like to use coconut milk, but if you do use coconut milk, canned coconut milk, please see my recipe for using canned coconut milk. There&#x27;s a couple of additional steps that are required cuz coconut milk has the tendency to separate, and we have to take a couple of steps.</span><span class="zh"><button aria-label="從 00:01:15 開始播放" class="spk spk-p" data-start="74" data-end="106" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>當然也要準備乾淨的攪拌器具，以及液體基底。我個人喜歡用有機半脂鮮奶油（half-and-half），不過不一定要用半脂鮮奶油，全脂鮮奶也可以。有些人喜歡用罐裝椰奶，但如果你要用罐裝椰奶，請務必參考我針對罐裝椰奶寫的專屬配方，因為椰奶很容易油水分離，需要多做幾個額外步驟。</span></p>
+<p class="bp para" data-sec="2" data-start="106" data-end="133" id="p5"><button class="ts tsbtn" data-start="106" data-end="133" title="跳到影片這個時間" type="button">1:46</button><span class="en" lang="en">Very easy. We add some guar gum and use a stick blender to keep it from separating prior to adding microbes. So see see that recipe separately. So let&#x27;s use organic half and half in this case. So I&#x27;m going to start by taking the contents of one my reuteri capsule, or you could use the contents of one envelope of the starter culture in the in a packet.</span><span class="zh"><button aria-label="從 00:01:46 開始播放" class="spk spk-p" data-start="106" data-end="133" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>做法其實很簡單：在加入益生菌之前，先加一點關華豆膠（guar gum）並用手持攪拌棒打勻，就能防止椰奶分離——這部分請另外參考專屬配方。今天我們就用有機半脂鮮奶油來示範。首先，取一顆 MyReuteri 膠囊裡的菌粉，或者你也可以倒進一小包菌種粉。</span></p>
+<h3 class="chap" data-sec="3" data-start="133" id="ch3">第 3 段：實作調配：加菌、加菊苣纖維與「少量液體化開結塊」技巧<button aria-label="從 00:02:13 開始播放" class="spk spk-ch" data-sec="3" data-start="133" data-end="210" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a></span></h3>
+<div class="spk-lbl">William Davis 醫師</div>
+<p class="bp para" data-sec="3" data-start="132" data-end="159" id="p6"><button class="ts tsbtn" data-start="132" data-end="159" title="跳到影片這個時間" type="button">2:13</button><span class="en" lang="en">But let&#x27;s let&#x27;s use the I&#x27;m going to open the capsule and then pour it into this clean bowl. So I might have to pinch the capsule a few times to encourage the contents to leave. I pre-measured out 1 tablespoon of inulin. Recall that we add inulin. It&#x27;s kind of like adding fertilizer to your backyard garden. You&#x27;re going to get bigger tomatoes and more cucumbers that way.</span><span class="zh"><button aria-label="從 00:02:13 開始播放" class="spk spk-p" data-start="132" data-end="159" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>那我們就用膠囊來示範：我把膠囊打開，將裡面的菌粉倒進這個乾淨的碗裡，過程中可能需要輕捏幾下膠囊，讓裡面的粉末完全倒出來。我已經事先量好 1 大匙的菊苣纖維（inulin）。記得我們加菊苣纖維的道理，就像幫自家後院菜園施肥一樣——這樣番茄才會長得更大顆、小黃瓜也更豐收。</span></p>
+<p class="bp para" data-sec="3" data-start="158" data-end="182" id="p7"><button class="ts tsbtn" data-start="158" data-end="182" title="跳到影片這個時間" type="button">2:39</button><span class="en" lang="en">Same thing here. We get better growth of microbes when we feed them. So that&#x27;s a tablespoon of pre-measured inulin powder. So I add that. Now these dry products tend to clump if you add liquid. So I&#x27;m going to add some organic half and half, but I&#x27;m only going to add maybe a couple tablespoons, two or three tablespoons, and stir.</span><span class="zh"><button aria-label="從 00:02:39 開始播放" class="spk spk-p" data-start="158" data-end="182" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>在這裡也是一樣的道理：給益生菌充足的食物，它們才能繁殖得更好。這就是事先量好的 1 大匙菊苣纖維粉，直接加進去。這類乾燥粉末一碰到液體很容易結塊，所以我先只倒進一點點有機半脂鮮奶油——大概兩、三大匙就好——然後開始攪拌。</span></p>
+<p class="bp para" data-sec="3" data-start="182" data-end="210" id="p8"><button class="ts tsbtn" data-start="182" data-end="210" title="跳到影片這個時間" type="button">3:02</button><span class="en" lang="en">You&#x27;ll see some clumping. So you want to stir well to make sure all the clumps have been broken. It may take a minute or so to break up all those clumps. Once you&#x27;re happy that all the clumps are dissolved, then add the remainder of your of your liquid, whatever you&#x27;re using. This is organic half and half. And then of course stir to uniformly spread the microbes throughout the mixture.</span><span class="zh"><button aria-label="從 00:03:02 開始播放" class="spk spk-p" data-start="182" data-end="210" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>你會看到表面有些結塊，所以要仔細攪勻，確保所有結塊都徹底散開，大概需要花一分鐘左右把結塊全部壓散攪勻。確認結塊都溶解之後，再把剩下的液體——不管你選的是半脂鮮奶油還是鮮奶，我這裡用的是有機半脂鮮奶油——全部倒進去，接著充分攪拌，讓菌種均勻分布在整份液體中。</span></p>
+<h3 class="chap" data-sec="4" data-start="210" id="ch4">第 4 段：100°F 發酵 36 小時與濃稠立勺成品開箱<button aria-label="從 00:03:30 開始播放" class="spk spk-ch" data-sec="4" data-start="210" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-4">⬆ 回目錄</a></span></h3>
+<div class="spk-lbl">William Davis 醫師</div>
+<p class="bp para" data-sec="4" data-start="209" data-end="236" id="p9"><button class="ts tsbtn" data-start="209" data-end="236" title="跳到影片這個時間" type="button">3:30</button><span class="en" lang="en">Then of course cover. In this case I have a a container that has its own built-in cover, but it could be just plain old plastic wrap or whatever you have. And then of course I put it in this case in this device that I&#x27;ve preset to 100° Fahrenheit for 36 hours. With this device it also comes with a cover for the actual device that contains the yogurt.</span><span class="zh"><button aria-label="從 00:03:30 開始播放" class="spk spk-p" data-start="209" data-end="236" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>接著當然就是蓋上蓋子。我用的這個容器本身附有專用蓋，但如果沒有，用一般保鮮膜或任何合適的蓋子蓋起來都可以。然後把它放進這台我已經預先設定好華氏 100 度（約攝氏 37.8 度）、發酵 36 小時的機器裡。這台機器本身也有外蓋，可以把裝著優格的容器整個蓋住。</span></p>
+<p class="bp para" data-sec="4" data-start="236" data-end="257" id="p10"><button class="ts tsbtn" data-start="236" data-end="257" title="跳到影片這個時間" type="button">3:56</button><span class="en" lang="en">And then now we let it go for 36 hours. So this device comes with its own cover that covers the container with the yogurt as well as the water bath. And so let it sit for 36 hours and we&#x27;ll come back in a little bit. Okay, it&#x27;s 36 hours. Let&#x27;s take a look.</span><span class="zh"><button aria-label="從 00:03:56 開始播放" class="spk spk-p" data-start="236" data-end="257" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>接下來就讓它靜靜發酵 36 小時。這台機器的上蓋會同時罩住優格容器和水浴槽。我們就讓它放滿 36 小時，待會兒再回來看成果。好了，36 小時到了，我們來看看成品吧。</span></p>
+<p class="bp para" data-sec="4" data-start="257" id="p11"><button class="ts tsbtn" data-start="257" title="跳到影片這個時間" type="button">4:17</button><span class="en" lang="en">So the end result should be thick and should stand up as you spoon it out because of the prolonged fermentation, the addition of the prebiotic fiber, all that allowed it to the the yogurt to ferment to a very thick and enriched end result. So there you go. That&#x27;s that&#x27;s how to make Lactobacillus reuteri yogurt.</span><span class="zh"><button aria-label="從 00:04:17 開始播放" class="spk spk-p" data-start="257" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>成品應該非常濃稠，用湯匙舀起來的時候能夠立得起來。正是因為拉長了發酵時間，加上添加了益生元纖維，才能讓優格充分發酵成如此濃郁厚實的成品。就是這麼簡單——這就是製作羅伊氏乳酸菌優格的方法。</span></p>
+</section>
+<section class='special'><h2 id="cmp">三種官方羅伊氏乳酸菌優格做法差異對照表 <span class="back"><a href="#toc-cmp">⬆ 回目錄</a></span></h2><p class="cmp-note">彙整自：(1) William Davis 醫師 4:39 新版簡化做法影片（aHfqE_zLPxE）、(2) Dr. Berg 官方網站《How to Make L. Reuteri Yogurt》免費 PDF 指南（drberg.com）、(3) Dr. Berg 訪談片尾 2:43 實作示範（nZV1oYv5Ddo / RCjQAQuWiYc）。</p><div class="cmp-wrap"><table class="cmp"><colgroup><col style="width:16%"><col style="width:28%"><col style="width:28%"><col style="width:28%"></colgroup><thead><tr><th>比較項目</th><th>Dr. William Davis 4:39 新版簡化做法</th><th>Dr. Berg 官方文字指南（PDF）</th><th>訪談片尾 2:43 實作示範</th></tr></thead><tbody><tr><td class="k">菌種與用量（第一批）</td><td>1 顆高菌數 MyReuteri 膠囊（100 億／200 億／500 億 CFU）或 1 小包菌種粉（取代舊版 10 顆嬰兒錠劑）</td><td>1 顆羅伊氏乳酸菌膠囊（指南示範使用 MyReuteri Capsules）</td><td>1 顆羅伊氏乳酸菌膠囊（剝開倒出粉末）</td></tr><tr><td class="k">益生元（菊苣纖維 Inulin）</td><td>1 大匙（1 tbsp）菊苣纖維粉</td><td>1 大匙（1 tbsp）有機菊苣纖維粉（Organic Inulin Powder）</td><td>2 大匙（2 tbsp）菊苣纖維粉（影片口述「this is a tablespoon, take two」，屬較早期高比例版本；實作 1～2 大匙皆可）</td></tr><tr><td class="k">乳品／植物奶基底</td><td>有機半脂鮮奶油（half-and-half）或全脂鮮奶；若改用罐裝椰奶，須在「加菌前」加關華豆膠並用手持攪拌棒打勻防分離</td><td>1 夸脫（約 946 ml）巴氏殺菌有機半脂鮮奶油（較濃稠）或全脂鮮奶（較清爽）；亦可改用未開封植物奶（質地較稀）</td><td>1 夸脫（約 946 ml）有機半脂鮮奶油；先加約 2 大匙調成滑順糊狀，再倒入剩餘全部</td></tr><tr><td class="k">容器與水浴方式</td><td>乾淨的玻璃或陶瓷容器（附蓋或覆蓋保鮮膜），放入具水浴槽之溫控發酵機並蓋上外蓋</td><td>8 個小優格罐或 2 個 1 夸脫玻璃罐（先清潔消毒）；放入優格機後，水浴槽加水至「與優格液同高」以確保受熱均勻</td><td>分裝進 2 個玻璃容器放入優格機，水浴槽加水至與優格液同高，蓋上機蓋</td></tr><tr><td class="k">發酵溫度</td><td>100°F（約 37.8°C），建議容許範圍 98～102°F（約 36.7～38.9°C）</td><td>99°F（37°C）</td><td>99°F（約 37.2°C；接近人體體溫 98.6°F 四捨五入）</td></tr><tr><td class="k">發酵時間</td><td>36 小時（約 12 次倍增）</td><td>36 小時</td><td>36 小時</td></tr><tr><td class="k">冷藏定型與建議食用量</td><td>片中展示 36 小時完成即呈濃稠立勺狀（依 Davis 醫師書中與其他影片建議，發酵後冷藏數小時更濃稠，每日食用約半杯）</td><td>發酵完成後冷藏 3～4 小時定型增稠</td><td>發酵完成後冷藏數小時降溫定型；建議「每天食用半杯（1/2 cup，約 120 ml）」，可搭配莓果或少量天然甜味劑</td></tr><tr><td class="k">後續續種與特別提醒</td><td>先用 2～3 大匙鮮奶油化開結塊約 1 分鐘；椰奶需先用關華豆膠防分離（加菌後不可用高速攪拌棒）</td><td>後續批次可改用「2 大匙前一批自製優格」取代膠囊續種；每次製作前務必徹底清潔器具，只用未開封或巴氏殺菌乳品</td><td>示範搭配附水浴溫控的優格機，提醒不同機型操作方式相同（調至 99°F、36 小時後按開始）</td></tr></tbody></table></div></section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <a class="refs-standalone" href="s10e4-refs.html">🔍 獨立檢視</a> <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 6 筆（含原影片來源）。英文原名保留，並附繁體中文說明。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・原影片</div><div class="fen">William Davis, MD — YouTube 原影片（約 4 分 39 秒）</div><div>羅伊氏乳酸菌優格「新版簡化做法」：不再需要壓碎 10 顆益生菌錠！（附三種官方配方差異對照表）</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=aHfqE_zLPxE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=aHfqE_zLPxE</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/AUdebnut7fM" rel="noopener" target="_blank">https://youtu.be/AUdebnut7fM</a></div></div>
+<div class="ref" id="r-1"><div class="rst ok"><span class="fnl">1.</span>　專家與書籍・影片 00:00:00</div><div class="fen" lang="en">Dr. William Davis — Super Gut: A Four-Week Plan to Reprogram Your Microbiome, Restore Health, and Lose Weight (2022)</div><div>William Davis 醫師著作《超級腸道：四周重塑腸道菌叢、恢復健康與減重計畫》</div><div class="rl">Davis 醫師於影片說明欄與內容中引用的核心著作，完整收錄羅伊氏乳酸菌及其他菌株（如 B. infantis、L. crispatus）之發酵配方與健康應用。</div></div>
+<div class="ref" id="r-2"><div class="rst ok"><span class="fnl">2.</span>　專家與書籍・影片 00:00:00</div><div class="fen" lang="en">Dr. William Davis — Wheat Belly (Revised &amp; Expanded Edition)</div><div>William Davis 醫師著作《小麥完全真相》（修訂增補版）</div><div class="rl">影片說明欄列出的 Davis 醫師代表作，探討現代小麥、穀物與代謝及腸道健康的關聯。</div></div>
+<div class="ref" id="r-3"><div class="rst ok"><span class="fnl">3.</span>　菌株與產品・影片 00:00:24</div><div class="fen" lang="en">MyReuteri Probiotic Capsules &amp; Starter Culture (Dr. Davis Infinite Health / Realize Therapeutics Corp.)</div><div>MyReuteri 高菌數羅伊氏乳酸菌膠囊與菌種粉（100 億／200 億／500 億 CFU）</div><div class="rl">Davis 醫師於影片中示範的高菌數起始菌種，用以取代早期須壓碎 10 顆嬰兒用益生菌錠的繁瑣做法。影片說明欄亦透明揭露 Davis 醫師為 Realize Therapeutics Corp. 共同創辦人與股東。</div></div>
+<div class="ref" id="r-4"><div class="rst ok"><span class="fnl">4.</span>　官方教學指南・影片 00:02:13</div><div class="fen" lang="en">Dr. Eric Berg Official Guide — How to Make L. Reuteri Yogurt (drberg.com Free PDF Resource)</div><div>Dr. Berg 官方網站《如何製作羅伊氏乳酸菌優格》免費 PDF 教學指南</div><div class="rl">Dr. Berg 團隊整理之免費圖文指南（使用 1 顆 MyReuteri 膠囊、1 大匙有機菊苣纖維、1 夸脫巴氏殺菌有機半脂鮮奶油或全脂鮮奶，99°F／37°C 發酵 36 小時、冷藏 3～4 小時），已納入本整理稿三方差異對照表。</div></div>
+<div class="ref" id="r-5"><div class="rst ok"><span class="fnl">5.</span>　法規與機構・影片 00:00:00</div><div class="fen" lang="en">U.S. Food and Drug Administration (FDA) — Standard of Identity for Yogurt (21 CFR 131.200)</div><div>美國食品藥物管理局（FDA）優格法定標準</div><div class="rl">影片說明欄指出，自製羅伊氏乳酸菌發酵乳外觀與氣味雖似優格，但依 FDA 定義（須以保加利亞乳桿菌與嗜熱鏈球菌發酵）在法規上並不屬於傳統優格，而是高菌數發酵益生菌乳品。</div></div>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">發酵食物精選｜羅伊氏乳酸菌 3/5｜羅伊氏乳酸菌優格「新版簡化做法」：不再需要壓碎 10 顆益生菌錠！（附三種官方配方差異對照表）</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s10e4.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a>（目前）</span><br/>📱 手機版 PDF<br/>💻 電腦版 PDF</span></p></div>
+</section>
+<p class="back-end"><a href="catalog.html#ep-s10e4">← Dr. Berg 總覽</a></p>
+</main>
+<script>window.EP={"vid": "AUdebnut7fM", "chapters": [{"sec": 1, "id": "ch1", "start": 0, "title": "為什麼不用再壓碎 10 顆錠劑？高菌數膠囊與菌種粉介紹", "end": 48}, {"sec": 2, "id": "ch2", "start": 48, "title": "必備器具與乳品／椰奶基底選擇", "end": 133}, {"sec": 3, "id": "ch3", "start": 133, "title": "實作調配：加菌、加菊苣纖維與「少量液體化開結塊」技巧", "end": 210}, {"sec": 4, "id": "ch4", "start": 210, "title": "100°F 發酵 36 小時與濃稠立勺成品開箱", "end": null}], "paras": [{"id": "p1", "start": 0, "end": 24, "sec": 1}, {"id": "p2", "start": 24, "end": 48, "sec": 1}, {"id": "p3", "start": 48, "end": 74, "sec": 2}, {"id": "p4", "start": 74, "end": 106, "sec": 2}, {"id": "p5", "start": 106, "end": 133, "sec": 2}, {"id": "p6", "start": 133, "end": 159, "sec": 3}, {"id": "p7", "start": 159, "end": 182, "sec": 3}, {"id": "p8", "start": 182, "end": 210, "sec": 3}, {"id": "p9", "start": 210, "end": 236, "sec": 4}, {"id": "p10", "start": 236, "end": 257, "sec": 4}, {"id": "p11", "start": 257, "end": null, "sec": 4}], "duration": 279, "next": null, "series": 10, "label": "羅伊氏乳酸菌 3/5", "slug": "s10e4", "versions": {"nosub": "AUdebnut7fM", "zh": "AhXmt1mkpJk", "bi": "rdfjQS3Rj6A", "en": "aHfqE_zLPxE"}};</script>
+
+<script src="../assets/hw-upgrade.js?v=20261218a" defer></script>
+</body></html>

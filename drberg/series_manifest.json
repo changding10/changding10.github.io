@@ -1,0 +1,643 @@
+{
+  "generated_at": "2026-12-19T00:24:53+08:00",
+  "series": [
+    {
+      "series": 1,
+      "count": 13,
+      "episodes": [
+        {
+          "slug": "s1e1",
+          "series": 1,
+          "label": "健康生酮入門 1",
+          "title": "Dr. Berg：健康生酮飲食入門：間歇性斷食與燃脂",
+          "vid": "Zz8bAqhf3bQ",
+          "versions": {
+            "nosub": "Zz8bAqhf3bQ",
+            "zh": "a5M1VRO1LAM",
+            "bi": "30GGw-Oaj2k",
+            "en": "vMZfyEy_jpI"
+          }
+        },
+        {
+          "slug": "s1e2",
+          "series": 1,
+          "label": "健康生酮入門 2",
+          "title": "Dr. Berg：健康生酮第二步：該吃什麼",
+          "vid": "28lNcuyqESw",
+          "versions": {
+            "nosub": "28lNcuyqESw",
+            "zh": "wtSbavbOVCQ",
+            "bi": "Ewi0WN-lQ1s",
+            "en": "mBqpaAKtnXE"
+          }
+        },
+        {
+          "slug": "s1e3",
+          "series": 1,
+          "label": "健康生酮入門 3",
+          "title": "Dr. Berg：什麼是酮症？",
+          "vid": "_h0cK507lMU",
+          "versions": {
+            "nosub": "_h0cK507lMU",
+            "zh": "rTPN_eFcbb8",
+            "bi": "K7twXgLXtfQ",
+            "en": "s5w-PyeJOrs"
+          }
+        },
+        {
+          "slug": "s1e4",
+          "series": 1,
+          "label": "健康生酮入門 4",
+          "title": "Dr. Berg：間歇性斷食其實很簡單",
+          "vid": "NjstTeaXGCQ",
+          "versions": {
+            "nosub": "NjstTeaXGCQ",
+            "zh": "Y6FGNb6BfTk",
+            "bi": "E2WLISk8dPA",
+            "en": "OrEWl9NJD_Q"
+          }
+        },
+        {
+          "slug": "s1e5",
+          "series": 1,
+          "label": "健康生酮入門 5",
+          "title": "Dr. Berg：生酮與間歇性斷食：給初學者的完整總覽",
+          "vid": "JD9y1o8gCiY",
+          "versions": {
+            "nosub": "JD9y1o8gCiY",
+            "zh": "hfiE7qHx9X8",
+            "bi": "nhR1IXC6xP0",
+            "en": "AnyFVWwzgJI"
+          }
+        },
+        {
+          "slug": "s1e6",
+          "series": 1,
+          "label": "健康生酮入門 6",
+          "title": "Dr. Berg：讓胰島素飆高的十三件事",
+          "vid": "Khw3PjXPoQo",
+          "versions": {
+            "nosub": "Khw3PjXPoQo",
+            "zh": "NtveWF6WeTY",
+            "bi": "taJfrip_hBg",
+            "en": "V28XNHWHxcc"
+          }
+        },
+        {
+          "slug": "s1e7",
+          "series": 1,
+          "label": "健康生酮入門 7",
+          "title": "Dr. Berg：生酮該吃多少蛋白質，一次講清楚",
+          "vid": "wsC6pQ6pnf0",
+          "versions": {
+            "nosub": "wsC6pQ6pnf0",
+            "zh": "qqcn13BHCa4",
+            "bi": "OjA1mSJwBZo",
+            "en": "yA8-dsGexyk"
+          }
+        },
+        {
+          "slug": "s1e8",
+          "series": 1,
+          "label": "健康生酮入門 8",
+          "title": "Dr. Berg：好脂肪對上壞脂肪",
+          "vid": "ttutEwq14fY",
+          "versions": {
+            "nosub": "ttutEwq14fY",
+            "zh": "2oQxMLG5ElE",
+            "bi": "0NDF4MmmB1Y",
+            "en": "Yn29mdxEw9w"
+          }
+        },
+        {
+          "slug": "s1e9",
+          "series": 1,
+          "label": "健康生酮入門 9",
+          "title": "Dr. Berg：生酮脂肪怎樣才算太多？",
+          "vid": "E5Lw_BkI5Mo",
+          "versions": {
+            "nosub": "E5Lw_BkI5Mo",
+            "zh": "btdGM194oa8",
+            "bi": "4GHE46jXQOc",
+            "en": "Y-SOmLTahfI"
+          }
+        },
+        {
+          "slug": "s1e10",
+          "series": 1,
+          "label": "健康生酮入門 10",
+          "title": "Dr. Berg：生酮飲食食物清單：速查表",
+          "vid": "TGw16CfWAuI",
+          "versions": {
+            "nosub": "TGw16CfWAuI",
+            "zh": "UZT9YoZo2fk",
+            "bi": "3d-73Noak9c",
+            "en": "bzs_60vTkpU"
+          }
+        },
+        {
+          "slug": "s1e11",
+          "series": 1,
+          "label": "健康生酮新手指南 3",
+          "title": "Dr. Berg：健康生酮與間歇性斷食最好用的技巧",
+          "vid": "Wmo9KJtbVYY",
+          "versions": {
+            "nosub": "Wmo9KJtbVYY",
+            "zh": "F9GRaJRM580",
+            "bi": "172n6b2bZJ4",
+            "en": "mGG464f_N_8"
+          }
+        },
+        {
+          "slug": "s1e12",
+          "series": 1,
+          "label": "健康生酮新手指南 4",
+          "title": "Dr. Berg：不必檢測就能看出已進入酮症的九個清楚跡象",
+          "vid": "73FpHN9jmoM",
+          "versions": {
+            "nosub": "73FpHN9jmoM",
+            "zh": "eh6BznI0AJs",
+            "bi": "SDlrLz0Me8I",
+            "en": "tb4_APBiqyY"
+          }
+        },
+        {
+          "slug": "s1e13",
+          "series": 1,
+          "label": "健康生酮新手指南 5",
+          "title": "Dr. Berg：你應該做健康生酮的另一個理由",
+          "vid": "pkdR37FLRYk",
+          "versions": {
+            "nosub": "pkdR37FLRYk",
+            "zh": "cXnTdCZJVRU",
+            "bi": "yNcspcxEGgk",
+            "en": "a-gi0K6BBlU"
+          }
+        }
+      ]
+    },
+    {
+      "series": 2,
+      "count": 2,
+      "episodes": [
+        {
+          "slug": "s2e1",
+          "series": 2,
+          "label": "陽光與粒線體精選 1",
+          "title": "Dr. Berg：醫師揭曉地球上最被忽視的藥物",
+          "vid": "i1JEuk6Bvx0",
+          "versions": {
+            "nosub": "i1JEuk6Bvx0",
+            "zh": "wcAcl3-JQ5Q",
+            "bi": "a7CQqkD-sxc",
+            "en": "2ksPzKMJgXs"
+          }
+        },
+        {
+          "slug": "s2e2",
+          "series": 2,
+          "label": "陽光與粒線體精選 2",
+          "title": "Dr. Berg：你的身體非常需要維生素D",
+          "vid": "H1g89EZBTvQ",
+          "versions": {
+            "nosub": "H1g89EZBTvQ",
+            "zh": "IPokc-4l5iE",
+            "bi": "ChUDClMUtJk",
+            "en": "QAQ7r6jLEww"
+          }
+        }
+      ]
+    },
+    {
+      "series": 3,
+      "count": 1,
+      "episodes": [
+        {
+          "slug": "s3e1",
+          "series": 3,
+          "label": "粒線體與自由基精選 1",
+          "title": "Dr. Berg：看完這支影片你再也不想吃糖",
+          "vid": "qM64fsxqbAk",
+          "versions": {
+            "nosub": "qM64fsxqbAk",
+            "zh": "Qjk9kgSyqho",
+            "bi": "2GpD6gEi0pU",
+            "en": "i0-yzNEVbbM"
+          }
+        }
+      ]
+    },
+    {
+      "series": 4,
+      "count": 6,
+      "episodes": [
+        {
+          "slug": "s4e1",
+          "series": 4,
+          "label": "精選 1",
+          "title": "Dr. Berg：胃酸過低最常見的徵兆",
+          "vid": "8lvwtwBN8j4",
+          "versions": {
+            "nosub": "8lvwtwBN8j4",
+            "zh": "n4nmfyQ9cL0",
+            "bi": "rmTAq_SYa20",
+            "en": "8TCsWyI2xSA"
+          }
+        },
+        {
+          "slug": "s4e2",
+          "series": 4,
+          "label": "精選 2",
+          "title": "Dr. Berg：老年人最常見的營養缺乏",
+          "vid": "-UzQy-aOJBI",
+          "versions": {
+            "nosub": "-UzQy-aOJBI",
+            "zh": "InzMT5-rr3U",
+            "bi": "14JVR1KTGp0",
+            "en": "z5zv8bvbBEc"
+          }
+        },
+        {
+          "slug": "s4e3",
+          "series": 4,
+          "label": "精選 3",
+          "title": "Dr. Berg：改善阿茲海默症狀最該避免的第一種食物",
+          "vid": "R_Q7oyWVItw",
+          "versions": {
+            "nosub": "R_Q7oyWVItw",
+            "zh": "uNvE_7lbUEY",
+            "bi": "pANN8fPkBrs",
+            "en": "Ef-6rZ93sF0"
+          }
+        },
+        {
+          "slug": "s4e4",
+          "series": 4,
+          "label": "精選 4",
+          "title": "Dr. Berg：蛋白粉裡最危險的成分",
+          "vid": "DwnFWBmF7-w",
+          "versions": {
+            "nosub": "DwnFWBmF7-w",
+            "zh": "eh4lSoc5Yuc",
+            "bi": "uag3hny_2yI",
+            "en": "tlygQAYBZiY"
+          }
+        },
+        {
+          "slug": "s4e5",
+          "series": 4,
+          "label": "精選 5",
+          "title": "Dr. Berg：五十歲後如何長肌肉",
+          "vid": "hOMzzjXE5GU",
+          "versions": {
+            "nosub": "hOMzzjXE5GU",
+            "zh": "gmA3DTRWW88",
+            "bi": "a-1Ac2WaLqg",
+            "en": "vWrzH4IBs-Q"
+          }
+        },
+        {
+          "slug": "s4e6",
+          "series": 4,
+          "label": "精選 6",
+          "title": "Dr. Berg：維生素缺乏也會看起來像失智",
+          "vid": "slGXrLCYdeg",
+          "versions": {
+            "nosub": "slGXrLCYdeg",
+            "zh": "OKXSaEjMPJU",
+            "bi": "y1Cl2keGvF8",
+            "en": "XcTgFlM681E"
+          }
+        }
+      ]
+    },
+    {
+      "series": 5,
+      "count": 6,
+      "episodes": [
+        {
+          "slug": "s5e1",
+          "series": 5,
+          "label": "精選 1",
+          "title": "Dr. Berg：這就是癌細胞不會死的原因",
+          "vid": "nXOF4RKB-fM",
+          "versions": {
+            "nosub": "nXOF4RKB-fM",
+            "zh": "xakjGTc8cb4",
+            "bi": "_p462jATcKc",
+            "en": "tvQltSYZCno"
+          }
+        },
+        {
+          "slug": "s5e2",
+          "series": 5,
+          "label": "精選 2",
+          "title": "Dr. Berg：十字花科芽菜的抗癌效力是成株的一百倍",
+          "vid": "AinBMqRXSVQ",
+          "versions": {
+            "nosub": "AinBMqRXSVQ",
+            "zh": "rAWMjHt-jJA",
+            "bi": "Pc2joa6IQfs",
+            "en": "8z8cRh9owQE"
+          }
+        },
+        {
+          "slug": "s5e3",
+          "series": 5,
+          "label": "精選 3",
+          "title": "Dr. Berg：啟動殺癌細胞的第一祕密",
+          "vid": "rTPe942TUMQ",
+          "versions": {
+            "nosub": "rTPe942TUMQ",
+            "zh": "fDpMbapDH9o",
+            "bi": "ufuBLEd9wCU",
+            "en": "va8jfi2h8Jc"
+          }
+        },
+        {
+          "slug": "s5e4",
+          "series": 5,
+          "label": "精選 4",
+          "title": "Dr. Berg：降低罹癌風險的四大方法",
+          "vid": "Ml8mSQ7tzhc",
+          "versions": {
+            "nosub": "Ml8mSQ7tzhc",
+            "zh": "eclI6c6DexI",
+            "bi": "ePBlcRy6Al4",
+            "en": "_ekWWHnwCbQ"
+          }
+        },
+        {
+          "slug": "s5e5",
+          "series": 5,
+          "label": "精選 5",
+          "title": "Dr. Berg：用生酮飲食對抗腫瘤與癌症",
+          "vid": "q4VSCZr8kkU",
+          "versions": {
+            "nosub": "q4VSCZr8kkU",
+            "zh": "e_zyQHstvxQ",
+            "bi": "OFfrZLtQfM8",
+            "en": "bwMrfBOIcBU"
+          }
+        },
+        {
+          "slug": "s5e6",
+          "series": 5,
+          "label": "精選 6",
+          "title": "Dr. Berg：警告：這六種食物可能讓你罹癌",
+          "vid": "Z95ZpWgtHAY",
+          "versions": {
+            "nosub": "Z95ZpWgtHAY",
+            "zh": "ZW0SI4LPuL8",
+            "bi": "_Hrw49dZGvY",
+            "en": "0BrLo04xQ8o"
+          }
+        }
+      ]
+    },
+    {
+      "series": 6,
+      "count": 3,
+      "episodes": [
+        {
+          "slug": "s6e1",
+          "series": 6,
+          "label": "精選 1",
+          "title": "Dr. Berg：胰島素阻抗的 28 個症狀",
+          "vid": "FplS2NUrnwE",
+          "versions": {
+            "nosub": "FplS2NUrnwE",
+            "zh": "Loiky7glf5Y",
+            "bi": "kdF7sSJBP-g",
+            "en": "5xrQzIxpp1k"
+          }
+        },
+        {
+          "slug": "s6e2",
+          "series": 6,
+          "label": "精選 2",
+          "title": "Dr. Berg：如何逆轉胰島素阻抗？",
+          "vid": "0owI9y3GGD0",
+          "versions": {
+            "nosub": "0owI9y3GGD0",
+            "zh": "psmXxgK_Sv4",
+            "bi": "ySsUR8C1s60",
+            "en": "cUXSPIi5mE0"
+          }
+        },
+        {
+          "slug": "s6e3",
+          "series": 6,
+          "label": "精選 3",
+          "title": "Dr. Berg：大腦的胰島素阻抗",
+          "vid": "7ipnqRKJYiY",
+          "versions": {
+            "nosub": "7ipnqRKJYiY",
+            "zh": "TYmbo2-f9Kg",
+            "bi": "JKaQUTNq0sU",
+            "en": "aZ2xp_len0E"
+          }
+        }
+      ]
+    },
+    {
+      "series": 7,
+      "count": 2,
+      "episodes": [
+        {
+          "slug": "s7e1",
+          "series": 7,
+          "label": "精選 1",
+          "title": "Dr. Berg：食物組合搭配：脂肪加碳水 vs 脂肪加蛋白質",
+          "vid": "ArGiD98ZyQU",
+          "versions": {
+            "nosub": "ArGiD98ZyQU",
+            "zh": "yWWJZfM3FMU",
+            "bi": "Zkf5lFMBz_M",
+            "en": "NMt3H2CbTg4"
+          }
+        },
+        {
+          "slug": "s7e2",
+          "series": 7,
+          "label": "精選 2",
+          "title": "Dr. Berg：不良食物搭配會讓人老得更快？",
+          "vid": "eXTykjxVdeU",
+          "versions": {
+            "nosub": "eXTykjxVdeU",
+            "zh": "6PcdJH1pAfU",
+            "bi": "Ewx11uD41qo",
+            "en": "wkPPUYOW8HE"
+          }
+        }
+      ]
+    },
+    {
+      "series": 8,
+      "count": 2,
+      "episodes": [
+        {
+          "slug": "s8e1",
+          "series": 8,
+          "label": "精選 1",
+          "title": "Dr. Berg：膝蓋痛的最佳運動（不用開刀）",
+          "vid": "Gd4ft347FD0",
+          "versions": {
+            "nosub": "Gd4ft347FD0",
+            "zh": "VXlrMN3B6VA",
+            "bi": "l5AuJvM1Bxs",
+            "en": "3_9PYmJ1F2w"
+          }
+        },
+        {
+          "slug": "s8e2",
+          "series": 8,
+          "label": "精選 2",
+          "title": "Dr. Berg：關節痛最該避免的食物",
+          "vid": "dbS1Ll0Hy2o",
+          "versions": {
+            "nosub": "dbS1Ll0Hy2o",
+            "zh": "9nS7Z3v4mB4",
+            "bi": "3z3IeSmY1nA",
+            "en": "q60OSVeQsgg"
+          }
+        }
+      ]
+    },
+    {
+      "series": 9,
+      "count": 2,
+      "episodes": [
+        {
+          "slug": "s9e1",
+          "series": 9,
+          "label": "精選 1",
+          "title": "Dr. Berg：連續 3 天不吃會怎樣？72 小時斷食的好處",
+          "vid": "kYUOWhJX3rA",
+          "versions": {
+            "nosub": "kYUOWhJX3rA",
+            "zh": "sNm1S3Xb4dY",
+            "bi": "GoKJxtJzq70",
+            "en": "ig3l3I4PARA"
+          }
+        },
+        {
+          "slug": "s9e2",
+          "series": 9,
+          "label": "精選 2",
+          "title": "Dr. Berg：長時間斷食的驚人好處",
+          "vid": "jIBZr0YRABI",
+          "versions": {
+            "nosub": "jIBZr0YRABI",
+            "zh": "1I3PqiZmgLs",
+            "bi": "1QIgfetjZ-Q",
+            "en": "EX_kg6Nimbc"
+          }
+        }
+      ]
+    },
+    {
+      "series": 10,
+      "count": 6,
+      "episodes": [
+        {
+          "slug": "s10e1",
+          "series": 10,
+          "label": "精選 1",
+          "title": "Dr. Berg：多吃德式酸菜的 8 大理由",
+          "vid": "dG1rpEyKNXE",
+          "versions": {
+            "nosub": "dG1rpEyKNXE",
+            "zh": "y97u2BH-URE",
+            "bi": "382M-j4qnO8",
+            "en": "jmf83p-BiXA"
+          }
+        },
+        {
+          "slug": "s10e2",
+          "series": 10,
+          "label": "羅伊氏乳酸菌 1/5",
+          "title": "【上集】只靠一種關鍵微生物修復腸道！Dr. Berg 專訪 William Davis 醫師：羅伊氏乳酸菌與憂鬱、SIBO、肌力、美肌及 36 小時優格實作",
+          "vid": "cmPMJQNZ9L8",
+          "versions": {
+            "nosub": "cmPMJQNZ9L8",
+            "zh": "AWusCVQDFPQ",
+            "bi": "G1JOaqyFOUo",
+            "en": "nZV1oYv5Ddo"
+          }
+        },
+        {
+          "slug": "s10e3",
+          "series": 10,
+          "label": "羅伊氏乳酸菌 2/5",
+          "title": "【下集】改變一切的關鍵微生物！Dr. Berg 二度專訪 William Davis 醫師：羅伊氏乳酸菌、催產素、同理心、過敏修復與布拉酵母菌（Florastor）護腸法",
+          "vid": "OtXT1FuzG4Q",
+          "versions": {
+            "nosub": "OtXT1FuzG4Q",
+            "zh": "zyodPpHq6bk",
+            "bi": "-lu1sEk3la0",
+            "en": "RCjQAQuWiYc"
+          }
+        },
+        {
+          "slug": "s10e4",
+          "series": 10,
+          "label": "羅伊氏乳酸菌 3/5",
+          "title": "羅伊氏乳酸菌優格「新版簡化做法」：不再需要壓碎 10 顆益生菌錠！（附三種官方配方差異對照表）",
+          "vid": "AUdebnut7fM",
+          "versions": {
+            "nosub": "AUdebnut7fM",
+            "zh": "AhXmt1mkpJk",
+            "bi": "rdfjQS3Rj6A",
+            "en": "aHfqE_zLPxE"
+          }
+        },
+        {
+          "slug": "s10e5",
+          "series": 10,
+          "label": "羅伊氏乳酸菌 4/5",
+          "title": "羅伊氏乳酸菌優格「常見失敗地雷」：為什麼會發臭、發霉、油水分離或發酵失敗？",
+          "vid": "-XHYi3__U2k",
+          "versions": {
+            "nosub": "-XHYi3__U2k",
+            "zh": "GfKOZ3P28sQ",
+            "bi": "ujrlLK9FHO0",
+            "en": "_jzv-lQ5oaI"
+          }
+        },
+        {
+          "slug": "s10e6",
+          "series": 10,
+          "label": "羅伊氏乳酸菌 5/5",
+          "title": "羅伊氏乳酸菌優格「進階排錯全指南」：凝乳乳清分離、發臭污染、洗碗精殘留、乳品膠體、運送高溫與溫控實測一次搞定",
+          "vid": "z5rXI4A77BQ",
+          "versions": {
+            "nosub": "z5rXI4A77BQ",
+            "zh": "cE_-qMYm2Hw",
+            "bi": "Nd1sVZbK6SI",
+            "en": "5Fj04KXE9QE"
+          }
+        }
+      ]
+    },
+    {
+      "series": 11,
+      "count": 1,
+      "episodes": [
+        {
+          "slug": "s11e1",
+          "series": 11,
+          "label": "精選 1",
+          "title": "Dr. Berg：大多數男性老了都會有攝護腺癌？PSA 篩檢真相與預防方法",
+          "vid": "xw32BygFr7Q",
+          "versions": {
+            "nosub": "xw32BygFr7Q",
+            "zh": "cgHvFWs3FJo",
+            "bi": "rbQfhCZayGM",
+            "en": "bIvyxp-FAGU"
+          }
+        }
+      ]
+    }
+  ]
+}
