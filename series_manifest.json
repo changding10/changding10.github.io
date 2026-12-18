@@ -1,0 +1,365 @@
+{
+  "generated_at": "2026-12-18T23:59:18+08:00",
+  "series": [
+    {
+      "series": 1,
+      "count": 3,
+      "episodes": [
+        {
+          "slug": "s1e1",
+          "series": 1,
+          "label": "第一期",
+          "title": "一口甜食都不吃，為何血糖、血壓還偏高？英國行醫 40 年、NHS 年度創新獎得主分享「主食隱形糖」與高胰島素推高血壓的真相",
+          "vid": "FU0GlBFT5ZQ",
+          "versions": {}
+        },
+        {
+          "slug": "s1e2",
+          "series": 1,
+          "label": "第二期",
+          "title": "確診二型糖尿病如何實現代謝緩解？英國公立診所8年實證：用動態血糖儀＋雙燃料飲食穩住血糖",
+          "vid": "SotAfck2a0c",
+          "versions": {}
+        },
+        {
+          "slug": "s1e3",
+          "series": 1,
+          "label": "第三期",
+          "title": "下午心慌犯睏、瘋狂想吃甜食？英國40年家庭醫師揭秘：大腦正陷入「血糖雲霄飛車」與胰島素危機",
+          "vid": "-YbX9sTqKIY",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 2,
+      "count": 2,
+      "episodes": [
+        {
+          "slug": "s2e1",
+          "series": 2,
+          "label": "上集",
+          "title": "每天運動 5 小時的鐵人冠軍，為何 38 歲確診糖尿病前期？\n從胰島素的真面目到肝臟脂肪：Lustig 與 D'Agostino 談「胰島素抵抗」的源頭",
+          "vid": "yAAXa7PcfM4",
+          "versions": {}
+        },
+        {
+          "slug": "s2e2",
+          "series": 2,
+          "label": "下集",
+          "title": "空腹胰島素：為什麼體檢不查？怎麼把它降下來？\nLustig 與 D'Agostino 談脂肪肝、亮胺酸、腸道屏障與「四步自救法則」",
+          "vid": "3COSAYVyXP4",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 3,
+      "count": 3,
+      "episodes": [
+        {
+          "slug": "s3e1",
+          "series": 3,
+          "label": "第一期",
+          "title": "體檢正常，身體就沒問題嗎？\n心臟科醫師賈姆納達斯：高胰島素、內臟脂肪與心肌梗塞的真相",
+          "vid": "QGejphiiFAk",
+          "versions": {}
+        },
+        {
+          "slug": "s3e2",
+          "series": 3,
+          "label": "第二期",
+          "title": "節食少吃，為何內臟脂肪還是減不掉？\n心臟權威賈姆納達斯談間歇性斷食與五個「偽健康」陷阱",
+          "vid": "nrdsT_pHu34",
+          "versions": {}
+        },
+        {
+          "slug": "s3e3",
+          "series": 3,
+          "label": "第三期",
+          "title": "熬夜心悸、血脂偏高怎麼辦？\n心臟名醫賈姆納達斯談熬夜、迷走神經、膽固醇顆粒與史他汀",
+          "vid": "XkzP3379KRY",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 4,
+      "count": 3,
+      "episodes": [
+        {
+          "slug": "s4e1",
+          "series": 4,
+          "label": "第一期",
+          "title": "空腹血糖正常，體內卻已打了20年「高胰島素冷戰」？\n代謝權威 Ben Bikman：別被體檢單騙了！",
+          "vid": "Ug4UPsJ2Zg0",
+          "versions": {}
+        },
+        {
+          "slug": "s4e2",
+          "series": 4,
+          "label": "第二期",
+          "title": "為什麼歐美人胖到300斤還沒事，亞洲人剛有點小肚子就查出脂肪肝、糖尿病？\n代謝權威 Ben Bikman 揭開基因底牌！",
+          "vid": "W_pJqRxwXuE",
+          "versions": {}
+        },
+        {
+          "slug": "s4e3",
+          "series": 4,
+          "label": "第三期",
+          "title": "打減肥針瘦了幾十斤，為何卻喪失生活樂趣？\n揭秘司美格魯肽「40%肌肉流失」與90天自然逆轉方案",
+          "vid": "aSEKIHN4TVM",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 5,
+      "count": 3,
+      "episodes": [
+        {
+          "slug": "s5e1",
+          "series": 5,
+          "label": "第一期",
+          "title": "吃完午飯就犯困「暈碳」、下午瘋狂想吃甜食？\n這不是你不自律，而是果糖正在劫持大腦與肝臟！",
+          "vid": "kwVFk9TjRTU",
+          "versions": {}
+        },
+        {
+          "slug": "s5e2",
+          "series": 5,
+          "label": "第二期",
+          "title": "每天跑步舉鐵就能抵消垃圾食品？\n40年代謝泰斗：運動只能修復一半損傷！揭秘菲爾普斯12000大卡之謎與「八大細胞病理」",
+          "vid": "3sPZINJKJtE",
+          "versions": {}
+        },
+        {
+          "slug": "s5e3",
+          "series": 5,
+          "label": "第三期",
+          "title": "肥胖與脂肪肝全怪你不自律？\n「個人責任」竟是1978年發明的公關話術！揭開超加工食品70年歷史檔案與3筆「隱形糖稅」",
+          "vid": "66y2LiArgtY",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 6,
+      "count": 4,
+      "episodes": [
+        {
+          "slug": "s6e1",
+          "series": 6,
+          "label": "第一期",
+          "title": "體重正常甚至偏瘦，為何也得脂肪肝與糖尿病？\n揭開「外瘦內胖」、果糖代謝與胰島素抵抗的底層真相！",
+          "vid": "AKOrL815ENo",
+          "versions": {}
+        },
+        {
+          "slug": "s6e2",
+          "series": 6,
+          "label": "第二期",
+          "title": "年年體檢正常，為何突然心梗或得糖尿病？\n內分泌泰斗教你看懂6大隱藏指標，提前10年揪出胰島素抵抗！",
+          "vid": "C7aWro_fkB4",
+          "versions": {}
+        },
+        {
+          "slug": "s6e3",
+          "series": 6,
+          "label": "第三期",
+          "title": "揭秘驅動衰老與慢性病的8大細胞開關！\n從抗糖化、粒線體、腸漏到諾獎「細胞自噬」，為何運動跑不贏飲食？",
+          "vid": "uWYS_CzN944",
+          "versions": {}
+        },
+        {
+          "slug": "s6e4",
+          "series": 6,
+          "label": "第四期",
+          "title": "久坐喝蛋白粉竟會傷肝？\n內分泌教授揭秘超市4大粒線體陷阱、「零蔗糖」套路與4週全食物採購指南！",
+          "vid": "23LAXJsg1gs",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 7,
+      "count": 5,
+      "episodes": [
+        {
+          "slug": "s7e1",
+          "series": 7,
+          "label": "第一期",
+          "title": "久坐正催生脂肪肝、高血糖與慢性發炎？\n修復細胞粒線體、幫乳酸平反，找回年輕精力與代謝靈活性！",
+          "vid": "WQXRZ4ayVyE",
+          "versions": {}
+        },
+        {
+          "slug": "s7e2",
+          "series": 7,
+          "label": "第二期",
+          "title": "不靠激烈跑步也能改善脂肪肝與血糖！\n揭秘「二區有氧」細胞開關，透過 AMPK 繞開胰島素抵抗重啟代謝！",
+          "vid": "bW8lDDYfZQY",
+          "versions": {}
+        },
+        {
+          "slug": "s7e3",
+          "series": 7,
+          "label": "第三期",
+          "title": "別再迷信「220減年齡」！二區有氧零成本實操手冊\n說話測試、鼻呼吸法、每次45分鐘劑量與12週零基礎啟動路線圖！",
+          "vid": "yzj3VCyrZ0I",
+          "versions": {}
+        },
+        {
+          "slug": "s7e4",
+          "series": 7,
+          "label": "第四期",
+          "title": "80/20 黃金法則與最大攝氧量：心肺年輕十歲！\n克里夫蘭診所12萬人研究、挪威4×4間歇與「百歲老人十項全能」課表！",
+          "vid": "sClcWN7w3JM",
+          "versions": {}
+        },
+        {
+          "slug": "s7e5",
+          "series": 7,
+          "label": "第五期",
+          "title": "久坐90分鐘代謝斷崖與體檢盲區：5條細胞長壽地圖！\nNAD+補劑真相、瓦博格效應、慢性疲勞「50%留白」與4個免費自查窗口！",
+          "vid": "63wLjP-HHcM",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 8,
+      "count": 2,
+      "episodes": [
+        {
+          "slug": "s8e1",
+          "series": 8,
+          "label": "第一期",
+          "title": "花幾千塊買抗衰精華，皮膚還是暗黃長皺紋？\n《控糖革命》作者揭秘「慢火烤雞」真相：每次血糖飆升都在加速膠原蛋白老化！附 5 套 5 分鐘鹹口早餐模板",
+          "vid": "HV4-dZuUS70",
+          "versions": {}
+        },
+        {
+          "slug": "s8e2",
+          "series": 8,
+          "label": "第二期",
+          "title": "不戒米飯麵條、不算卡路里，餐後血糖峰值竟能降 75%？\n《控糖革命》作者公開 5 個零成本廚房絕招：吃飯改這 1 個順序就夠！",
+          "vid": "M_xWuTyprhE",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 9,
+      "count": 2,
+      "episodes": [
+        {
+          "slug": "s9e1",
+          "series": 9,
+          "label": "第一期",
+          "title": "輕斷食越減越胖、戒肉痛風還發作？\n胰島素教授揭秘：開餐第一口吃錯全白費，2 步不挨餓減脂！",
+          "vid": "a0eOdK-kgFw",
+          "versions": {}
+        },
+        {
+          "slug": "s9e2",
+          "series": 9,
+          "label": "第二期",
+          "title": "輕斷食、低碳水體檢血糖竟飆高？\n胰島素教授揭秘：不是代謝變差！看懂假陽性真相與控糖 3 招",
+          "vid": "F5A7TAp6qN4",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 10,
+      "count": 3,
+      "episodes": [
+        {
+          "slug": "s10e1",
+          "series": 10,
+          "label": "第一期",
+          "title": "為何少吃算熱量還是瘦不下來？抽脂都沒用！揭開讓脂肪細胞縮小的總開關\n健康傳聲筒拆解 Ben Bikman 博士訪談（第一期）｜抽脂與節食迷思・胰島素總開關・肝臟排脂與酮體・女性黃體期與皮質醇",
+          "vid": "YSFFQ7eKx2A",
+          "versions": {}
+        },
+        {
+          "slug": "s10e2",
+          "series": 10,
+          "label": "第二期",
+          "title": "打減重針掉的體重竟有 40% 是肌肉骨骼？減重藥與四大熱門補劑科學真相\n健康傳聲筒拆解 Ben Bikman 博士訪談（第二期）｜GLP-1 減重藥護肌防反彈・阿洛酮糖與馬黛茶・外源性酮體・肌酸與胱抑素 C・B 族維生素假說",
+          "vid": "1W0c0d7lFM0",
+          "versions": {}
+        },
+        {
+          "slug": "s10e3",
+          "series": 10,
+          "label": "第三期",
+          "title": "體檢單漏掉最關鍵 1 行！空腹血糖正常卻早已代謝失衡？抽血加查空腹胰島素提前 10 年預警\n健康傳聲筒拆解 Ben Bikman 博士訪談（第三期收官篇）｜空腹胰島素與 HOMA-IR・14 天 CGM＋HRV・桑拿與冷水浴順序・頑固脂肪與皮質醇・胰島素瘤安全紅線",
+          "vid": "fBXJCCuk6C8",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 11,
+      "count": 2,
+      "episodes": [
+        {
+          "slug": "s11e1",
+          "series": 11,
+          "label": "第一期",
+          "title": "為何歐美人胖到 200 斤指標還正常，華人微胖十公斤就查出脂肪肝、糖尿病？\n拆解 Ben Bikman 博士「快慢車道胰島素阻抗」與《自然》雜誌東亞人個人脂肪閾值真相",
+          "vid": "GBi7sQKv_j8",
+          "versions": {}
+        },
+        {
+          "slug": "s11e2",
+          "series": 11,
+          "label": "第二期",
+          "title": "健忘、腦霧竟是「大腦局部斷電」？揭開三型糖尿病、酮體備用電源與長壽基因密碼\n從青春期與孕期生理性阻抗、JAMA 跨代追蹤，到大腦葡萄糖低代謝與細胞自噬",
+          "vid": "gbiO_pqsPzw",
+          "versions": {}
+        }
+      ]
+    },
+    {
+      "series": 12,
+      "count": 4,
+      "episodes": [
+        {
+          "slug": "s12e1",
+          "series": 12,
+          "label": "第一期",
+          "title": "身體自癒力與五大防禦系統：血管新生平衡\n從豆腐平反到熟番茄配特級初榨橄欖油的分子營養學",
+          "vid": "2TQ_J3-xNsg",
+          "versions": {}
+        },
+        {
+          "slug": "s12e2",
+          "series": 12,
+          "label": "第二期",
+          "title": "幹細胞再生系統：黑巧克力護心與狙擊癌症幹細胞\n骨髓修復工程隊、週期性輕斷食與紫薯綠茶的分子防線",
+          "vid": "9rsLG7saoQ4",
+          "versions": {}
+        },
+        {
+          "slug": "s12e3",
+          "series": 12,
+          "label": "第三期",
+          "title": "腸道微生態菌群與表觀遺傳基因開關\n從漱口水升壓坑、奇異果養菌到薑黃配黑胡椒的吸收密碼",
+          "vid": "7uKEnjR9AbQ",
+          "versions": {}
+        },
+        {
+          "slug": "s12e4",
+          "series": 12,
+          "label": "第四期",
+          "title": "免疫防禦系統與五大防線「全滿貫食物清單」\n阿克曼氏菌、石榴蔓越莓、西蘭花芽苗與 PubMed 一分鐘闢謠法",
+          "vid": "OAk1I6pfMxs",
+          "versions": {}
+        }
+      ]
+    }
+  ]
+}
