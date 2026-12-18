@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 抗癌防復發｜抗癌防復發精選 2｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+.utility .pdf-links{font-size:13.5px;white-space:nowrap}
+.jump-cur{background:#e8f0fe;color:#1d3557;border:1px solid #b6c9e8;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;font-weight:600}
+.jump-cur:hover{background:#d4e3fc}
+.para.jump-flash{outline:2px solid #1a5fb4;background:#fff4cc !important;transition:background .4s ease}
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="catalog.html">← Dr. Berg 總覽</a>
+   <span class="pdf-links">PDF：<a href="https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing" target="_blank" rel="noopener">手機版</a> ／ <a href="https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></span>
+   <a href="https://youtu.be/AinBMqRXSVQ" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器瀏覽」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">抗癌防復發｜抗癌防復發精選 2</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="jumpCur" class="jump-cur" title="捲動到目前播放的段落">📍 跳到目前段落</button>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s5e1.html">⏮ 上一支</a><a href="s5e3.html">下一支 ⏭</a>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="s5e3.html">前往下一支（精選 3）▶</a>　<label><input type="checkbox" id="autoNext"> 之後播完自動前往下一支</label></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　Dr. Berg 抗癌防復發精選（6 支）｜抗癌防復發精選 2</p>
+
+<section class="cover">
+<div class="switch3"><span>整理稿：</span><span class="cur">🌐 網頁版（同步朗讀）（目前）</span><span>｜PDF 📱 </span><a href="https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing" rel="noopener" target="_blank">手機版</a><span> ／ 💻 </span><a href="https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing" rel="noopener" target="_blank">電腦版</a></div>
+<div class="series">Dr. Berg 中文配音｜抗癌防復發精選（6 支）<span style="white-space:nowrap">｜抗癌防復發精選 2</span></div>
+<h1>Dr. Berg：十字花科芽菜的抗癌效力是成株的一百倍</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/AinBMqRXSVQ" rel="noopener" target="_blank">https://youtu.be/AinBMqRXSVQ</a>（約 4 分 32 秒）<br/>
+原影片：<a href="https://www.youtube.com/watch?v=8z8cRh9owQE" rel="noopener" target="_blank">https://www.youtube.com/watch?v=8z8cRh9owQE</a>（2021-02-05 上傳，頻道：Dr. Eric Berg DC）<br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLH4_8N2O7oX0" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLH4_8N2O7oX0</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 Dr. Eric Berg DC 原影片；中文配音與翻譯由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；開始補充劑、改變飲食或正在用藥、懷孕或哺乳者，請先跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬆ 回目錄</a></span></h2><div class="summary"><p>Dr. Berg 介紹發芽僅 3 天的「十字花科芽菜」（尤其是青花菜芽與花椰菜芽），指出它們真正的價值不在一般維生素或礦物質，而在極高濃度的植物營養素——特別是「蘿蔔硫素（Sulforaphane）」，含量最高可達成株青花菜或花椰菜的 100 倍。</p><p>他回顧 1997 年約翰霍普金斯大學 Paul Talalay 教授的經典研究，該團隊證實青花菜芽具有極強的防癌潛力（後來雖因天然植物專利爭議未能取得專利保護，但科學價值依然扎實）。</p><p>十字花科芽菜的主要機轉包括：誘導肝臟解毒酵素將脂溶性有毒致癌物轉化為水溶性排出體外、在動物實驗中降低乳腺腫瘤發生率，以及在研究中展現選擇性誘發癌細胞自我毀滅（細胞凋亡）的特性；日常只需在沙拉裡少量加入，就能輕鬆攝取。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬆ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>百倍濃度的蘿蔔硫素：</b>發芽 3 天的青花菜與花椰菜芽富含蘿蔔硫素前驅物，含量可達成株的 10 至 100 倍，在家無土無光即可培育。</li><li id="kpi1"><b>1997 年約翰霍普金斯研究：</b>Talalay 教授團隊證實青花菜芽可強烈誘導保護性解毒酵素，並在動物實驗中顯著降低化學致癌物誘發之乳腺腫瘤。</li><li id="kpi2"><b>肝臟解毒與選擇性細胞凋亡：</b>協助把環境中的脂溶性毒素轉為水溶性排出，並於實驗中展現誘發癌細胞凋亡、減少幽門螺旋桿菌與胃炎之潛力。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：百倍濃度的蘿蔔硫素</a><ul><li id="toc-sec-1"><a href="#ch0"><span class="tt">0:00</span>　開場：十字花科芽菜的核心價值——高濃度植物營養素</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：1997 年約翰霍普金斯研究</a><ul><li id="toc-sec-2"><a href="#ch1"><span class="tt">0:55</span>　蘿蔔硫素高達百倍：1997 年塔拉萊教授與約翰霍普金斯研究</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：肝臟解毒與選擇性細胞凋亡</a><ul><li id="toc-sec-3"><a href="#ch2"><span class="tt">2:01</span>　三大機轉：降低乳腺腫瘤風險、誘導肝臟解毒酵素與選擇性細胞凋亡</a></li><li id="toc-sec-4"><a href="#ch3"><span class="tt">3:30</span>　日常食用建議與強化自身免疫系統的思維</a></li></ul></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿（英中對照）</h2>
+<p class="note">依原片英文字幕與本頻道中文配音稿整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段右側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<h2 class="kph" id="kpH0">重點 1：百倍濃度的蘿蔔硫素</h2><h3 class="chap" data-sec="1" data-start="0" id="ch0">開場：十字花科芽菜的核心價值——高濃度植物營養素<button aria-label="從 00:00 開始播放" class="spk spk-ch" data-end="54" data-sec="1" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="36" data-sec="1" data-start="0" id="p1"><button aria-label="從 00:00 開始播放" class="spk spk-p" data-end="36" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">0:00</button><span class="en" lang="en">Let's talk about something actually quite amazing, cruciferous sprouts. Now, the benefits of cruciferous sprouts are not about the vitamins or the minerals, fatty acids, amino acids, or even the trace minerals. It's about this thing right here, phytonutrients. And there's quite a few of these chemical compounds that give amazing health benefits. And they're basically just these 3-day-old sprouts that you can actually grow yourself in a little container without even soil, without even having sun.</span><span class="zh">我們來談一件其實很厲害的事：十字花科芽菜。 十字花科芽菜的好處，重點不在維生素或礦物質、脂肪酸、胺基酸，甚至也不是微量礦物質。 重點是這個：植物營養素。 這類化合物有不少，能帶來很驚人的健康益處。 它們其實就是長了三天的芽菜，你可以自己在小容器裡種，不必有土壤，也不必有陽光。</span></p><p class="bp para" data-end="54" data-sec="1" data-start="36" id="p2"><button aria-label="從 00:36 開始播放" class="spk spk-p" data-end="54" data-start="36" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="36" title="跳到影片這個時間" type="button">0:36</button><span class="en" lang="en">And I'm going to talk about the amazing properties that it could potentially give you. There's some human studies that show that these sprouts can decrease H. pylori and gastritis. There's animal studies that majorly demonstrate effectiveness in dealing with cancer.</span><span class="zh">我接下來要談的，就是它們可能帶給你的驚人特性。 有一些人體研究顯示，這些芽菜可以減少幽門螺旋桿菌和胃炎。 也有動物研究，充分顯示它們在應對癌症方面的效果。</span></p><h2 class="kph" id="kpH1">重點 2：1997 年約翰霍普金斯研究</h2><h3 class="chap" data-sec="2" data-start="54" id="ch1">蘿蔔硫素高達百倍：1997 年塔拉萊教授與約翰霍普金斯研究<button aria-label="從 00:54 開始播放" class="spk spk-ch" data-end="121" data-sec="2" data-start="54" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="94" data-sec="2" data-start="54" id="p3"><button aria-label="從 00:54 開始播放" class="spk spk-p" data-end="94" data-start="54" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="54" title="跳到影片這個時間" type="button">0:55</button><span class="en" lang="en">Now, we're talking about broccoli and cauliflower sprouts, which contain up to 100 times the sulforaphane, which is a phytonutrient, compared to adult plants, adult broccoli, and adult cauliflower. That's incredible. In 1997, Professor Talalay demonstrated very high levels of cancer protection with this right here. In fact, he worked with Johns Hopkins, and I do remember in the late '90s, you would see these broccoli sprouts in the grocery store.</span><span class="zh">我們說的是青花菜和花椰菜芽，裡面的蘿蔔硫素——一種植物營養素——含量可達成株的一百倍， 比起成株植物、成株青花菜和成株花椰菜，這真的很驚人。 一九九七年，塔拉萊教授證明<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">Fahey JW, Zhang Y, Talalay P (1997). Broccoli sprouts: an exceptionally rich source of inducers of enzymes that protect against chemical carcinogens. Proceedings of the National Academy of Sciences (PNAS), 94(19), 10367–10372.</span><span class="fzh">約翰霍普金斯大學 Paul Talalay 團隊的經典研究，證實發芽 3 天的青花菜芽所含蘿蔔硫素前驅物（glucoraphanin）濃度可達成株的 10 至 100 倍，可誘導第二階段解毒酵素並在大鼠實驗中降低化學致癌物誘發之乳腺腫瘤發生率。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/9294217/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/9294217/</a><span class="tsgap"></span><a class="tosum" href="#r-fahey1997">👉 參考資料總整理</a></span></details>，這個東西有非常高的防癌效果。 事實上他是和約翰霍普金斯合作的，我記得九〇年代後期，雜貨店裡就看得到這些青花菜芽。</span></p><p class="bp para" data-end="121" data-sec="2" data-start="94" id="p4"><button aria-label="從 01:34 開始播放" class="spk spk-p" data-end="121" data-start="94" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="94" title="跳到影片這個時間" type="button">1:34</button><span class="en" lang="en">And what they initially did, or I think tried to do, is get the patents on the broccoli sprouts. And I think it had to go to the Supreme Court. They did not win. And then one day, all this hype with broccoli sprouts just kind of went away. Of course, if you can't get the patents on it, there's not going to be a lot of money in it. But the fact that Johns Hopkins was involved in backing up these broccoli sprouts tells me that there's definitely something there, cuz they would not invest the money into this project unless um there was something there.</span><span class="zh">他們一開始做的，或者說試圖做的，是要取得青花菜芽的專利。 後來好像鬧到最高法院，他們沒有贏。 然後有一天，青花菜芽這股熱潮就這樣消退了。 當然，如果拿不到專利，這裡面就賺不了多少錢。 但約翰霍普金斯會介入、支持這些青花菜芽，就說明這裡面絕對有東西， 因為如果不是真有其事，他們不會把錢投進這個計畫。</span></p><h2 class="kph" id="kpH2">重點 3：肝臟解毒與選擇性細胞凋亡</h2><h3 class="chap" data-sec="3" data-start="121" id="ch2">三大機轉：降低乳腺腫瘤風險、誘導肝臟解毒酵素與選擇性細胞凋亡<button aria-label="從 02:01 開始播放" class="spk spk-ch" data-end="210" data-sec="3" data-start="121" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="159" data-sec="3" data-start="121" id="p5"><button aria-label="從 02:01 開始播放" class="spk spk-p" data-end="159" data-start="121" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="121" title="跳到影片這個時間" type="button">2:01</button><span class="en" lang="en">Certain cruciferous sprouts are highly effective in decreasing the incidence of tumor cells in breast tissue. Also, these sprouts can induce carcinogen detoxifying enzymes, okay? So, they're talking about carcinogens. That would be something like this. This is the toxicology, the science of poisons. So, in our environment we have thousands of chemicals. And uh quite a few of them are carcinogens. In this book, it talks about the relationship of how these poisons cause not just cancer but disease.</span><span class="zh">某些十字花科芽菜，能非常有效地降低乳腺組織裡，腫瘤細胞的發生。 而且這些芽菜還能誘導，分解致癌物的酵素，知道嗎？ 所以他們說的是致癌物。就像這樣。 這是毒理學，也就是毒物的科學。 我們的環境裡有成千上萬種化學物質，其中不少是致癌物。 這本書講的是，這些毒物如何造成癌症，不只是癌症，還有各種疾病。</span></p><p class="bp para" data-end="210" data-sec="3" data-start="159" id="p6"><button aria-label="從 02:39 開始播放" class="spk spk-p" data-end="210" data-start="159" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="159" title="跳到影片這個時間" type="button">2:40</button><span class="en" lang="en">And thank goodness there's natural things that we can take to dismantle and detoxify those poisonous chemicals. And the vegetables cruciferous, especially some of the sprouts, can induce these enzymes. So, then we can take a poisonous fat-soluble chemical and convert it into a harmless water-soluble particle. And so, your liver can detoxify it. And what's really cool about this whole thing is that this chemical in this plant causes apoptosis selectively. Now, what is apoptosis? It's a condition where the cancer cells commit suicide. Okay? And it's selective only to cancer cells. So, this chemical will target only cancer cells and not your own. That is just mind-blowing.</span><span class="zh">幸好有一些天然的東西，可以幫我們拆解、排除這些有毒化學物質。 而十字花科蔬菜，尤其是其中一些芽菜，就能誘導這些酵素。 於是我們就能把有毒的脂溶性化學物質，轉成無害的水溶性粒子。 這樣肝臟就能把它排出體外。 更厲害的是，植物裡的這種化合物，會選擇性地引發細胞凋亡<sup class="call" id="fnc2">2</sup><details class="fn" data-n="2"><summary>註 2</summary><b>2.</b> <span class="fen">Sestili P, Fimognari C (2015). Cytotoxic and Antitumor Activity of Sulforaphane: The Role of Reactive Oxygen Species. BioMed Research International, 2015, 402386.</span><span class="fzh">回顧蘿蔔硫素透過調控活性氧（ROS）與訊息路徑在體外與動物實驗中誘導癌細胞凋亡的機轉，並討論其對正常細胞與癌細胞的差異性反應。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/26185755/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/26185755/</a><span class="tsgap"></span><a class="tosum" href="#r-sestili2015">👉 參考資料總整理</a></span></details>。 什麼是細胞凋亡？就是癌細胞自我毀滅的現象，對吧？ 而且只針對癌細胞，這種化合物只鎖定癌細胞，不會傷到你自己的細胞。 這真的讓人難以置信。</span></p><h3 class="chap" data-sec="4" data-start="210" id="ch3">日常食用建議與強化自身免疫系統的思維<button aria-label="從 03:30 開始播放" class="spk spk-ch" data-sec="4" data-start="210" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-4">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="246" data-sec="4" data-start="210" id="p7"><button aria-label="從 03:30 開始播放" class="spk spk-p" data-end="246" data-start="210" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="210" title="跳到影片這個時間" type="button">3:30</button><span class="en" lang="en">So, the next time you're in the store, go ahead and pick up some of the cruciferous sprouts and put a little bit in your salad. You don't need much because they're so concentrated. All right, thanks for watching. Hey, before you go real quick, I have a course entitled how to bulletproof your immune system. It's a free course. I want you to take it, and here's why. Here's you. Here is your environment. Everyone is focused on this over here, avoiding your environment.</span><span class="zh">所以下次去商店，就買一些十字花科芽菜，在沙拉裡加一點。 不需要很多，因為它們非常濃縮。 好，謝謝收看。 嘿，走之前再講一下，我有一門課，叫「如何打造銅牆鐵壁般的免疫系統」。 這是免費課程，希望你去上，原因是這樣。 這是你，這是你的環境。 大家都把注意力放在這邊，想躲避環境。</span></p><p class="bp para" data-sec="4" data-start="246" id="p8"><button aria-label="從 04:06 開始播放" class="spk spk-p" data-start="246" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="246" title="跳到影片這個時間" type="button">4:06</button><span class="en" lang="en">But, what about here? What about strengthening your immune system? That's what's missing. This course will show you how to bulletproof yourself, and so you can tolerate and resist your environment much better by strengthening your own immune system. I put a link down in the description right down below. Check it out and get signed up today.</span><span class="zh">可是這邊呢？強化自己的免疫系統呢？缺的就是這個。 這門課會教你如何讓自己固若金湯，藉由強化免疫系統，更能耐受、對抗外在環境。 我在下方說明欄放了連結，去看一看，今天就報名。</span></p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 3 筆：已核實 3 筆（本次以 PubMed 或出版者頁面逐筆確認），未能確認 0 筆。本片介紹十字花科芽菜與蘿蔔硫素的防癌機轉；以下核對 1997 年約翰霍普金斯大學 PNAS 經典論文及蘿蔔硫素誘導細胞凋亡綜述。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・已核實・原影片</div><div class="fen">Dr. Eric Berg DC — "Cruciferous Sprouts Are 100X Stronger in Anticancer Properties" (YouTube, 2021-02-05 上傳)</div><div>Dr. Berg 原影片。本整理稿的中文內容取自本頻道的中文配音稿，英文內容取自原片英文字幕；兩者逐句對齊，時間碼與「中文配音＋無字幕版」（https://youtu.be/AinBMqRXSVQ）一致。</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=8z8cRh9owQE" rel="noopener" target="_blank">https://www.youtube.com/watch?v=8z8cRh9owQE</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/AinBMqRXSVQ" rel="noopener" target="_blank">https://youtu.be/AinBMqRXSVQ</a></div></div>
+<div class="ref" id="r-fahey1997"><div class="rst ok"><span class="fnl">註 1</span>・已核實・期刊論文</div><div class="fen">Fahey JW, Zhang Y, Talalay P (1997). Broccoli sprouts: an exceptionally rich source of inducers of enzymes that protect against chemical carcinogens. Proceedings of the National Academy of Sciences (PNAS), 94(19), 10367–10372.</div><div>約翰霍普金斯大學 Paul Talalay 團隊的經典研究，證實發芽 3 天的青花菜芽所含蘿蔔硫素前驅物（glucoraphanin）濃度可達成株的 10 至 100 倍，可誘導第二階段解毒酵素並在大鼠實驗中降低化學致癌物誘發之乳腺腫瘤發生率。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/9294217/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/9294217/</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<div class="ref" id="r-sestili2015"><div class="rst ok"><span class="fnl">註 2</span>・已核實・綜述論文</div><div class="fen">Sestili P, Fimognari C (2015). Cytotoxic and Antitumor Activity of Sulforaphane: The Role of Reactive Oxygen Species. BioMed Research International, 2015, 402386.</div><div>回顧蘿蔔硫素透過調控活性氧（ROS）與訊息路徑在體外與動物實驗中誘導癌細胞凋亡的機轉，並討論其對正常細胞與癌細胞的差異性反應。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/26185755/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/26185755/</a></div><div class="rl">PMC：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4491563/" rel="noopener" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC4491563/</a></div><div class="rback"><a class="rb" href="#fnc2">↩ 回 註2</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>「約翰霍普金斯青花菜芽專利案鬧到美國最高法院」：實際上該專利訴訟（Brassica Protection Products v. Sunrise Farms）於 2001 年由美國聯邦馬里蘭地方法院裁定無效並於 2002 年由聯邦巡迴上訴法院維持原判，並非由美國最高法院審理。</li><li>「蘿蔔硫素只鎖定癌細胞、完全不傷正常細胞」主要來自體外細胞與動物研究觀察，高濃度萃取物之實際人體抗癌臨床證據仍在累積中，日常以天然芽菜飲食攝取最為安全。</li></ul>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">抗癌防復發精選 1｜Dr. Berg：這就是癌細胞不會死的原因</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e1.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 2｜Dr. Berg：十字花科芽菜的抗癌效力是成株的一百倍</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e2.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing</span></a>（目前）<br/><a href="https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 3｜Dr. Berg：啟動殺癌細胞的第一祕密</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e3.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 4｜Dr. Berg：降低罹癌風險的四大方法</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e4.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 5｜Dr. Berg：用生酮飲食對抗腫瘤與癌症</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e5.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 6｜Dr. Berg：警告：這六種食物可能讓你罹癌</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e6.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing</span></a></span></p></div>
+</section>
+<p class="back-end"><a href="catalog.html">← Dr. Berg 總覽</a></p>
+</main>
+<script>window.EP={"vid": "AinBMqRXSVQ", "chapters": [{"sec": 1, "id": "ch0", "start": 0, "title": "開場：十字花科芽菜的核心價值——高濃度植物營養素", "end": 54}, {"sec": 2, "id": "ch1", "start": 54, "title": "蘿蔔硫素高達百倍：1997 年塔拉萊教授與約翰霍普金斯研究", "end": 121}, {"sec": 3, "id": "ch2", "start": 121, "title": "三大機轉：降低乳腺腫瘤風險、誘導肝臟解毒酵素與選擇性細胞凋亡", "end": 210}, {"sec": 4, "id": "ch3", "start": 210, "title": "日常食用建議與強化自身免疫系統的思維", "end": null}], "paras": [{"id": "p1", "start": 0, "end": 36, "sec": 1}, {"id": "p2", "start": 36, "end": 54, "sec": 1}, {"id": "p3", "start": 54, "end": 94, "sec": 2}, {"id": "p4", "start": 94, "end": 121, "sec": 2}, {"id": "p5", "start": 121, "end": 159, "sec": 3}, {"id": "p6", "start": 159, "end": 210, "sec": 3}, {"id": "p7", "start": 210, "end": 246, "sec": 4}, {"id": "p8", "start": 246, "end": null, "sec": 4}], "duration": 272, "next": "s5e3.html", "series": 5, "label": "精選 2"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播放到影片結束, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  
+  function jumpToCurrent(){
+    var t = (ready && player && typeof player.getCurrentTime === 'function') ? player.getCurrentTime() : 0;
+    var p = paraOf(t) || (D.paras && D.paras[0]);
+    if (!p) return;
+    highlight(t);
+    var el = document.getElementById(p.id);
+    if (el){
+      scrollToEl(el);
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      setTimeout(function(){ el.classList.remove('jump-flash'); }, 1800);
+    }
+  }
+  var jc = $('#jumpCur'); if (jc) jc.onclick = jumpToCurrent;
+  var nw = $('#now'); if (nw){ nw.style.cursor = 'pointer'; nw.title = '點此跳到目前播放的段落'; nw.onclick = jumpToCurrent; }
+
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>

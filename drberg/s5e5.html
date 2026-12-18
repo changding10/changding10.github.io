@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 抗癌防復發｜抗癌防復發精選 5｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+.utility .pdf-links{font-size:13.5px;white-space:nowrap}
+.jump-cur{background:#e8f0fe;color:#1d3557;border:1px solid #b6c9e8;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;font-weight:600}
+.jump-cur:hover{background:#d4e3fc}
+.para.jump-flash{outline:2px solid #1a5fb4;background:#fff4cc !important;transition:background .4s ease}
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="catalog.html">← Dr. Berg 總覽</a>
+   <span class="pdf-links">PDF：<a href="https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing" target="_blank" rel="noopener">手機版</a> ／ <a href="https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></span>
+   <a href="https://youtu.be/q4VSCZr8kkU" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器瀏覽」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">抗癌防復發｜抗癌防復發精選 5</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="jumpCur" class="jump-cur" title="捲動到目前播放的段落">📍 跳到目前段落</button>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s5e4.html">⏮ 上一支</a><a href="s5e6.html">下一支 ⏭</a>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="s5e6.html">前往下一支（精選 6）▶</a>　<label><input type="checkbox" id="autoNext"> 之後播完自動前往下一支</label></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　Dr. Berg 抗癌防復發精選（6 支）｜抗癌防復發精選 5</p>
+
+<section class="cover">
+<div class="switch3"><span>整理稿：</span><span class="cur">🌐 網頁版（同步朗讀）（目前）</span><span>｜PDF 📱 </span><a href="https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing" rel="noopener" target="_blank">手機版</a><span> ／ 💻 </span><a href="https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing" rel="noopener" target="_blank">電腦版</a></div>
+<div class="series">Dr. Berg 中文配音｜抗癌防復發精選（6 支）<span style="white-space:nowrap">｜抗癌防復發精選 5</span></div>
+<h1>Dr. Berg：用生酮飲食對抗腫瘤與癌症</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/q4VSCZr8kkU" rel="noopener" target="_blank">https://youtu.be/q4VSCZr8kkU</a>（約 2 分 16 秒）<br/>
+原影片：<a href="https://www.youtube.com/watch?v=bwMrfBOIcBU" rel="noopener" target="_blank">https://www.youtube.com/watch?v=bwMrfBOIcBU</a>（2017-07-23 上傳，頻道：Dr. Eric Berg DC）<br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLH4_8N2O7oX0" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLH4_8N2O7oX0</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 Dr. Eric Berg DC 原影片；中文配音與翻譯由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；開始補充劑、改變飲食或正在用藥、懷孕或哺乳者，請先跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬆ 回目錄</a></span></h2><div class="summary"><p>Dr. Berg 簡明說明生酮飲食與腫瘤代謝之間的關聯：大多數腫瘤細胞高度依賴「糖解作用」，也就是以大量葡萄糖作為主要燃料，而難以有效利用「酮體」；相對地，人體所有健康細胞都能順暢使用酮體作為穩定且高效率的替代燃料。</p><p>他以臨床腫瘤科常用的「正子掃描（PET）」作為例證：正子掃描之所以能偵測體內腫瘤位置，正是因為癌細胞消耗葡萄糖的速度遠高於周圍正常細胞。</p><p>透過將每日碳水化合物降至約 20 公克並搭配間歇性斷食，身體便會切換至酮症狀態產生酮體。需特別留意的是，現行腫瘤醫學共識將生酮飲食定位為「潛在的代謝輔助策略」，仍須依癌別與體力由醫師評估，不能單獨取代正規癌症治療。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬆ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>腫瘤細胞高度依賴糖解作用：</b>多數癌細胞偏好消耗大量葡萄糖（瓦爾堡效應），較難像正常細胞一樣靈活切換為使用酮體。</li><li id="kpi1"><b>正子掃描（PET）印證高耗糖特性：</b>臨床 FDG-PET 影像即是利用腫瘤組織對葡萄糖的異常高攝取來定位病灶。</li><li id="kpi2"><b>生酮與斷食的代謝邏輯與界線：</b>低碳水（約每日 20 克）加間歇性斷食可產生酮體；目前人體臨床證據仍以輔助標準治療為主，執行前應諮詢腫瘤科醫師。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：腫瘤細胞高度依賴糖解作用</a><ul><li id="toc-sec-1"><a href="#ch0"><span class="tt">0:00</span>　開場：多數腫瘤細胞依賴糖解作用，難以利用酮體</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：正子掃描（PET）印證高耗糖特性</a><ul><li id="toc-sec-2"><a href="#ch1"><span class="tt">0:36</span>　什麼是酮體？如何透過低碳水與間歇性斷食產生酮體</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：生酮與斷食的代謝邏輯與界線</a><ul><li id="toc-sec-3"><a href="#ch2"><span class="tt">1:18</span>　正子掃描（PET）的原理與生酮飲食的代謝邏輯</a></li></ul></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿（英中對照）</h2>
+<p class="note">依原片英文字幕與本頻道中文配音稿整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段右側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<h2 class="kph" id="kpH0">重點 1：腫瘤細胞高度依賴糖解作用</h2><h3 class="chap" data-sec="1" data-start="0" id="ch0">開場：多數腫瘤細胞依賴糖解作用，難以利用酮體<button aria-label="從 00:00 開始播放" class="spk spk-ch" data-end="35" data-sec="1" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="35" data-sec="1" data-start="0" id="p1"><button aria-label="從 00:00 開始播放" class="spk spk-p" data-end="35" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">0:00</button><span class="en" lang="en">Hello Dr Berg here. In this video we're going to talk about ketosis, tumors and cancer. Get a lot of questions, will ketosis help cancer? Okay, so let's talk about that. Well, here's some facts, some interesting facts. Most tumor cells in the body are dependent on glycolysis. What does that mean? It means they're dependent on the metabolism of sugar as their primary fuel. All right, so they're unable to use ketones. What is ketones? It's an alternative fuel in the body. I believe it's a preferred fuel because our bodies do much better on it.</span><span class="zh">大家好，我是柏格醫師。這支影片我們要談酮症、腫瘤和癌症。 很多人問：酮症對癌症有沒有幫助？好，我們就來談這個。 先講一些有意思的事實：體內大多數腫瘤細胞都依賴糖解作用<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">Warburg O (1956). On the origin of cancer cells. Science, 123(3191), 309–314.</span><span class="fzh">諾貝爾獎得主 Otto Warburg 的經典論文，提出即使在氧氣充足環境下，許多腫瘤細胞仍傾向以有氧糖解作用（發酵葡萄糖）作為主要能量途徑，即「瓦爾堡效應」，亦為臨床 FDG-PET 正子掃描顯影腫瘤高耗糖特性的基礎。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/13298683/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/13298683/</a><span class="tsgap"></span><a class="tosum" href="#r-warburg1956">👉 參考資料總整理</a></span></details>。 這是什麼意思？意思是它們以糖的代謝作為主要燃料。 所以它們沒辦法使用酮體。 酮體是什麼？它是體內的另一種燃料。我認為它是更理想的燃料，因為我們的身體用它會表現得更好。</span></p><h2 class="kph" id="kpH1">重點 2：正子掃描（PET）印證高耗糖特性</h2><h3 class="chap" data-sec="2" data-start="35" id="ch1">什麼是酮體？如何透過低碳水與間歇性斷食產生酮體<button aria-label="從 00:35 開始播放" class="spk spk-ch" data-end="78" data-sec="2" data-start="35" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="78" data-sec="2" data-start="35" id="p2"><button aria-label="從 00:35 開始播放" class="spk spk-p" data-end="78" data-start="35" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="35" title="跳到影片這個時間" type="button">0:36</button><span class="en" lang="en">And you get, you use ketones when you lower your carbs or you fast. Okay, so what's a ketone? A ketone is an alternative fuel source in the body. I believe it's the preferred fuel source simply because our body's evolved on ketones, not sugar. And there's so many benefits that occurred when you actually run your body on ketones. And the way you produce ketones is you cut out the carbs, you cut down the carbs to like 20 grams of carbs per day, and of course the sugar as well, and you can do fasting. Both of those will trigger ketones. So if you do intermittent fasting with low carbs, you're going to actually produce ketones, the alternative fuel source.</span><span class="zh">而且當你減少碳水化合物，或是斷食時，就會用到酮體。 好，那酮體是什麼？酮體是體內的另一種燃料來源。 我認為它是更理想的燃料來源，因為我們的身體，是在酮體上演化出來的，不是糖。 而且當你真正以酮體來運轉身體時，會出現非常多好處。 產生酮體的方式，就是把碳水化合物去掉、降到大約每天二十克，當然糖也要減，也可以斷食。 這兩件事都會觸發酮體。所以如果你做間歇性斷食，再加上低碳水化合物，就真的會產生酮體這種替代燃料。</span></p><h2 class="kph" id="kpH2">重點 3：生酮與斷食的代謝邏輯與界線</h2><h3 class="chap" data-sec="3" data-start="78" id="ch2">正子掃描（PET）的原理與生酮飲食的代謝邏輯<button aria-label="從 01:18 開始播放" class="spk spk-ch" data-sec="3" data-start="78" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="117" data-sec="3" data-start="78" id="p3"><button aria-label="從 01:18 開始播放" class="spk spk-p" data-end="117" data-start="78" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="78" title="跳到影片這個時間" type="button">1:18</button><span class="en" lang="en">Now some other interesting facts: all healthy cells can use ketones as their fuel. Cancer cells cannot keto adapt. They cannot adapt to using ketones. They only use large amounts of sugar or glucose in their fuel. So cancer cells are glucose dependent. Okay. Even when you do a PET scan, which is, oncologists use this to determine if there's a cancer in your body, a PET scan measures, it's an imaging unit that measures glucose consumption, excessive glucose consumption compared to healthy cells.</span><span class="zh">還有一些有意思的事實：所有健康細胞都能用酮體當燃料。 癌細胞無法「生酮適應」。它們沒辦法改用酮體，只能大量使用糖或葡萄糖當燃料。 所以癌細胞是依賴葡萄糖的。 就連做正子掃描也是如此：腫瘤科醫師用它來判斷體內有沒有癌症。正子掃描是一種影像設備，用來測量葡萄糖消耗——跟健康細胞相比，過量的葡萄糖消耗。</span></p><p class="bp para" data-sec="3" data-start="117" id="p4"><button aria-label="從 01:57 開始播放" class="spk spk-p" data-start="117" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="117" title="跳到影片這個時間" type="button">1:58</button><span class="en" lang="en">So the question is, should if you had cancer or a tumor, what diet would you go on? It's pretty obvious: a ketogenic diet. Thanks for watching. Hey, if you haven't already subscribed, press this little button down below. Okay, thanks.</span><span class="zh">所以問題是：如果你有癌症或腫瘤，該吃什麼飲食？答案很明顯：生酮飲食<sup class="call" id="fnc2">2</sup><details class="fn" data-n="2"><summary>註 2</summary><b>2.</b> <span class="fen">Weber DD et al. (2020). Ketogenic diet in the treatment of cancer - Where do we stand? Molecular Metabolism, 33, 102–121.</span><span class="fzh">系統整理生酮飲食作為癌症輔助療法的前臨床與臨床研究現況，指出雖然多數腫瘤依賴葡萄糖代謝，但不同腫瘤類型代謝異質性高，目前人體證據仍以輔助標準治療的小規模研究為主，並非可單獨取代常規治療的療法。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/31399389/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31399389/</a><span class="tsgap"></span><a class="tosum" href="#r-weber2020">👉 參考資料總整理</a></span></details>。 感謝收看。如果你還沒訂閱，請按下方這個小按鈕。謝謝。</span></p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 3 筆：已核實 3 筆（本次以 PubMed 或出版者頁面逐筆確認），未能確認 0 筆。本片為 2017 年短片，介紹瓦爾堡效應、FDG-PET 正子掃描與生酮飲食的代謝關聯；以下核對 Warburg (1956) 經典論文及 Weber et al. (2020) 生酮飲食於癌症治療之綜述，並補充重要臨床界線。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・已核實・原影片</div><div class="fen">Dr. Eric Berg DC — "Using a Ketogenic Diet for Tumors &amp; Cancer" (YouTube, 2017-07-23 上傳)</div><div>Dr. Berg 原影片。本整理稿的中文內容取自本頻道的中文配音稿，英文內容取自原片英文字幕；兩者逐句對齊，時間碼與「中文配音＋無字幕版」（https://youtu.be/q4VSCZr8kkU）一致。</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=bwMrfBOIcBU" rel="noopener" target="_blank">https://www.youtube.com/watch?v=bwMrfBOIcBU</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/q4VSCZr8kkU" rel="noopener" target="_blank">https://youtu.be/q4VSCZr8kkU</a></div></div>
+<div class="ref" id="r-warburg1956"><div class="rst ok"><span class="fnl">註 1</span>・已核實・經典論文</div><div class="fen">Warburg O (1956). On the origin of cancer cells. Science, 123(3191), 309–314.</div><div>諾貝爾獎得主 Otto Warburg 的經典論文，提出即使在氧氣充足環境下，許多腫瘤細胞仍傾向以有氧糖解作用（發酵葡萄糖）作為主要能量途徑，即「瓦爾堡效應」，亦為臨床 FDG-PET 正子掃描顯影腫瘤高耗糖特性的基礎。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/13298683/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/13298683/</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<div class="ref" id="r-weber2020"><div class="rst ok"><span class="fnl">註 2</span>・已核實・綜述論文</div><div class="fen">Weber DD et al. (2020). Ketogenic diet in the treatment of cancer - Where do we stand? Molecular Metabolism, 33, 102–121.</div><div>系統整理生酮飲食作為癌症輔助療法的前臨床與臨床研究現況，指出雖然多數腫瘤依賴葡萄糖代謝，但不同腫瘤類型代謝異質性高，目前人體證據仍以輔助標準治療的小規模研究為主，並非可單獨取代常規治療的療法。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/31399389/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31399389/</a></div><div class="rback"><a class="rb" href="#fnc2">↩ 回 註2</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>「所有癌細胞都完全無法使用酮體」屬簡化說法：近年代謝研究（如 Weber et al. 2020）指出不同癌別具高度代謝異質性，少數腫瘤細胞仍可利用酮體、麩醯胺酸或脂肪酸；生酮飲食不可視為單獨治癒癌症之手段。</li></ul>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">抗癌防復發精選 1｜Dr. Berg：這就是癌細胞不會死的原因</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e1.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 2｜Dr. Berg：十字花科芽菜的抗癌效力是成株的一百倍</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e2.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 3｜Dr. Berg：啟動殺癌細胞的第一祕密</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e3.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 4｜Dr. Berg：降低罹癌風險的四大方法</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e4.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 5｜Dr. Berg：用生酮飲食對抗腫瘤與癌症</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e5.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing</span></a>（目前）<br/><a href="https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 6｜Dr. Berg：警告：這六種食物可能讓你罹癌</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e6.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing</span></a></span></p></div>
+</section>
+<p class="back-end"><a href="catalog.html">← Dr. Berg 總覽</a></p>
+</main>
+<script>window.EP={"vid": "q4VSCZr8kkU", "chapters": [{"sec": 1, "id": "ch0", "start": 0, "title": "開場：多數腫瘤細胞依賴糖解作用，難以利用酮體", "end": 35}, {"sec": 2, "id": "ch1", "start": 35, "title": "什麼是酮體？如何透過低碳水與間歇性斷食產生酮體", "end": 78}, {"sec": 3, "id": "ch2", "start": 78, "title": "正子掃描（PET）的原理與生酮飲食的代謝邏輯", "end": null}], "paras": [{"id": "p1", "start": 0, "end": 35, "sec": 1}, {"id": "p2", "start": 35, "end": 78, "sec": 2}, {"id": "p3", "start": 78, "end": 117, "sec": 3}, {"id": "p4", "start": 117, "end": null, "sec": 3}], "duration": 136, "next": "s5e6.html", "series": 5, "label": "精選 5"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播放到影片結束, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  
+  function jumpToCurrent(){
+    var t = (ready && player && typeof player.getCurrentTime === 'function') ? player.getCurrentTime() : 0;
+    var p = paraOf(t) || (D.paras && D.paras[0]);
+    if (!p) return;
+    highlight(t);
+    var el = document.getElementById(p.id);
+    if (el){
+      scrollToEl(el);
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      setTimeout(function(){ el.classList.remove('jump-flash'); }, 1800);
+    }
+  }
+  var jc = $('#jumpCur'); if (jc) jc.onclick = jumpToCurrent;
+  var nw = $('#now'); if (nw){ nw.style.cursor = 'pointer'; nw.title = '點此跳到目前播放的段落'; nw.onclick = jumpToCurrent; }
+
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>

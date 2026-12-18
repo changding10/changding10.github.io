@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 關節疼痛｜關節疼痛精選 2｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+.utility .pdf-links{font-size:13.5px;white-space:nowrap}
+.jump-cur{background:#e8f0fe;color:#1d3557;border:1px solid #b6c9e8;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;font-weight:600}
+.jump-cur:hover{background:#d4e3fc}
+.para.jump-flash{outline:2px solid #1a5fb4;background:#fff4cc !important;transition:background .4s ease}
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="catalog.html">← Dr. Berg 總覽</a>
+   <span class="pdf-links">PDF：<a href="https://drive.google.com/file/d/14923eOTChrJF5gzn2Gbn3tdo9C_nQ21d/view?usp=sharing" target="_blank" rel="noopener">手機版</a> ／ <a href="https://drive.google.com/file/d/1j55wDNjb_zQJvlV_m55_EpBytWaeI__J/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></span>
+   <a href="https://youtu.be/dbS1Ll0Hy2o" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器瀏覽」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">關節疼痛｜關節疼痛精選 2</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="jumpCur" class="jump-cur" title="捲動到目前播放的段落">📍 跳到目前段落</button>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s8e1.html">⏮ 上一支</a><span style="opacity:.4">下一支 ⏭</span>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="catalog.html">← Dr. Berg 總覽</a></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　Dr. Berg 關節疼痛精選（2 支）｜關節疼痛精選 2</p>
+
+<section class="cover">
+<div class="switch3"><span>整理稿：</span><span class="cur">🌐 網頁版（同步朗讀）（目前）</span><span>｜PDF 📱 </span><a href="https://drive.google.com/file/d/14923eOTChrJF5gzn2Gbn3tdo9C_nQ21d/view?usp=sharing" rel="noopener" target="_blank">手機版</a><span> ／ 💻 </span><a href="https://drive.google.com/file/d/1j55wDNjb_zQJvlV_m55_EpBytWaeI__J/view?usp=sharing" rel="noopener" target="_blank">電腦版</a></div>
+<div class="series">Dr. Berg 中文配音｜關節疼痛精選（2 支）<span style="white-space:nowrap">｜關節疼痛精選 2</span></div>
+<h1>Dr. Berg：關節痛最該避免的食物</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/dbS1Ll0Hy2o" rel="noopener" target="_blank">https://youtu.be/dbS1Ll0Hy2o</a>（約 9 分 15 秒）<br/>
+原影片：<a href="https://www.youtube.com/watch?v=q60OSVeQsgg" rel="noopener" target="_blank">https://www.youtube.com/watch?v=q60OSVeQsgg</a>（頻道：Dr. Eric Berg DC）<br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLeGs7VJyix7E" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLeGs7VJyix7E</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 Dr. Eric Berg DC 原影片；中文配音與翻譯由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；開始補充劑、改變飲食或正在用藥、懷孕或哺乳者，請先跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬆ 回目錄</a></span></h2><div class="summary"><p>Dr. Berg 區分兩種主要關節炎的根源：退化性關節炎並非單純「磨損」（大型統合分析顯示休閒跑者盛行率僅 3.5%，遠低於久坐者的 10.2%），而是與內臟脂肪和胰島素阻抗相關的代謝疾病；類風濕性關節炎則多源自腸道或口腔黏膜的免疫異常。</p><p>針對類風濕性關節炎，他點名六類容易破壞腸道黏膜或誘發自體免疫的食物：含糖汽水／高果糖玉米糖漿（每日一罐風險增 63%）、含麩質現代小麥、玉米、A1 牛奶與酪蛋白酸鈉、雞蛋（腸漏者易敏感），以及聚山梨醇酯 80、鹿角菜膠等食品乳化劑。</p><p>針對退化性關節炎，他指出三大代謝元兇為糖、工業精製澱粉與促發炎種子油；最後提出飲食與營養對策（肉食或健康生酮、斷食、維生素 D3 配鎂、高劑量 Omega-3、預防軟骨鈣化的維生素 K2）並強調適度關節運動為軟骨輸送養分的重要性。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬆ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>兩種關節炎的不同根源：</b>退化性關節炎高度關聯代謝失衡與久坐（軟骨需靠擠壓放鬆獲取養分）；類風濕性關節炎則與腸道黏膜屏障及自體抗體密切相關。</li><li id="kpi1"><b>六大類風濕避雷食物與三大退化性元兇：</b>類風濕族群宜留意含糖飲料、麩質、玉米、A1 乳製品／酪蛋白酸鈉、蛋與食品乳化劑；退化性族群首重戒除糖、工業澱粉與精煉種子油。</li><li id="kpi2"><b>飲食、關鍵營養素與關節運動並進：</b>以低碳生酮或排除式肉食飲食結合斷食降發炎，搭配維生素 D3、鎂、Omega-3（臨床研究採 5.5 克／日）與 K2，並透過適度運動滋養關節軟骨。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：兩種關節炎的不同根源</a><ul><li id="toc-sec-1"><a href="#ch0"><span class="tt">0:00</span>　兩種關節炎的本質：代謝問題與腸道免疫問題</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：六大類風濕避雷食物與三大退化性元兇</a><ul><li id="toc-sec-2"><a href="#ch1"><span class="tt">1:43</span>　類風濕性關節炎應避開的六大類食物與添加物</a></li><li id="toc-sec-3"><a href="#ch2"><span class="tt">4:01</span>　退化性關節炎與三大代謝元兇：糖、工業澱粉、種子油</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：飲食、關鍵營養素與關節運動並進</a><ul><li id="toc-sec-4"><a href="#ch3"><span class="tt">5:13</span>　飲食調整方向：肉食飲食、健康生酮與斷食</a></li><li id="toc-sec-5"><a href="#ch4"><span class="tt">6:45</span>　關鍵營養素（維生素 D3、鎂、Omega-3、K2）與關節運動</a></li></ul></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿（英中對照）</h2>
+<p class="note">依原片英文字幕與本頻道中文配音稿整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段右側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<h2 class="kph" id="kpH0">重點 1：兩種關節炎的不同根源</h2><h3 class="chap" data-sec="1" data-start="0" id="ch0">兩種關節炎的本質：代謝問題與腸道免疫問題<button aria-label="從 00:00 開始播放" class="spk spk-ch" data-end="102" data-sec="1" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="38" data-sec="1" data-start="0" id="p1"><button aria-label="從 00:00 開始播放" class="spk spk-p" data-end="38" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">0:00</button><span class="en" lang="en">The foods that are destroying your joints. I'm specifically talking about arthritis. There are two main types: rheumatoid arthritis and osteoarthritis. Both show up in your joints, but the real problem isn't happening inside your joints. One of the largest meta-analyses, which included 115,000 people, looked at knee problems and found osteoarthritis in only 3.5% of runners — people who are actively compressing their joints — yet in 10.2% of sedentary people.</span><span class="zh">正在破壞你關節的食物。我特別指的是關節炎。關節炎主要有兩種：類風濕性關節炎和退化性關節炎。兩者的症狀都出現在關節，但真正的問題並不是發生在關節裡。 有一項規模最大的統合分析，納入了 11 萬 5 千人，研究膝關節的問題，結果發現：經常跑步、持續擠壓關節的人，只有 3.5% 有退化性關節炎<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">Alentorn-Geli E et al. The Association of Recreational and Competitive Running With Hip and Knee Osteoarthritis: A Systematic Review and Meta-analysis. J Orthop Sports Phys Ther. 2017;47(6):373–390.</span><span class="fzh">納入 114,829 人的大型統合分析：休閒跑者的髖／膝退化性關節炎盛行率僅 3.5%，遠低於久坐族群的 10.2%（與影片數據完全一致）。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/28504066/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28504066/</a><span class="tsgap"></span><a class="tosum" href="#r-alentorn2017">👉 參考資料總整理</a></span></details>；而久坐不動的人卻有 10.2%。</span></p><p class="bp para" data-end="74" data-sec="1" data-start="38" id="p2"><button aria-label="從 00:38 開始播放" class="spk spk-p" data-end="74" data-start="38" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="38" title="跳到影片這個時間" type="button">0:38</button><span class="en" lang="en">So osteoarthritis is actually not a wear-and-tear disease. It's a metabolic disease. Contrast that with rheumatoid arthritis, which also isn't really a joint problem. You feel it in the joint, but it's an immune problem that actually originates in your gut. It could start in the mucous membranes of your mouth — if you had an infection, an infected root canal, or an abscess — but typically it shows up in the mucous layer of your gut, because the antibodies involved in rheumatoid arthritis originate there.</span><span class="zh">所以退化性關節炎其實不是「磨損」造成的疾病，而是代謝疾病。 相較之下，類風濕性關節炎其實也不是關節本身的問題。 你在關節感覺到症狀，但它其實是源自腸道的免疫問題。 它也可能從口腔黏膜開始，例如口腔感染、根管治療後感染或膿腫，但通常會出現在腸道的黏膜層，因為類風濕性關節炎相關的抗體就是從腸道黏膜層來的<sup class="call" id="fnc2">2</sup><details class="fn" data-n="2"><summary>註 2</summary><b>2.</b> <span class="fen">Chriswell ME et al. Clonal IgA and IgG autoantibodies from individuals at risk for rheumatoid arthritis identify an arthritogenic strain of Subdoligranulum. Sci Transl Med. 2022;14(668):eabn5166.</span><span class="fzh">從類風濕性關節炎高風險者分離出源自黏膜的 IgA／IgG 自體抗體並辨識出腸道菌株，將該菌移植至無菌小鼠後約 14 天內即誘發關節腫脹。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/36288282/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/36288282/</a><span class="tsgap"></span><a class="tosum" href="#r-chriswell2022">👉 參考資料總整理</a></span></details>。</span></p><p class="bp para" data-end="102" data-sec="1" data-start="74" id="p3"><button aria-label="從 01:14 開始播放" class="spk spk-p" data-end="102" data-start="74" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="74" title="跳到影片這個時間" type="button">1:15</button><span class="en" lang="en">They did a fascinating experiment: they isolated these antibodies from real people and injected them into germ-free mice — mice with no microbiome at all — and within 14 days, the mice ended up with swollen joints. That gives us a clue about which foods are destroying the joints and are behind rheumatoid arthritis, because anything that damages the gut could potentially lead to this type of arthritis.</span><span class="zh">他們做過一個很有意思的實驗：從真人身上分離出這些抗體，注射到完全沒有腸道菌的無菌小鼠身上，結果 14 天內，小鼠的關節就腫起來了。 這給了我們一個線索：哪些食物在破壞關節、造成類風濕性關節炎？因為任何會破壞腸道的東西，都可能導致這類關節炎。</span></p><h2 class="kph" id="kpH1">重點 2：六大類風濕避雷食物與三大退化性元兇</h2><h3 class="chap" data-sec="2" data-start="102" id="ch1">類風濕性關節炎應避開的六大類食物與添加物<button aria-label="從 01:42 開始播放" class="spk spk-ch" data-end="241" data-sec="2" data-start="102" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="137" data-sec="2" data-start="102" id="p4"><button aria-label="從 01:42 開始播放" class="spk spk-p" data-end="137" data-start="102" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="102" title="跳到影片這個時間" type="button">1:43</button><span class="en" lang="en">So let's talk about rheumatoid arthritis before osteoarthritis. Number one: sugar-sweetened foods, or high-fructose corn syrup. Research has found a strong correlation: drinking just one soda a day increased the risk of rheumatoid arthritis by 63%. Number two: modern wheat — the so-called healthy whole grain — which contains gluten. Gluten is one of the only proteins our bodies can't fully digest. So many people who eat modern wheat products end up with gut inflammation, which creates leakiness.</span><span class="zh">我們先談類風濕性關節炎，再談退化性關節炎。 第一：含糖食物或高果糖玉米糖漿。 研究發現兩者高度相關：每天只喝一罐汽水，類風濕性關節炎的風險就增加 63%<sup class="call" id="fnc3">3</sup><details class="fn" data-n="3"><summary>註 3</summary><b>3.</b> <span class="fen">Hu Y et al. Sugar-sweetened soda consumption and risk of developing rheumatoid arthritis in women. Am J Clin Nutr. 2014;100(3):959–967.</span><span class="fzh">追蹤護理師健康研究世代發現：每日飲用 ≥1 份含糖汽水的女性，罹患血清陽性類風濕性關節炎的風險增加 63%（HR 1.63，與影片數字完全一致）。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/25030783/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/25030783/</a><span class="tsgap"></span><a class="tosum" href="#r-hu2014">👉 參考資料總整理</a></span></details>。 第二：現代小麥，也就是所謂健康的全穀，裡面含有麩質。 麩質是少數我們身體無法完全消化的蛋白質之一。 所以很多吃現代小麥製品的人，最後腸道發炎，造成腸漏。</span></p><p class="bp para" data-end="171" data-sec="2" data-start="137" id="p5"><button aria-label="從 02:17 開始播放" class="spk spk-p" data-end="171" data-start="137" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="137" title="跳到影片這個時間" type="button">2:17</button><span class="en" lang="en">Then all sorts of things can leak through and trigger new reactions — and that's what ends up in the joints. It's an autoimmune condition. Number three: believe it or not, corn is also correlated with triggering rheumatoid arthritis. Corn is in virtually everything, and when people with rheumatoid arthritis start eliminating corn, they start getting relief. So apparently there's a correlation between corn and rheumatoid arthritis. Number four: conventional A1 dairy — the milk you get at the store — but not just that.</span><span class="zh">接著各種東西都可能漏過去，引發新的免疫反應，最後就跑到關節裡。 這是一種自體免疫疾病。 第三：信不信由你，玉米也和誘發類風濕性關節炎有關。 玉米幾乎無所不在，而類風濕性關節炎患者開始不吃玉米後，症狀就開始緩解。 所以玉米和類風濕性關節炎顯然有關聯。 第四：一般的 A1 乳製品，也就是你在超市買的牛奶，但不只這樣。</span></p><p class="bp para" data-end="208" data-sec="2" data-start="171" id="p6"><button aria-label="從 02:51 開始播放" class="spk spk-p" data-end="208" data-start="171" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="171" title="跳到影片這個時間" type="button">2:51</button><span class="en" lang="en">There's another dairy extract called sodium caseinate, a protein that anyone with rheumatoid arthritis should avoid, because it tears up the lining of the colon. Number five: eggs. Now, eggs aren't a bad thing — but think about it: if you have leaky gut, and some egg protein gets through, and your immune system attacks it and tags it as something bad, that can also trigger rheumatoid arthritis. Just think about how many people have allergies; a lot of them start in the gut because the person has leaky gut.</span><span class="zh">還有一種乳製品萃取物叫做酪蛋白酸鈉，類風濕性關節炎患者都應該避免，因為它會破壞大腸的內壁。 第五：蛋。 蛋本身不是壞東西，但想想看：如果你有腸漏，一些蛋的蛋白質穿過腸道，免疫系統攻擊它、把它標記成壞東西，這也可能誘發類風濕性關節炎。 想想有多少人有過敏，很多過敏都是因為腸漏，從腸道開始的。</span></p><p class="bp para" data-end="241" data-sec="2" data-start="208" id="p7"><button aria-label="從 03:28 開始播放" class="spk spk-p" data-end="241" data-start="208" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="208" title="跳到影片這個時間" type="button">3:28</button><span class="en" lang="en">Number six: emulsifiers. Emulsifiers are compounds in foods that keep them at a certain consistency — things like polysorbate 80 or carrageenan. If you look at the back of the label, quite a few ingredients are emulsifiers, and they're not good for the mucosal layer. A lot of people ask me what supplements I recommend. Of course, I'm not biased toward my own high-quality supplement line — but if you go to Amazon and type "Dr. Berg supplements," you'll find more information.</span><span class="zh">第六：乳化劑。 乳化劑是食物中用來維持特定質地的化合物，例如聚山梨醇酯 80 或鹿角菜膠<sup class="call" id="fnc4">4</sup><details class="fn" data-n="4"><summary>註 4</summary><b>4.</b> <span class="fen">Chassaing B et al. Dietary emulsifiers impact the mouse gut microbiota promoting colitis and metabolic syndrome. Nature. 2015;519(7541):92–96.</span><span class="fzh">發表於《Nature》的研究顯示，常見食品乳化劑（如聚山梨醇酯 80、羧甲基纖維素）會破壞小鼠腸道黏液層、誘發腸道發炎與代謝異常。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/25731162/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/25731162/</a><span class="tsgap"></span><a class="tosum" href="#r-chassaing2015">👉 參考資料總整理</a></span></details>。 看看包裝背面的成分表，有不少都是乳化劑，對腸道黏膜層不好。 （宣傳）很多人問我推薦什麼保健品。 當然，我對自己的高品質保健品系列「絕對沒有偏心」，不過如果你上 Amazon 搜尋「Dr. Berg supplements」，就能找到更多資訊。</span></p><h3 class="chap" data-sec="3" data-start="241" id="ch2">退化性關節炎與三大代謝元兇：糖、工業澱粉、種子油<button aria-label="從 04:01 開始播放" class="spk spk-ch" data-end="312" data-sec="3" data-start="241" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="292" data-sec="3" data-start="241" id="p8"><button aria-label="從 04:01 開始播放" class="spk spk-p" data-end="292" data-start="241" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="241" title="跳到影片這個時間" type="button">4:01</button><span class="en" lang="en">Now let's switch to osteoarthritis. Recent research indicates that osteoarthritis is a metabolic disorder — like other metabolic disorders such as Alzheimer's, type 2 diabetes, and fatty liver. What's really interesting is that they can actually predict osteoarthritis based on how much visceral fat someone has. So we ask ourselves: what causes metabolic problems? Usually three things. Sugars — including all kinds of industrial sugars — constantly create chronically elevated insulin, which leads to insulin resistance and metabolic issues, where the cell itself doesn't get its nutrients.</span><span class="zh">接下來換談退化性關節炎。 近期研究指出，退化性關節炎是一種代謝疾病，就跟阿茲海默症、第二型糖尿病、脂肪肝等其他代謝疾病一樣。 很有意思的是，他們甚至能根據一個人內臟脂肪的多寡，預測他會不會得退化性關節炎。 那我們就要問：是什麼造成代謝問題？ 通常是三樣東西。 第一是糖，包括各種工業製糖，它們會讓胰島素長期偏高，進而造成胰島素阻抗和代謝問題，讓細胞本身得不到養分。</span></p><p class="bp para" data-end="312" data-sec="3" data-start="292" id="p9"><button aria-label="從 04:52 開始播放" class="spk spk-p" data-end="312" data-start="292" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="292" title="跳到影片這個時間" type="button">4:53</button><span class="en" lang="en">Then starch. What's starch? Hidden sugar. People usually think of potatoes and rice, but most of the starches people consume are industrial starches. And seed oils: they're highly inflammatory, and they can penetrate the joint membranes and create an inflammatory state.</span><span class="zh">第二是澱粉。 澱粉是什麼？ 隱藏的糖。 大家通常想到馬鈴薯、米飯，但其實大部分人吃的澱粉都是工業澱粉。 第三是種子油：它們非常容易引起發炎，會滲入關節膜，造成發炎狀態。</span></p><h2 class="kph" id="kpH2">重點 3：飲食、關鍵營養素與關節運動並進</h2><h3 class="chap" data-sec="4" data-start="312" id="ch3">飲食調整方向：肉食飲食、健康生酮與斷食<button aria-label="從 05:12 開始播放" class="spk spk-ch" data-end="404" data-sec="4" data-start="312" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-4">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="348" data-sec="4" data-start="312" id="p10"><button aria-label="從 05:12 開始播放" class="spk spk-p" data-end="348" data-start="312" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="312" title="跳到影片這個時間" type="button">5:13</button><span class="en" lang="en">A rheumatoid arthritis patient would benefit far more from a carnivore diet. Why? Because we're eliminating so many triggers, and you're eating more meat and protein. Of course, you wouldn't want eggs unless you tolerate them — some people don't — but you'd want more meat, seafood, and so on, plus something that's super anti-inflammatory: fasting. In fact, I did a video on this before, and the comments were mind-blowing — so many people applied it and started getting results.</span><span class="zh">類風濕性關節炎患者採取肉食飲食會獲益更多。 為什麼？ 因為我們排除了很多誘發因子，而且你會吃更多肉和蛋白質。 當然，除非你對蛋沒問題，否則不要吃蛋，有些人就是不適合；但你可以多吃肉、海鮮之類的食物，再加上一個超級抗發炎的方法：斷食。 其實我之前拍過一支相關影片，留言多到令人驚訝，很多人照做之後開始看到效果。</span></p><p class="bp para" data-end="387" data-sec="4" data-start="348" id="p11"><button aria-label="從 05:48 開始播放" class="spk spk-p" data-end="387" data-start="348" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="348" title="跳到影片這個時間" type="button">5:49</button><span class="en" lang="en">So what would be the diet for osteoarthritis? You'd want a keto diet, which is low-carb. When we're talking about a metabolic disease, we're talking about a low-carb diet. Carnivore, of course, is super low-carb — essentially zero carbohydrates. So you really just need to test it out and see what's better for you: a regular healthy version of the keto diet, or carnivore. And of course, fasting would be super important in bringing that metabolic condition under control, so you no longer have visceral fat. It's not even the weight you should be concerned about; it's what's happening deeper in the cells, with your mitochondria.</span><span class="zh">那退化性關節炎該怎麼吃？ 你會需要生酮飲食，也就是低碳水飲食。 談到代謝疾病，就是要低碳水。 肉食飲食當然是超低碳水，基本上是零碳水。 所以你得自己試試看，哪一種比較適合你：一般健康版的生酮飲食，還是肉食飲食。 當然，斷食對控制代謝問題非常重要，可以讓你不再有內臟脂肪。 你真正該關心的甚至不是體重，而是細胞深處、粒線體發生了什麼事。</span></p><p class="bp para" data-end="404" data-sec="4" data-start="387" id="p12"><button aria-label="從 06:27 開始播放" class="spk spk-p" data-end="404" data-start="387" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="387" title="跳到影片這個時間" type="button">6:28</button><span class="en" lang="en">I have a free download I want to give you: my daily routine and checklist. This is the routine I use every day to feel like I'm 18, even though I'm 60, and I want to give it to you for free. There's a link down below — click it and definitely download it.</span><span class="zh">（宣傳）我有一份免費下載的資料想送給你：我的每日作息與檢查清單。 這是我每天都在用的作息，讓我雖然已經 60 歲，卻感覺像 18 歲一樣，我想免費送給你。 連結就在下方，記得點進去下載。</span></p><h3 class="chap" data-sec="5" data-start="404" id="ch4">關鍵營養素（維生素 D3、鎂、Omega-3、K2）與關節運動<button aria-label="從 06:44 開始播放" class="spk spk-ch" data-sec="5" data-start="404" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-5">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="449" data-sec="5" data-start="404" id="p13"><button aria-label="從 06:44 開始播放" class="spk spk-p" data-end="449" data-start="404" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="404" title="跳到影片這個時間" type="button">6:45</button><span class="en" lang="en">As for nutrition, you may also benefit greatly from higher doses of vitamin D3 — at least 10,000 IU, but probably more, because vitamin D is usually depleted when you have that much inflammation. There are certain doctors who can give you therapeutic doses and monitor them for you. For vitamin D to work, magnesium is also necessary. There's one more clinical trial I read that was quite fascinating in helping turn off this inflammatory problem: omega-3 fatty acids — EPA and DHA — but in higher amounts, 5.5 grams.</span><span class="zh">營養方面，你也可能從較高劑量的維生素 D3 獲益良多，至少 10,000 IU，但可能需要更多，因為發炎這麼嚴重時，維生素 D 通常會被消耗掉。 有些醫師可以給你治療劑量並幫你監測。 維生素 D 要發揮作用，也需要鎂。 我還讀到一個很有意思的臨床試驗，有助於關閉這種發炎問題：Omega-3 脂肪酸，也就是 EPA 和 DHA，但劑量要更高，5.5 公克<sup class="call" id="fnc5">5</sup><details class="fn" data-n="5"><summary>註 5</summary><b>5.</b> <span class="fen">Proudman SM et al. Fish oil in recent onset rheumatoid arthritis: a randomised, double-blind controlled trial within algorithm-based drug use. Ann Rheum Dis. 2015;74(1):89–95.</span><span class="fzh">隨機雙盲臨床試驗：在標準藥物治療外每日補充高劑量魚油（EPA＋DHA 5.5 公克），顯著降低早期類風濕性關節炎患者之治療失敗率並提高緩解率。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/24081439/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/24081439/</a><span class="tsgap"></span><a class="tosum" href="#r-proudman2013">👉 參考資料總整理</a></span></details>。</span></p><p class="bp para" data-end="483" data-sec="5" data-start="449" id="p14"><button aria-label="從 07:29 開始播放" class="spk spk-p" data-end="483" data-start="449" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="449" title="跳到影片這個時間" type="button">7:30</button><span class="en" lang="en">So you'd have to get a super-concentrated, high-dose omega-3 for this condition (rheumatoid arthritis). With osteoarthritis, on the other hand, you're dealing with calcification of the cartilage, so we want to make sure calcium doesn't build up in your joints. And there happens to be a nutrient involved in protecting you against calcium buildup in the joints as well as in the arteries: vitamin K2, which keeps calcium under control.</span><span class="zh">所以針對這種情況（類風濕性關節炎），你需要超濃縮、高劑量的 Omega-3。 至於退化性關節炎，你要處理的是軟骨鈣化，所以要確保鈣不會堆積在關節裡。 剛好有一種營養素能保護你，避免鈣堆積在關節和動脈裡，那就是維生素 K2，它能讓鈣維持在控制之中。</span></p><p class="bp para" data-end="520" data-sec="5" data-start="483" id="p15"><button aria-label="從 08:03 開始播放" class="spk spk-p" data-end="520" data-start="483" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="483" title="跳到影片這個時間" type="button">8:03</button><span class="en" lang="en">Just as a side note: people who take warfarin, a blood thinner, are at three times greater risk of developing calcium crystal deposits — something you definitely don't want in your joints if you have osteoarthritis. Cartilage itself has no blood supply. It gets its nutrients from compression and decompression — in other words, exercise. That's why the worst possible thing you can do is be sedentary.</span><span class="zh">順帶一提：服用抗凝血劑華法林（warfarin）的人<sup class="call" id="fnc6">6</sup><details class="fn" data-n="6"><summary>註 6</summary><b>6.</b> <span class="fen">Ballal P et al. Warfarin use and risk of knee and hip replacements. Ann Rheum Dis. 2021;80(5):605–609.</span><span class="fzh">英國大型資料庫研究顯示：長期使用維生素 K 拮抗劑華法林（warfarin）與膝、髖關節置換風險上升顯著相關，支持維生素 K 在關節與軟骨健康中的角色。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/34380108/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/34380108/</a><span class="tsgap"></span><a class="tosum" href="#r-ballal2021">👉 參考資料總整理</a></span></details>，出現鈣晶體沉積的風險高出三倍，而如果你有退化性關節炎，這絕對是你不想在關節裡看到的。 軟骨本身沒有血液供應，它的養分來自擠壓和放鬆，也就是運動。 這就是為什麼最糟糕的事就是久坐不動。</span></p><p class="bp para" data-sec="5" data-start="520" id="p16"><button aria-label="從 08:40 開始播放" class="spk spk-p" data-start="520" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="520" title="跳到影片這個時間" type="button">8:40</button><span class="en" lang="en">Exercise is a super important factor in osteoarthritis. I made a video I think is really good on a type of exercise for arthritis, where you bring the joint to the very end of its range of motion, stretch into the direction you can't quite go, and then move back the other way against resistance. It's an incredible way to pump more nutrition into the joint. If you haven't seen that video, I put it up right here. Check it out.</span><span class="zh">運動是退化性關節炎非常重要的因素。 我拍過一支我覺得很不錯的影片，介紹一種適合關節炎的運動：把關節帶到活動範圍的最末端，往做不到的方向伸展，再朝反方向對抗阻力。 這是把更多養分「打」進關節的絕佳方法。 如果你還沒看過那支影片，我把它放在這裡，去看看吧。</span></p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 7 筆：已核實 7 筆（本次以 PubMed 或出版者頁面逐筆確認），未能確認 0 筆。本集引用多篇具體大型研究數據，包含 11.5 萬人跑步與關節炎統合分析、每日一罐汽水增 63% 類風濕風險、無菌小鼠腸道抗體實驗、乳化劑破壞腸黏液、5.5 克魚油試驗與華法林關節置換研究，均已於 PubMed 逐筆核實。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・已核實・原影片</div><div class="fen">Dr. Eric Berg DC — "The Worst Foods for Joint Pain (Stop Eating These!)" (YouTube 原影片)</div><div>Dr. Berg 原影片。本整理稿的中文內容取自本頻道的中文配音稿，英文內容取自原片英文字幕；兩者逐句對齊，時間碼與「中文配音＋無字幕版」（https://youtu.be/dbS1Ll0Hy2o）一致。</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=q60OSVeQsgg" rel="noopener" target="_blank">https://www.youtube.com/watch?v=q60OSVeQsgg</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/dbS1Ll0Hy2o" rel="noopener" target="_blank">https://youtu.be/dbS1Ll0Hy2o</a></div></div>
+<div class="ref" id="r-alentorn2017"><div class="rst ok"><span class="fnl">註 1</span>・已核實・統合分析</div><div class="fen">Alentorn-Geli E et al. The Association of Recreational and Competitive Running With Hip and Knee Osteoarthritis: A Systematic Review and Meta-analysis. J Orthop Sports Phys Ther. 2017;47(6):373–390.</div><div>納入 114,829 人的大型統合分析：休閒跑者的髖／膝退化性關節炎盛行率僅 3.5%，遠低於久坐族群的 10.2%（與影片數據完全一致）。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/28504066/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28504066/</a></div><div class="rl">DOI：<a href="https://doi.org/10.2519/jospt.2017.7137" rel="noopener" target="_blank">https://doi.org/10.2519/jospt.2017.7137</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<div class="ref" id="r-chriswell2022"><div class="rst ok"><span class="fnl">註 2</span>・已核實・轉譯醫學研究</div><div class="fen">Chriswell ME et al. Clonal IgA and IgG autoantibodies from individuals at risk for rheumatoid arthritis identify an arthritogenic strain of Subdoligranulum. Sci Transl Med. 2022;14(668):eabn5166.</div><div>從類風濕性關節炎高風險者分離出源自黏膜的 IgA／IgG 自體抗體並辨識出腸道菌株，將該菌移植至無菌小鼠後約 14 天內即誘發關節腫脹。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/36288282/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/36288282/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1126/scitranslmed.abn5166" rel="noopener" target="_blank">https://doi.org/10.1126/scitranslmed.abn5166</a></div><div class="rback"><a class="rb" href="#fnc2">↩ 回 註2</a></div></div>
+<div class="ref" id="r-hu2014"><div class="rst ok"><span class="fnl">註 3</span>・已核實・前瞻世代研究</div><div class="fen">Hu Y et al. Sugar-sweetened soda consumption and risk of developing rheumatoid arthritis in women. Am J Clin Nutr. 2014;100(3):959–967.</div><div>追蹤護理師健康研究世代發現：每日飲用 ≥1 份含糖汽水的女性，罹患血清陽性類風濕性關節炎的風險增加 63%（HR 1.63，與影片數字完全一致）。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/25030783/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/25030783/</a></div><div class="rl">DOI：<a href="https://doi.org/10.3945/ajcn.114.086918" rel="noopener" target="_blank">https://doi.org/10.3945/ajcn.114.086918</a></div><div class="rback"><a class="rb" href="#fnc3">↩ 回 註3</a></div></div>
+<div class="ref" id="r-chassaing2015"><div class="rst ok"><span class="fnl">註 4</span>・已核實・動物機轉研究</div><div class="fen">Chassaing B et al. Dietary emulsifiers impact the mouse gut microbiota promoting colitis and metabolic syndrome. Nature. 2015;519(7541):92–96.</div><div>發表於《Nature》的研究顯示，常見食品乳化劑（如聚山梨醇酯 80、羧甲基纖維素）會破壞小鼠腸道黏液層、誘發腸道發炎與代謝異常。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/25731162/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/25731162/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1038/nature14232" rel="noopener" target="_blank">https://doi.org/10.1038/nature14232</a></div><div class="rback"><a class="rb" href="#fnc4">↩ 回 註4</a></div></div>
+<div class="ref" id="r-proudman2013"><div class="rst ok"><span class="fnl">註 5</span>・已核實・隨機對照試驗</div><div class="fen">Proudman SM et al. Fish oil in recent onset rheumatoid arthritis: a randomised, double-blind controlled trial within algorithm-based drug use. Ann Rheum Dis. 2015;74(1):89–95.</div><div>隨機雙盲臨床試驗：在標準藥物治療外每日補充高劑量魚油（EPA＋DHA 5.5 公克），顯著降低早期類風濕性關節炎患者之治療失敗率並提高緩解率。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/24081439/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/24081439/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1136/annrheumdis-2013-204145" rel="noopener" target="_blank">https://doi.org/10.1136/annrheumdis-2013-204145</a></div><div class="rback"><a class="rb" href="#fnc5">↩ 回 註5</a></div></div>
+<div class="ref" id="r-ballal2021"><div class="rst ok"><span class="fnl">註 6</span>・已核實・病例對照研究</div><div class="fen">Ballal P et al. Warfarin use and risk of knee and hip replacements. Ann Rheum Dis. 2021;80(5):605–609.</div><div>英國大型資料庫研究顯示：長期使用維生素 K 拮抗劑華法林（warfarin）與膝、髖關節置換風險上升顯著相關，支持維生素 K 在關節與軟骨健康中的角色。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/34380108/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/34380108/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1136/annrheumdis-2020-219646" rel="noopener" target="_blank">https://doi.org/10.1136/annrheumdis-2020-219646</a></div><div class="rback"><a class="rb" href="#fnc6">↩ 回 註6</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>「每日至少補充 10,000 IU 維生素 D3」遠高於一般成人每日上限攝取量（4,000 IU），高劑量維生素 D 必須經醫師抽血監測 25(OH)D 與血鈣，不可自行長期高劑量服用。</li><li>「服用華法林出現鈣晶體沉積風險高出三倍」：Ballal (2021) 等研究證實長期使用華法林與膝／髖關節置換及血管軟骨鈣化風險上升顯著相關，但確切倍數因族群與研究設計而異（約 1.5–3 倍不等）；正在服用抗凝血劑者切勿自行停藥或任意補充高劑量維生素 K2，務必與主治醫師討論。</li><li>「玉米、雞蛋與 A1 乳製品／酪蛋白酸鈉誘發類風濕性關節炎」屬臨床常見排除飲食觀察，個別患者對食物誘發因子差異大，尚無一體適用的大型隨機對照定論。</li></ul>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">關節疼痛精選 1｜Dr. Berg：膝蓋痛的最佳運動（不用開刀）</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s8e1.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1ZVEAK44gKBzHmqecrZuF2vsyltwdtmCY/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1ZVEAK44gKBzHmqecrZuF2vsyltwdtmCY/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1GP5iltqcFyZw2geBRD8aUeCpyF9SPVil/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1GP5iltqcFyZw2geBRD8aUeCpyF9SPVil/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">關節疼痛精選 2｜Dr. Berg：關節痛最該避免的食物</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s8e2.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/14923eOTChrJF5gzn2Gbn3tdo9C_nQ21d/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/14923eOTChrJF5gzn2Gbn3tdo9C_nQ21d/view?usp=sharing</span></a>（目前）<br/><a href="https://drive.google.com/file/d/1j55wDNjb_zQJvlV_m55_EpBytWaeI__J/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1j55wDNjb_zQJvlV_m55_EpBytWaeI__J/view?usp=sharing</span></a></span></p></div>
+</section>
+<p class="back-end"><a href="catalog.html">← Dr. Berg 總覽</a></p>
+</main>
+<script>window.EP={"vid": "dbS1Ll0Hy2o", "chapters": [{"sec": 1, "id": "ch0", "start": 0, "title": "兩種關節炎的本質：代謝問題與腸道免疫問題", "end": 102}, {"sec": 2, "id": "ch1", "start": 102, "title": "類風濕性關節炎應避開的六大類食物與添加物", "end": 241}, {"sec": 3, "id": "ch2", "start": 241, "title": "退化性關節炎與三大代謝元兇：糖、工業澱粉、種子油", "end": 312}, {"sec": 4, "id": "ch3", "start": 312, "title": "飲食調整方向：肉食飲食、健康生酮與斷食", "end": 404}, {"sec": 5, "id": "ch4", "start": 404, "title": "關鍵營養素（維生素 D3、鎂、Omega-3、K2）與關節運動", "end": null}], "paras": [{"id": "p1", "start": 0, "end": 38, "sec": 1}, {"id": "p2", "start": 38, "end": 74, "sec": 1}, {"id": "p3", "start": 74, "end": 102, "sec": 1}, {"id": "p4", "start": 102, "end": 137, "sec": 2}, {"id": "p5", "start": 137, "end": 171, "sec": 2}, {"id": "p6", "start": 171, "end": 208, "sec": 2}, {"id": "p7", "start": 208, "end": 241, "sec": 2}, {"id": "p8", "start": 241, "end": 292, "sec": 3}, {"id": "p9", "start": 292, "end": 312, "sec": 3}, {"id": "p10", "start": 312, "end": 348, "sec": 4}, {"id": "p11", "start": 348, "end": 387, "sec": 4}, {"id": "p12", "start": 387, "end": 404, "sec": 4}, {"id": "p13", "start": 404, "end": 449, "sec": 5}, {"id": "p14", "start": 449, "end": 483, "sec": 5}, {"id": "p15", "start": 483, "end": 520, "sec": 5}, {"id": "p16", "start": 520, "end": null, "sec": 5}], "duration": 555, "next": null, "series": 8, "label": "精選 2"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播放到影片結束, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  
+  function jumpToCurrent(){
+    var t = (ready && player && typeof player.getCurrentTime === 'function') ? player.getCurrentTime() : 0;
+    var p = paraOf(t) || (D.paras && D.paras[0]);
+    if (!p) return;
+    highlight(t);
+    var el = document.getElementById(p.id);
+    if (el){
+      scrollToEl(el);
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      setTimeout(function(){ el.classList.remove('jump-flash'); }, 1800);
+    }
+  }
+  var jc = $('#jumpCur'); if (jc) jc.onclick = jumpToCurrent;
+  var nw = $('#now'); if (nw){ nw.style.cursor = 'pointer'; nw.title = '點此跳到目前播放的段落'; nw.onclick = jumpToCurrent; }
+
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>

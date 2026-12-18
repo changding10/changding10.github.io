@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 抗癌防復發｜抗癌防復發精選 1｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+.utility .pdf-links{font-size:13.5px;white-space:nowrap}
+.jump-cur{background:#e8f0fe;color:#1d3557;border:1px solid #b6c9e8;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;font-weight:600}
+.jump-cur:hover{background:#d4e3fc}
+.para.jump-flash{outline:2px solid #1a5fb4;background:#fff4cc !important;transition:background .4s ease}
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="catalog.html">← Dr. Berg 總覽</a>
+   <span class="pdf-links">PDF：<a href="https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing" target="_blank" rel="noopener">手機版</a> ／ <a href="https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></span>
+   <a href="https://youtu.be/nXOF4RKB-fM" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器瀏覽」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">抗癌防復發｜抗癌防復發精選 1</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="jumpCur" class="jump-cur" title="捲動到目前播放的段落">📍 跳到目前段落</button>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <span class="dis" style="opacity:.4">⏮ 上一支</span><a href="s5e2.html">下一支 ⏭</a>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="s5e2.html">前往下一支（精選 2）▶</a>　<label><input type="checkbox" id="autoNext"> 之後播完自動前往下一支</label></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　Dr. Berg 抗癌防復發精選（6 支）｜抗癌防復發精選 1</p>
+
+<section class="cover">
+<div class="switch3"><span>整理稿：</span><span class="cur">🌐 網頁版（同步朗讀）（目前）</span><span>｜PDF 📱 </span><a href="https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing" rel="noopener" target="_blank">手機版</a><span> ／ 💻 </span><a href="https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing" rel="noopener" target="_blank">電腦版</a></div>
+<div class="series">Dr. Berg 中文配音｜抗癌防復發精選（6 支）<span style="white-space:nowrap">｜抗癌防復發精選 1</span></div>
+<h1>Dr. Berg：這就是癌細胞不會死的原因</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/nXOF4RKB-fM" rel="noopener" target="_blank">https://youtu.be/nXOF4RKB-fM</a>（約 7 分 33 秒）<br/>
+原影片：<a href="https://www.youtube.com/watch?v=tvQltSYZCno" rel="noopener" target="_blank">https://www.youtube.com/watch?v=tvQltSYZCno</a>（2026-10-30 上傳，頻道：Dr. Eric Berg DC）<br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLH4_8N2O7oX0" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLH4_8N2O7oX0</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 Dr. Eric Berg DC 原影片；中文配音與翻譯由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；開始補充劑、改變飲食或正在用藥、懷孕或哺乳者，請先跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬆ 回目錄</a></span></h2><div class="summary"><p>Dr. Berg 指出，傳統化療、放療與手術雖能消滅絕大多數快速分裂的腫瘤細胞，但癌症仍常在日後復發，關鍵原因在於極少數處於休眠狀態的「癌症幹細胞（CSCs）」。這群細胞不受針對快速分裂細胞的療法影響，甚至在周邊癌細胞被清除後加速增生。</p><p>他強調癌症並非單一均質疾病，同一顆腫瘤內可能共存多種代謝路徑與生存機制，單一標靶容易被腫瘤繞道適應；因此引用 1960 年代白血病聯合治療的四條原則（單獨有效、針對不同機制、毒性不疊加、及早同步出擊），並引述 2023 年《JAMA Internal Medicine》涵蓋 18 項篩檢試驗的分析，強調「預防遠勝於治療」。</p><p>在日常預防與輔助支持方面（非取代常規醫療），他列舉多項多管齊下的策略：利用癌細胞對鐵的依賴（青蒿搭配 DHA）、黑胡桃與丁香、每週 150 分鐘運動、維持較高維生素 D 濃度、雲芝萃取物支持自然殺手細胞、小檗鹼、斷食或模擬斷食飲食（FMD）、十字花科芽菜（蘿蔔硫素）以及低碳水飲食降低胰島素刺激。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬆ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>癌症幹細胞與腫瘤異質性：</b>休眠中的癌症幹細胞躲過傳統療法並造成復發；同一腫瘤具多重生存引擎，單一標靶容易引發適應與抗藥。</li><li id="kpi1"><b>聯合治療四原則與篩檢分析：</b>1960 年代白血病四原則強調多機制、不疊加毒性與及早介入；2023 年 18 項篩檢試驗統合分析凸顯前端預防的重要性。</li><li id="kpi2"><b>多重生活與營養輔助策略：</b>結合每週 150 分鐘運動、低碳降胰島素、斷食／模擬斷食、十字花科芽菜、維生素 D、雲芝與其他植化素，作為預防或與醫師討論之輔助方向。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：癌症幹細胞與腫瘤異質性</a><ul><li id="toc-sec-1"><a href="#ch0"><span class="tt">0:00</span>　開場：為何癌症常在治療後復發？休眠中的癌症幹細胞</a></li><li id="toc-sec-2"><a href="#ch1"><span class="tt">1:08</span>　癌症不是單一疾病：多重生存引擎與多重標靶思維</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：聯合治療四原則與篩檢分析</a><ul><li id="toc-sec-3"><a href="#ch2"><span class="tt">2:45</span>　1960 年代白血病四條聯合治療原則</a></li><li id="toc-sec-4"><a href="#ch3"><span class="tt">4:08</span>　2023 年 18 項癌症篩檢試驗分析與「預防優先」</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：多重生活與營養輔助策略</a><ul><li id="toc-sec-5"><a href="#ch4"><span class="tt">4:59</span>　天然輔助策略一：鐵與青蒿加 DHA、黑胡桃、丁香與每週運動</a></li><li id="toc-sec-6"><a href="#ch5"><span class="tt">5:45</span>　天然輔助策略二：維生素 D、雲芝、小檗鹼、斷食、十字花科與低碳</a></li></ul></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿（英中對照）</h2>
+<p class="note">依原片英文字幕與本頻道中文配音稿整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段右側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<h2 class="kph" id="kpH0">重點 1：癌症幹細胞與腫瘤異質性</h2><h3 class="chap" data-sec="1" data-start="0" id="ch0">開場：為何癌症常在治療後復發？休眠中的癌症幹細胞<button aria-label="從 00:00 開始播放" class="spk spk-ch" data-end="67" data-sec="1" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="32" data-sec="1" data-start="0" id="p1"><button aria-label="從 00:00 開始播放" class="spk spk-p" data-end="32" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">0:00</button><span class="en" lang="en">Why does cancer keep coming back? When you do chemo, radiation, or surgery, you're killing 99.99% of the tumor. But in reality, you haven't completely cured the cancer, because there's always going to be a very tiny percentage of tumor cells that survive — and they're the hardest to kill. They're called cancer stem cells, and they're literally dormant. Chemo and radiation target the fastest-dividing cells, not the ones in hibernation.</span><span class="zh">為什麼癌症總是會復發？ 當你做化療、放療或手術時， 你殺死了 99.99% 的腫瘤。 但實際上，你並沒有完全治癒癌症， 因為總會有極少比例的腫瘤細胞存活下來， 而且它們最難殺死。 它們叫做「癌症幹細胞」<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">Hamdy H et al. (2026). Cancer stem cells and drug resistance in cancer: molecular mechanisms and therapeutic targets. Molecular Biomedicine.</span><span class="fzh">整理癌症幹細胞（CSCs）處於靜止／休眠狀態、對傳統化療與放療產生抗藥性以及導致腫瘤復發的分子機轉與多重標靶治療方向。<br/>PMC：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13379561/" rel="noopener" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC13379561/</a><span class="tsgap"></span><a class="tosum" href="#r-hamdy2026">👉 參考資料總整理</a></span></details>，基本上處於休眠狀態。 化療和放療針對的是分裂最快的細胞，而不是在「冬眠」的細胞。</span></p><p class="bp para" data-end="67" data-sec="1" data-start="32" id="p2"><button aria-label="從 00:32 開始播放" class="spk spk-p" data-end="67" data-start="32" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="32" title="跳到影片這個時間" type="button">0:33</button><span class="en" lang="en">The problem with conventional treatments is that as you kill the majority of the cancer cells, you're supercharging the stem cells — increasing their share and their growth. By the way, a stem cell is an undifferentiated cell: it doesn't really have a purpose yet. It's kind of a blank slate that can turn into something else. So a lot of people get treatment and then play the waiting game. They wait, and wait, and wait — and 18 months later: "Oh, it came back." The cells responsible for these relapses</span><span class="zh">傳統治療的問題在於，當你殺死大部分癌細胞時， 反而讓幹細胞「火力全開」，比例和生長都增加。 順帶一提，幹細胞是未分化的細胞，還沒有特定功能， 就像一張白紙，可以變成其他細胞。 所以很多人接受治療後就開始等待，等了又等—— 18 個月後：「喔，又復發了。」造成這些復發的，</span></p><h3 class="chap" data-sec="2" data-start="67" id="ch1">癌症不是單一疾病：多重生存引擎與多重標靶思維<button aria-label="從 01:07 開始播放" class="spk spk-ch" data-end="164" data-sec="2" data-start="67" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="107" data-sec="2" data-start="67" id="p3"><button aria-label="從 01:07 開始播放" class="spk spk-p" data-end="107" data-start="67" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="67" title="跳到影片這個時間" type="button">1:08</button><span class="en" lang="en">are the cancer stem cells. Most solid tumors have at least seven "engines" — different survival mechanisms. I'm not going to go through each one. But if you block one, the rest will kick in and adapt. Let's back up for a second and ask: what is cancer? Cancer is not one disease. It's many different diseases within a single tumor. And this changes everything, because the main medical treatment right now works off a one-type-of-cancer concept.</span><span class="zh">就是癌症幹細胞。大多數實體腫瘤至少有七種「引擎」， 也就是不同的生存機制。我不會一一介紹。 但如果你阻斷其中一種，其他的就會接手並適應。 我們先退一步問：癌症是什麼？ 癌症不是單一疾病，而是同一個腫瘤裡有許多不同的疾病。 這一點改變了一切，因為目前主流的醫療 是基於「一種癌症」的概念。</span></p><p class="bp para" data-end="151" data-sec="2" data-start="107" id="p4"><button aria-label="從 01:47 開始播放" class="spk spk-p" data-end="151" data-start="107" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="107" title="跳到影片這個時間" type="button">1:47</button><span class="en" lang="en">So they use chemo, radiation, and surgery for one type of cancer. The problem is that the other cancer cells in the tumor each run on their own fuels, so as you kill off one cell, the others just adapt and take over. You'd want a multi-targeted approach. In other words, you want to stack the remedies to hit everything at once. Unfortunately, many of these drugs also weaken your immune system. And I want to clarify one thing. It's not about taking a lot of different drugs to kill the cancer. Instead, it's about using many interventions to hit all the different survival pathways the cancer uses to evade your immune system and survive.</span><span class="zh">所以他們用化療、放療和手術對付一種癌症。 問題是，腫瘤裡的其他癌細胞各自依賴不同的燃料， 殺掉一種，其他就會適應並取而代之。你需要多重標靶的做法。 換句話說，你要把方法疊加起來，一次全面出擊。可惜的是， 很多這類藥物也會削弱免疫力。我想釐清一點。 重點不是用很多種藥去殺癌細胞，而是 用多種介入方式，打擊癌症 用來躲避免疫系統、得以存活的各種途徑。</span></p><p class="bp para" data-end="164" data-sec="2" data-start="151" id="p5"><button aria-label="從 02:31 開始播放" class="spk spk-p" data-end="164" data-start="151" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="151" title="跳到影片這個時間" type="button">2:31</button><span class="en" lang="en">For example, when you get chemo, one mechanism pumps the chemo back out of the cell. Another mechanism seeds new tumors. So you have all these things going on within the cancer stem cell.</span><span class="zh">舉例來說，接受化療時，有一種機制會把化療藥物排出細胞； 另一種會播種出新的腫瘤。癌症幹細胞裡同時在進行這麼多事。</span></p><h2 class="kph" id="kpH1">重點 2：聯合治療四原則與篩檢分析</h2><h3 class="chap" data-sec="3" data-start="164" id="ch2">1960 年代白血病四條聯合治療原則<button aria-label="從 02:44 開始播放" class="spk spk-ch" data-end="247" data-sec="3" data-start="164" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="202" data-sec="3" data-start="164" id="p6"><button aria-label="從 02:44 開始播放" class="spk spk-p" data-end="202" data-start="164" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="164" title="跳到影片這個時間" type="button">2:45</button><span class="en" lang="en">And that leads me to a fascinating rule book developed in 1960 by two scientists. These two scientists came up with four rules that were applied to leukemia at the time. And to date, leukemia is one type of cancer that has a higher success rate. Just so you know, I put all of this in a downloadable document; the link is in the description. Of course, check with your doctor before implementing any of these things. Number one: each intervention works on its own.</span><span class="zh">這讓我想到一套很有意思的規則，是 1960 年由兩位科學家提出的。 這兩位科學家提出了四條規則，當時應用在白血病上。 直到今天，白血病仍是成功率較高的癌症之一。 順帶一提，我把這些整理成可下載的文件，連結放在說明欄。 當然，實行任何方法之前，請先跟醫師確認。 規則一：每一種介入方式單獨使用都要有效。</span></p><p class="bp para" data-end="247" data-sec="3" data-start="202" id="p7"><button aria-label="從 03:22 開始播放" class="spk spk-p" data-end="247" data-start="202" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="202" title="跳到影片這個時間" type="button">3:22</button><span class="en" lang="en">Number two: you must target different mechanisms, not just one. Number three: the side effects of the interventions should never stack, because obviously some of these are toxic by themselves. But if you start compounding them, it could be quite devastating. And number four: timing matters. In other words, you wouldn't want to start with one and see how it goes, and wait to see if the cancer comes back. What you're really waiting for is the cancer to adapt and become stronger, and then it's harder to kill. Then there's the tumor's actual survival playbook. I don't think people realize — looking at the entire tumor, made up of all these cell populations — how powerful its ability to adapt really is.</span><span class="zh">規則二：必須針對不同的機制，而不只是一種。 規則三：各種介入方式的副作用絕對不能疊加， 因為有些本身就有毒性。 如果疊加起來，可能非常嚴重。 規則四：時機很重要。 也就是說，你不應該先用一種方法， 看看效果，再等癌症會不會復發。 這樣其實是在等癌症適應、變得更強， 然後就更難殺死了。 再來是腫瘤本身的「生存劇本」。 我覺得大家並不了解，把整個腫瘤看成由各種細胞族群組成時， 它的適應能力有多強大。</span></p><h3 class="chap" data-sec="4" data-start="247" id="ch3">2023 年 18 項癌症篩檢試驗分析與「預防優先」<button aria-label="從 04:07 開始播放" class="spk spk-ch" data-end="299" data-sec="4" data-start="247" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-4">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="299" data-sec="4" data-start="247" id="p8"><button aria-label="從 04:07 開始播放" class="spk spk-p" data-end="299" data-start="247" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="247" title="跳到影片這個時間" type="button">4:08</button><span class="en" lang="en">Now I want to touch on screenings. In 2023, there was an analysis of 18 screening trials. Did screenings extend lifespan? And the answer they found, based on 18 screening trials, is only the sigmoidoscopy. This is a procedure where they put a scope into your colon and look at different things. Only that procedure extended life, by 110 days. The other early-detection screenings did not extend lifespan in any significant way. So this leads us to the most important thing to focus on: prevention. Because once you get cancer, it becomes more difficult.</span><span class="zh">接下來談談篩檢。 2023 年有一項分析研究了 18 個篩檢試驗<sup class="call" id="fnc2">2</sup><details class="fn" data-n="2"><summary>註 2</summary><b>2.</b> <span class="fen">Bretthauer M et al. (2023). Estimated Lifetime Gained With Cancer Screening Tests: A Meta-Analysis of Randomized Clinical Trials. JAMA Internal Medicine, 183(11), 1196–1203.</span><span class="fzh">納涵 18 項大型隨機對照篩檢試驗（逾 210 萬人）的統合分析，評估常見癌症篩檢對整體平均壽命延長的估計值；結果顯示僅乙狀結腸鏡檢查在統計上呈現顯著壽命延長（約 110 天），其餘篩檢在全因死亡率上未達顯著差異（但仍可能降低特定癌症死亡率）。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/37639247/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/37639247/</a><span class="tsgap"></span><a class="tosum" href="#r-bretthauer2023">👉 參考資料總整理</a></span></details>。 篩檢有沒有延長壽命？ 根據 18 個篩檢試驗，他們發現的答案是： 只有乙狀結腸鏡檢查。 這是一種把內視鏡伸進大腸， 檢查各種狀況的程序。 只有這項檢查延長了壽命，而且是 110 天。 其他早期偵測的篩檢，都沒有明顯延長壽命。 所以這帶出了你最需要專注的事：預防。 因為一旦得了癌症，事情就會變得更困難。</span></p><h2 class="kph" id="kpH2">重點 3：多重生活與營養輔助策略</h2><h3 class="chap" data-sec="5" data-start="299" id="ch4">天然輔助策略一：鐵與青蒿加 DHA、黑胡桃、丁香與每週運動<button aria-label="從 04:59 開始播放" class="spk spk-ch" data-end="344" data-sec="5" data-start="299" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-5">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="344" data-sec="5" data-start="299" id="p9"><button aria-label="從 04:59 開始播放" class="spk spk-p" data-end="344" data-start="299" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="299" title="跳到影片這個時間" type="button">4:59</button><span class="en" lang="en">Now I want to mention cancer's Achilles' heel: iron. Iron is needed for its DNA to replicate, and there are compounds or interventions you can take to trigger that iron to explode, like pulling the pin on a grenade. I'm talking about a natural remedy called sweet wormwood, and DHA, which is an omega-3 fatty acid. That hits the cancer from the iron angle. Then we'd also add black walnut extract, as well as clove, to close a couple more doors, limiting the cancer's survival. We also recommend exercise, 150 minutes per week. Exercise is very damaging to cancer cells.</span><span class="zh">接著我要談癌症的致命弱點：鐵<sup class="call" id="fnc3">3</sup><details class="fn" data-n="3"><summary>註 3</summary><b>3.</b> <span class="fen">Zhou Q et al. (2024). Ferroptosis in cancer: From molecular mechanisms to therapeutic strategies. Signal Transduction and Targeted Therapy, 9(1), 55.</span><span class="fzh">系統探討鐵依賴性細胞死亡「鐵死亡（Ferroptosis）」在腫瘤生物學中的機轉，說明癌細胞對鐵的代謝需求如何成為潛在治療弱點。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/38453898/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/38453898/</a><span class="tsgap"></span><a class="tosum" href="#r-zhou2024">👉 參考資料總整理</a></span></details>。 癌細胞需要鐵才能複製 DNA，而有些物質或方法 可以讓這些鐵「引爆」，就像拉開 手榴彈的插銷。我指的是叫做青蒿的天然療法，搭配 DHA， 也就是 Omega-3 脂肪酸。這是從鐵的角度攻擊癌症。 接著還會加上黑胡桃萃取物和丁香， 再關上幾扇門，限制癌症的生存。 我們也建議每週運動 150 分鐘。 運動對癌細胞的傷害很大。</span></p><h3 class="chap" data-sec="6" data-start="344" id="ch5">天然輔助策略二：維生素 D、雲芝、小檗鹼、斷食、十字花科與低碳<button aria-label="從 05:44 開始播放" class="spk spk-ch" data-sec="6" data-start="344" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-6">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="380" data-sec="6" data-start="344" id="p10"><button aria-label="從 05:44 開始播放" class="spk spk-p" data-end="380" data-start="344" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="344" title="跳到影片這個時間" type="button">5:45</button><span class="en" lang="en">Then there's vitamin D to support your immune system. You want your blood levels between 80 and 100 nanograms per milliliter. Another very rich natural remedy is turkey tail extract. Turkey tail mushroom enhances the immune system's natural killer cells. These are the cells that target viruses and cancer and kill them. Berberine is another natural remedy we'd add to the combination. Number nine is prolonged fasting. Whether you can do it depends on how frail you are and how much muscle you have.</span><span class="zh">再來是維生素 D，用來支持免疫系統。 血中濃度最好在每毫升 80 到 100 奈克之間。 另一個很豐富的天然療法是雲芝萃取物。 雲芝能增強免疫系統的自然殺手細胞<sup class="call" id="fnc4">4</sup><details class="fn" data-n="4"><summary>註 4</summary><b>4.</b> <span class="fen">Torkelson CJ et al. (2012). Phase 1 Clinical Trial of Trametes versicolor in Women with Breast Cancer. ISRN Oncology, 2012, 251632.</span><span class="fzh">針對乳癌女性在放療後口服雲芝（Trametes versicolor）萃取物的Phase 1 劑量遞增試驗，觀察到較高劑量組自然殺手細胞（NK cells）活性與淋巴球恢復較快，惟屬小規模早期安全性試驗。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/22701186/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/22701186/</a><span class="tsgap"></span><a class="tosum" href="#r-torkelson2012">👉 參考資料總整理</a></span></details>。 這些細胞專門鎖定並殺死病毒和癌細胞。 小檗鹼也是我們會加入組合的天然療法。 第九是長時間斷食。 能不能做，要看你身體多虛弱、肌肉 有多少。</span></p><p class="bp para" data-end="419" data-sec="6" data-start="380" id="p11"><button aria-label="從 06:20 開始播放" class="spk spk-p" data-end="419" data-start="380" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="380" title="跳到影片這個時間" type="button">6:20</button><span class="en" lang="en">If you can't do prolonged fasting, we recommend the periodic fasting-mimicking diet, where you consume roughly 500 to 900 calories of food. It seems to have some powerful effects against cancer, and it's been researched. Number ten is cruciferous vegetables. What's interesting about cruciferous vegetables is they're anti-angiogenic, so they help reduce the blood supply to certain cancers. And a phytonutrient called sulforaphane has been studied as well. So that's something else to add to your diet, in the form of broccoli sprouts or radish sprouts in your salad.</span><span class="zh">如果不行，我們建議週期性的「模擬斷食飲食」， 大約攝取 500 到 900 大卡的食物。 這似乎對癌症有很強的效果，而且有研究支持。 第十是十字花科蔬菜。 它們有趣的地方在於具有抗血管新生作用， 能幫助減少某些癌症的血液供應。 還有一種叫蘿蔔硫素的植化素也有研究。 所以這也可以加進飲食，例如青花菜芽或 蘿蔔芽加在沙拉裡。</span></p><p class="bp para" data-sec="6" data-start="419" id="p12"><button aria-label="從 06:59 開始播放" class="spk spk-p" data-start="419" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="419" title="跳到影片這個時間" type="button">7:00</button><span class="en" lang="en">And of course I'd recommend going on a low-carb diet. Of all the things that stimulate cancer growth, it's insulin. So we want to bring insulin down, so the cancer doesn't have that growth stimulus. I'm not telling you not to do conventional therapies. I'm just saying, if you do those, why not add a bunch of other things to potentially increase your survival? On that note, if you want to know what I think is the best diet you could be on, check out this video right here.</span><span class="zh">當然，我也建議採取低碳水飲食。 在所有刺激癌症生長的因素中，最主要的是胰島素。 所以要把胰島素降下來，讓癌症失去這個 生長刺激。 我不是叫你不要做傳統治療。我只是說，如果你做了， 何不再加上其他方法，讓存活機會可能更高？ 說到這裡，如果你想知道我認為最好的飲食是什麼， 可以看這支影片。</span></p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 5 筆：已核實 5 筆（本次以 PubMed 或出版者頁面逐筆確認），未能確認 0 筆。本片探討癌症復發與癌症幹細胞、篩檢試驗及多重輔助策略；以下逐筆核對說明欄與 PubMed/PMC 文獻，並標註尚未具大型人體臨床證實之天然療法。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・已核實・原影片</div><div class="fen">Dr. Eric Berg DC — "This is Why Cancer Doesn't Die" (YouTube, 2026-10-30 上傳)</div><div>Dr. Berg 原影片。本整理稿的中文內容取自本頻道的中文配音稿，英文內容取自原片英文字幕；兩者逐句對齊，時間碼與「中文配音＋無字幕版」（https://youtu.be/nXOF4RKB-fM）一致。</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=tvQltSYZCno" rel="noopener" target="_blank">https://www.youtube.com/watch?v=tvQltSYZCno</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/nXOF4RKB-fM" rel="noopener" target="_blank">https://youtu.be/nXOF4RKB-fM</a></div></div>
+<div class="ref" id="r-hamdy2026"><div class="rst ok"><span class="fnl">註 1</span>・已核實・綜述論文</div><div class="fen">Hamdy H et al. (2026). Cancer stem cells and drug resistance in cancer: molecular mechanisms and therapeutic targets. Molecular Biomedicine.</div><div>整理癌症幹細胞（CSCs）處於靜止／休眠狀態、對傳統化療與放療產生抗藥性以及導致腫瘤復發的分子機轉與多重標靶治療方向。</div><div class="rl">PMC：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13379561/" rel="noopener" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC13379561/</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<div class="ref" id="r-bretthauer2023"><div class="rst ok"><span class="fnl">註 2</span>・已核實・隨機試驗統合分析</div><div class="fen">Bretthauer M et al. (2023). Estimated Lifetime Gained With Cancer Screening Tests: A Meta-Analysis of Randomized Clinical Trials. JAMA Internal Medicine, 183(11), 1196–1203.</div><div>納涵 18 項大型隨機對照篩檢試驗（逾 210 萬人）的統合分析，評估常見癌症篩檢對整體平均壽命延長的估計值；結果顯示僅乙狀結腸鏡檢查在統計上呈現顯著壽命延長（約 110 天），其餘篩檢在全因死亡率上未達顯著差異（但仍可能降低特定癌症死亡率）。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/37639247/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/37639247/</a></div><div class="rl">PMC：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10463170/" rel="noopener" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC10463170/</a></div><div class="rback"><a class="rb" href="#fnc2">↩ 回 註2</a></div></div>
+<div class="ref" id="r-zhou2024"><div class="rst ok"><span class="fnl">註 3</span>・已核實・綜述論文</div><div class="fen">Zhou Q et al. (2024). Ferroptosis in cancer: From molecular mechanisms to therapeutic strategies. Signal Transduction and Targeted Therapy, 9(1), 55.</div><div>系統探討鐵依賴性細胞死亡「鐵死亡（Ferroptosis）」在腫瘤生物學中的機轉，說明癌細胞對鐵的代謝需求如何成為潛在治療弱點。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/38453898/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/38453898/</a></div><div class="rl">PMC：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10920854/" rel="noopener" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC10920854/</a></div><div class="rback"><a class="rb" href="#fnc3">↩ 回 註3</a></div></div>
+<div class="ref" id="r-torkelson2012"><div class="rst ok"><span class="fnl">註 4</span>・已核實・Phase 1 臨床試驗</div><div class="fen">Torkelson CJ et al. (2012). Phase 1 Clinical Trial of Trametes versicolor in Women with Breast Cancer. ISRN Oncology, 2012, 251632.</div><div>針對乳癌女性在放療後口服雲芝（Trametes versicolor）萃取物的Phase 1 劑量遞增試驗，觀察到較高劑量組自然殺手細胞（NK cells）活性與淋巴球恢復較快，惟屬小規模早期安全性試驗。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/22701186/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/22701186/</a></div><div class="rback"><a class="rb" href="#fnc4">↩ 回 註4</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>「大多數實體腫瘤至少有七種引擎」、「青蒿搭配 DHA 引爆癌細胞鐵質」、「黑胡桃萃取物與丁香」、「小檗鹼」等組合多屬體外細胞或動物前臨床機轉推論，目前缺乏大型人體隨機對照臨床試驗證實作為抗癌療法之療效與安全性，切勿自行取代標準腫瘤治療。</li><li>「血中維生素 D 濃度最好在 80 到 100 ng/mL」高於多數醫學學會一般建議的 30–50 ng/mL 範圍，高劑量補充前應抽血監測並與醫師討論。</li></ul>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">抗癌防復發精選 1｜Dr. Berg：這就是癌細胞不會死的原因</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e1.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing</span></a>（目前）<br/><a href="https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 2｜Dr. Berg：十字花科芽菜的抗癌效力是成株的一百倍</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e2.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 3｜Dr. Berg：啟動殺癌細胞的第一祕密</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e3.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 4｜Dr. Berg：降低罹癌風險的四大方法</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e4.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 5｜Dr. Berg：用生酮飲食對抗腫瘤與癌症</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e5.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 6｜Dr. Berg：警告：這六種食物可能讓你罹癌</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e6.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing</span></a></span></p></div>
+</section>
+<p class="back-end"><a href="catalog.html">← Dr. Berg 總覽</a></p>
+</main>
+<script>window.EP={"vid": "nXOF4RKB-fM", "chapters": [{"sec": 1, "id": "ch0", "start": 0, "title": "開場：為何癌症常在治療後復發？休眠中的癌症幹細胞", "end": 67}, {"sec": 2, "id": "ch1", "start": 67, "title": "癌症不是單一疾病：多重生存引擎與多重標靶思維", "end": 164}, {"sec": 3, "id": "ch2", "start": 164, "title": "1960 年代白血病四條聯合治療原則", "end": 247}, {"sec": 4, "id": "ch3", "start": 247, "title": "2023 年 18 項癌症篩檢試驗分析與「預防優先」", "end": 299}, {"sec": 5, "id": "ch4", "start": 299, "title": "天然輔助策略一：鐵與青蒿加 DHA、黑胡桃、丁香與每週運動", "end": 344}, {"sec": 6, "id": "ch5", "start": 344, "title": "天然輔助策略二：維生素 D、雲芝、小檗鹼、斷食、十字花科與低碳", "end": null}], "paras": [{"id": "p1", "start": 0, "end": 32, "sec": 1}, {"id": "p2", "start": 32, "end": 67, "sec": 1}, {"id": "p3", "start": 67, "end": 107, "sec": 2}, {"id": "p4", "start": 107, "end": 151, "sec": 2}, {"id": "p5", "start": 151, "end": 164, "sec": 2}, {"id": "p6", "start": 164, "end": 202, "sec": 3}, {"id": "p7", "start": 202, "end": 247, "sec": 3}, {"id": "p8", "start": 247, "end": 299, "sec": 4}, {"id": "p9", "start": 299, "end": 344, "sec": 5}, {"id": "p10", "start": 344, "end": 380, "sec": 6}, {"id": "p11", "start": 380, "end": 419, "sec": 6}, {"id": "p12", "start": 419, "end": null, "sec": 6}], "duration": 453, "next": "s5e2.html", "series": 5, "label": "精選 1"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播放到影片結束, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  
+  function jumpToCurrent(){
+    var t = (ready && player && typeof player.getCurrentTime === 'function') ? player.getCurrentTime() : 0;
+    var p = paraOf(t) || (D.paras && D.paras[0]);
+    if (!p) return;
+    highlight(t);
+    var el = document.getElementById(p.id);
+    if (el){
+      scrollToEl(el);
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      setTimeout(function(){ el.classList.remove('jump-flash'); }, 1800);
+    }
+  }
+  var jc = $('#jumpCur'); if (jc) jc.onclick = jumpToCurrent;
+  var nw = $('#now'); if (nw){ nw.style.cursor = 'pointer'; nw.title = '點此跳到目前播放的段落'; nw.onclick = jumpToCurrent; }
+
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>

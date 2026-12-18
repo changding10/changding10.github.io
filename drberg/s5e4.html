@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 抗癌防復發｜抗癌防復發精選 4｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+.utility .pdf-links{font-size:13.5px;white-space:nowrap}
+.jump-cur{background:#e8f0fe;color:#1d3557;border:1px solid #b6c9e8;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;font-weight:600}
+.jump-cur:hover{background:#d4e3fc}
+.para.jump-flash{outline:2px solid #1a5fb4;background:#fff4cc !important;transition:background .4s ease}
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="catalog.html">← Dr. Berg 總覽</a>
+   <span class="pdf-links">PDF：<a href="https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing" target="_blank" rel="noopener">手機版</a> ／ <a href="https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></span>
+   <a href="https://youtu.be/Ml8mSQ7tzhc" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器瀏覽」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">抗癌防復發｜抗癌防復發精選 4</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="jumpCur" class="jump-cur" title="捲動到目前播放的段落">📍 跳到目前段落</button>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s5e3.html">⏮ 上一支</a><a href="s5e5.html">下一支 ⏭</a>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="s5e5.html">前往下一支（精選 5）▶</a>　<label><input type="checkbox" id="autoNext"> 之後播完自動前往下一支</label></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　Dr. Berg 抗癌防復發精選（6 支）｜抗癌防復發精選 4</p>
+
+<section class="cover">
+<div class="switch3"><span>整理稿：</span><span class="cur">🌐 網頁版（同步朗讀）（目前）</span><span>｜PDF 📱 </span><a href="https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing" rel="noopener" target="_blank">手機版</a><span> ／ 💻 </span><a href="https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing" rel="noopener" target="_blank">電腦版</a></div>
+<div class="series">Dr. Berg 中文配音｜抗癌防復發精選（6 支）<span style="white-space:nowrap">｜抗癌防復發精選 4</span></div>
+<h1>Dr. Berg：降低罹癌風險的四大方法</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/Ml8mSQ7tzhc" rel="noopener" target="_blank">https://youtu.be/Ml8mSQ7tzhc</a>（約 9 分 14 秒）<br/>
+原影片：<a href="https://www.youtube.com/watch?v=_ekWWHnwCbQ" rel="noopener" target="_blank">https://www.youtube.com/watch?v=_ekWWHnwCbQ</a>（2023-12-11 上傳，頻道：Dr. Eric Berg DC）<br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLH4_8N2O7oX0" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLH4_8N2O7oX0</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 Dr. Eric Berg DC 原影片；中文配音與翻譯由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；開始補充劑、改變飲食或正在用藥、懷孕或哺乳者，請先跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬆ 回目錄</a></span></h2><div class="summary"><p>Dr. Berg 從「粒線體代謝」的角度重新解讀癌症：正常細胞仰賴粒線體進行高效率的有氧能量代謝，當環境毒素、慢性發炎或代謝壓力長期損傷粒線體時，細胞為了求生會切換到古老的發酵備用路徑（瓦爾堡效應），並失去正常的細胞凋亡機制，轉變為不斷增生且逃避免疫系統的癌細胞。</p><p>因此，降低罹癌風險的核心在於「保護並修復粒線體」。他依據 2023 年《Frontiers in Physiology》粒線體綜述論文，整理出四大最有力的生活介入：第一是「斷食」（含間歇性斷食與定期較長斷食），第二是「規律運動」——兩者都能誘發「反瓦爾堡效應」、修復電子傳遞鏈、啟動細胞自噬與粒線體自噬，並改善胰島素敏感度。</p><p>第三是「矯正生理時鐘與顧好睡眠」，因為褪黑激素、皮質醇與粒線體健康高度連動；第四則是容易被忽略的「避免孤獨與社交隔離」，保持良好人際連結與團體互動對降低糖尿病與癌症風險同樣不可或缺。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬆ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>粒線體受損與瓦爾堡效應：</b>癌症可視為粒線體長期受損後細胞切換至發酵路徑、抵抗凋亡的代謝適應；防癌核心在於保護與修復粒線體。</li><li id="kpi1"><b>斷食與運動誘發「反瓦爾堡效應」：</b>兩者均能促進電子傳遞鏈重塑、啟動粒線體自噬並提高胰島素敏感度，強化正常細胞並削弱癌細胞代謝優勢。</li><li id="kpi2"><b>生理時鐘、睡眠與社交連結：</b>優質睡眠調節褪黑激素與皮質醇以守護粒線體；避免長期孤獨與社交隔離同樣是降低慢性病與癌症風險的重要支柱。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：粒線體受損與瓦爾堡效應</a><ul><li id="toc-sec-1"><a href="#ch0"><span class="tt">0:00</span>　開場：癌症是正常細胞因粒線體受損而啟動的代謝適應</a></li><li id="toc-sec-2"><a href="#ch1"><span class="tt">1:27</span>　粒線體的古老起源、多重功能與癌細胞抵抗凋亡的特性</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：斷食與運動誘發「反瓦爾堡效應」</a><ul><li id="toc-sec-3"><a href="#ch2"><span class="tt">4:16</span>　方法一與二：斷食與運動誘發「反瓦爾堡效應」與粒線體自噬</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：生理時鐘、睡眠與社交連結</a><ul><li id="toc-sec-4"><a href="#ch3"><span class="tt">7:13</span>　方法三與四：生理時鐘與睡眠品質、避免孤獨與社交隔離</a></li></ul></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿（英中對照）</h2>
+<p class="note">依原片英文字幕與本頻道中文配音稿整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段右側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<h2 class="kph" id="kpH0">重點 1：粒線體受損與瓦爾堡效應</h2><h3 class="chap" data-sec="1" data-start="0" id="ch0">開場：癌症是正常細胞因粒線體受損而啟動的代謝適應<button aria-label="從 00:00 開始播放" class="spk spk-ch" data-end="86" data-sec="1" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="33" data-sec="1" data-start="0" id="p1"><button aria-label="從 00:00 開始播放" class="spk spk-p" data-end="33" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">0:00</button><span class="en" lang="en">Today we're going to talk about four really powerful important things to help you lower your risk for cancer. But I think the most important thing is to understand what cancer is and how it became cancer in the first place. Cancer originates from normal cells, so in other words they not just something like a virus that just comes from something external, it comes from within. In other words, there's something that happens in your environment that creates destruction of a part of your cell called the mitochondria.</span><span class="zh">今天我們要談四件非常重要、非常有力的事，幫助你降低罹癌風險。 但我認為最重要的，是先搞懂癌症是什麼，以及細胞一開始是怎麼變成癌的。 癌症是從正常細胞來的。也就是說，它不是像病毒那樣從外面跑進來，而是從體內產生的。 換句話說，環境裡發生的某些事，會破壞細胞裡一個叫做粒線體的部分。</span></p><p class="bp para" data-end="70" data-sec="1" data-start="33" id="p2"><button aria-label="從 00:33 開始播放" class="spk spk-p" data-end="70" data-start="33" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="33" title="跳到影片這個時間" type="button">0:33</button><span class="en" lang="en">And because the mitochondria has one really important function of producing energy for your body, when that cell no longer gets the energy, it has a backup program. So cancer really is an adaptation to a different energy source because the mitochondria is no longer providing energy. And all this information I'm going to share with you right now comes from a fascinating paper, and I'm going to put that information below in the description. So normally the cell uses this type of metabolism to get its energy. When it converts over into a cancer, it uses this type of energy right here.</span><span class="zh">粒線體有一項非常重要的功能，就是為身體製造能量；當細胞再也拿不到這份能量，它就會啟動備用程式。 所以癌症其實是一種適應：因為粒線體不再提供能量，細胞改用另一種能量來源。 我接下來要分享的這些資料，都來自一篇非常精彩的論文<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">Casanova A et al. (2023). Mitochondria: It is all about energy. Frontiers in Physiology, 14, 1114231.</span><span class="fzh">Dr. Berg 在本片說明欄直接引用的主要綜述論文，全面探討粒線體的內共生起源、能量代謝（電子傳遞鏈）、瓦爾堡效應與癌症的代謝關聯，以及運動、斷食、生理時鐘與社交環境對粒線體健康的影響。<br/>DOI：<a href="https://doi.org/10.3389/fphys.2023.1114231" rel="noopener" target="_blank">https://doi.org/10.3389/fphys.2023.1114231</a><span class="tsgap"></span><a class="tosum" href="#r-casanova2023">👉 參考資料總整理</a></span></details>，我會把連結放在下方說明欄。 正常情況下，細胞用這一種代謝來取得能量；一旦轉成癌細胞，就改用這邊這一種能量。</span></p><p class="bp para" data-end="86" data-sec="1" data-start="70" id="p3"><button aria-label="從 01:10 開始播放" class="spk spk-p" data-end="86" data-start="70" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="70" title="跳到影片這個時間" type="button">1:11</button><span class="en" lang="en">It's not important to know the technical names. All you need to know is that Cancer's metabolism is a different type of metabolism. And I will mention one thing which is the Warburg effect, which allows cancer to get its fuel from a different thing.</span><span class="zh">不需要去記那些專有名稱，你只要知道：癌細胞的代謝是另一種代謝。 我只提一件事，就是瓦爾堡效應：它讓癌細胞改從別的東西取得燃料。</span></p><h3 class="chap" data-sec="2" data-start="86" id="ch1">粒線體的古老起源、多重功能與癌細胞抵抗凋亡的特性<button aria-label="從 01:26 開始播放" class="spk spk-ch" data-end="255" data-sec="2" data-start="86" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="120" data-sec="2" data-start="86" id="p4"><button aria-label="從 01:26 開始播放" class="spk spk-p" data-end="120" data-start="86" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="86" title="跳到影片這個時間" type="button">1:27</button><span class="en" lang="en">The actual source of mitochondria in our cells really originated from a bacteria. In other words, the mitochondria has all the properties of some bacteria that long ago came into our cells, and somehow there was an agreement that it would work together and it would provide a certain function in the cell, which is producing energy and many other things, and the cell would provide a home to the mitochondria. And apparently one of the ancient programs in the mitochondria was this type of energy system.</span><span class="zh">我們細胞裡的粒線體，其實源自一種細菌。 也就是說，粒線體具備某些細菌的所有特性，那些細菌很久以前進入我們的細胞， 不知怎地雙方達成一種協議：它負責製造能量和許多其他功能，細胞則提供一個家給粒線體。 而粒線體裡似乎有一套古老的程式，就是這一種能量系統。</span></p><p class="bp para" data-end="160" data-sec="2" data-start="120" id="p5"><button aria-label="從 02:00 開始播放" class="spk spk-p" data-end="160" data-start="120" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="120" title="跳到影片這個時間" type="button">2:00</button><span class="en" lang="en">When there seems to be a lot of stress or damage within this system, it converts over to that system, and we call that cancer. But the mitochondria is not just about producing energy. It also helps you balance and metabolize iron and calcium and make hormones and make neurotransmitters and make melatonin, which is all about sleep. There's a lot of cross talk between the mitochondria and the circadian clock in your body that run the different cycles, including the sleep cycles, and gut microbes and immune cells, so your mitochondria does a lot.</span><span class="zh">當這個系統承受大量壓力或損傷，它就會切換到那一套系統，我們稱之為癌症。 但粒線體不只是製造能量。它還幫你平衡和代謝鐵與鈣，製造荷爾蒙、神經傳導物質，以及跟睡眠有關的褪黑激素。 粒線體和體內掌管各種週期——包括睡眠週期——的生理時鐘，以及腸道微生物、免疫細胞之間，有大量的交叉對話。所以粒線體做的事非常多。</span></p><p class="bp para" data-end="197" data-sec="2" data-start="160" id="p6"><button aria-label="從 02:40 開始播放" class="spk spk-p" data-end="197" data-start="160" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="160" title="跳到影片這個時間" type="button">2:41</button><span class="en" lang="en">The mitochondria is really the pivot point between health and disease. And when the mitochondria becomes damaged and that cell turns into a cancer cell, some interesting things occur. First of all, that cancer cell becomes immortal, so it loses any type of program to die. The cancer cell also produces inflammation, and it seems to grow and spread into areas of inflammation, including old injuries. The other unique thing about when this normal cell turns into a cancer cell is it now has a certain advantage where it can resist death.</span><span class="zh">粒線體其實是健康與疾病之間的樞紐。 當粒線體受損、那個細胞變成癌細胞時，會發生一些有意思的事。 首先，那個癌細胞會變成「永生」，失去任何讓自己死亡的程式。 癌細胞也會製造發炎，而且似乎會在發炎的地方生長和擴散，包括舊傷的部位。 正常細胞變成癌細胞後，還有另一個獨特之處：它具備某種可以抵抗死亡的優勢。</span></p><p class="bp para" data-end="234" data-sec="2" data-start="197" id="p7"><button aria-label="從 03:17 開始播放" class="spk spk-p" data-end="234" data-start="197" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="197" title="跳到影片這個時間" type="button">3:18</button><span class="en" lang="en">Okay, because normally our cells, when they become damaged, they go through this thing called apoptosis, where they commit suicide and they take themselves out. But not cancer cells. They resist this apoptosis. They resist also the growth of tumor suppressor cells, so in our bodies we have the ability to suppress tumors. Apparently cancer resists that. So that's kind of a survival mechanism. It also counters the immune attack on itself. So I wanted to give you a little background, because in order to reduce your risk of getting cancer, it's really about reducing your risk of developing damage to the mitochondria.</span><span class="zh">因為正常情況下，我們的細胞受損時，會走一種叫做細胞凋亡的過程，等於自我了結、把自己清除掉。 但癌細胞不會，它們會抵抗凋亡。 它們也會抵抗腫瘤抑制細胞的生長。我們體內本來有抑制腫瘤的能力，但顯然癌細胞會抵抗這一點。 這算是一種存活機制。它還會反制免疫系統對自己的攻擊。 我先講這些背景，是因為要降低罹癌風險，關鍵其實是降低粒線體受損的風險。</span></p><p class="bp para" data-end="255" data-sec="2" data-start="234" id="p8"><button aria-label="從 03:54 開始播放" class="spk spk-p" data-end="255" data-start="234" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="234" title="跳到影片這個時間" type="button">3:55</button><span class="en" lang="en">Okay, and then what can you do to restore the mitochondria? That should be the focus. Cancer is just the name of something, but to really understand what's happening can give you an understanding of how to undo this. Because reducing the risk means we need to figure out how to reverse this process right here.</span><span class="zh">再來，你能做什麼來修復粒線體？那才該是重點。 癌症只是一個名稱；真正理解正在發生的事，才能知道該怎麼把它逆轉回來。 因為要降低風險，就必須想辦法把這邊這個過程逆轉過來。</span></p><h2 class="kph" id="kpH1">重點 2：斷食與運動誘發「反瓦爾堡效應」</h2><h3 class="chap" data-sec="3" data-start="255" id="ch2">方法一與二：斷食與運動誘發「反瓦爾堡效應」與粒線體自噬<button aria-label="從 04:15 開始播放" class="spk spk-ch" data-end="433" data-sec="3" data-start="255" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="288" data-sec="3" data-start="255" id="p9"><button aria-label="從 04:15 開始播放" class="spk spk-p" data-end="288" data-start="255" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="255" title="跳到影片這個時間" type="button">4:16</button><span class="en" lang="en">All right, so one big risk factor for cancer is excess food and excess glucose. So by eating a lot of food and very often and sugary food, that puts you at a major risk for getting cancer. And so the opposite of that is fasting. So fasting is one of the most powerful things that you can do to prevent cancer. And I'm talking about intermittent fasting as well as periodic prolonged fasting. Okay, so you fast for, you know, a few days or longer.</span><span class="zh">好，癌症的一個重大風險因素，就是吃太多、葡萄糖太多。 吃很多、吃得很勤、又吃很多甜食，會讓你的罹癌風險大幅升高。 所以反過來就是斷食。斷食是你能做的、最有力的防癌方法之一。 我說的包括間歇性斷食，也包括定期的長時間斷食。也就是一次斷食好幾天，或更久。</span></p><p class="bp para" data-end="323" data-sec="3" data-start="288" id="p10"><button aria-label="從 04:48 開始播放" class="spk spk-p" data-end="323" data-start="288" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="288" title="跳到影片這個時間" type="button">4:49</button><span class="en" lang="en">Now before I explain that, I'm just going to talk about number two, being sedentary. Now you wouldn't think being sedentary is a cause of damage to the mitochondria, but because of all the stress and things that actually we're exposed to, being sedentary apparently is a cause. And so therefore, exercise is number two most potent thing you can do to help avoid cancer. Now both fasting and exercise do similar things. They both induce something called the anti-Warburg effect.</span><span class="zh">在繼續講這個之前，我先講第二點：久坐不動。 你可能不覺得久坐會傷害粒線體；但因為我們暴露在各種壓力和其他因素裡，久坐顯然也是一個原因。 所以運動是第二項最有力、能幫助你避免癌症的方法。 斷食和運動做的事情很相似：兩者都會誘發所謂的「反瓦爾堡效應」。</span></p><p class="bp para" data-end="359" data-sec="3" data-start="323" id="p11"><button aria-label="從 05:23 開始播放" class="spk spk-p" data-end="359" data-start="323" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="323" title="跳到影片這個時間" type="button">5:24</button><span class="en" lang="en">So they directly counter the shift, and they help you bring yourself back over here. There's some really interesting data talking about how both of these things right here can remodel part of your mitochondria. And when I talk about remodel, I'm talking about repairing it. And I'm talking about something called the, and I'm going to give you a big word now, electron chain transport. This is like a really important part of this machine, whereby we're extracting these electrons from food and then forming ATP.</span><span class="zh">它們直接對抗那種代謝轉換，幫助你回到這邊這一邊。 有一些非常有意思的資料指出，這兩件事都能改造粒線體的一部分。 我說的改造，指的就是修復。 我還要講一個叫做——現在給你一個大詞——電子傳遞鏈。 這是這台機器裡非常重要的一部分：我們從食物裡抽出電子，再形成ATP。</span></p><p class="bp para" data-end="396" data-sec="3" data-start="359" id="p12"><button aria-label="從 05:59 開始播放" class="spk spk-p" data-end="396" data-start="359" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="359" title="跳到影片這個時間" type="button">6:00</button><span class="en" lang="en">Most of the energy currency of the body, the ATP, is made by this electron transport chain. And guess what? Fasting and exercise helps to remodel this part of this machine. Also, both fasting and exercise triggers autophagy, a condition that helps recycle old damaged proteins as well as damaged mitochondria. And so we want some mitophagy going on to do that as well. Fasting and exercise also increase insulin sensitivity, which can also decrease the risk.</span><span class="zh">身體大部分的能量貨幣ATP，都是由這條電子傳遞鏈製造的。 而且你知道嗎？斷食和運動，正好能幫助改造機器的這個部分。 此外，斷食和運動都會啟動細胞自噬：這個過程能回收老舊、受損的蛋白質，以及受損的粒線體。 所以我們也希望有粒線體自噬在進行，來完成這件事。 斷食和運動還能提高胰島素敏感度，這也能降低風險。</span></p><p class="bp para" data-end="433" data-sec="3" data-start="396" id="p13"><button aria-label="從 06:36 開始播放" class="spk spk-p" data-end="433" data-start="396" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="396" title="跳到影片這個時間" type="button">6:37</button><span class="en" lang="en">And there's something even cooler. Apparently fasting has this very special property to help the cancer cells lose their advantages. It caused the cancer cell to no longer resist death, so fasting makes the cancer cell vulnerable to being destroyed, and it strengthens our normal cells. And even if someone does chemotherapy, it makes the normal cells stronger to resist the chemicals, which is very cool. So these two things are extremely important.</span><span class="zh">還有更厲害的：顯然斷食有一種非常特別的性質，能讓癌細胞失去它們的優勢。 它讓癌細胞不再抵抗死亡，所以斷食使癌細胞，變得容易被消滅，同時又強化我們的正常細胞。 即使有人在做化療，它也能讓正常細胞更有力量去抵抗那些化學藥物，這非常厲害。 所以這兩件事極端重要。</span></p><h2 class="kph" id="kpH2">重點 3：生理時鐘、睡眠與社交連結</h2><h3 class="chap" data-sec="4" data-start="433" id="ch3">方法三與四：生理時鐘與睡眠品質、避免孤獨與社交隔離<button aria-label="從 07:13 開始播放" class="spk spk-ch" data-sec="4" data-start="433" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-4">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="468" data-sec="4" data-start="433" id="p14"><button aria-label="從 07:13 開始播放" class="spk spk-p" data-end="468" data-start="433" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="433" title="跳到影片這個時間" type="button">7:13</button><span class="en" lang="en">Let's talk about number three, circadian misalignment. What is that? It means that there's something going wrong with your circadian waves, which mainly we're going to focus on sleep. So a good night rest, both in number of hours and quality, is going to be very essential to reducing your risk of cancer. But why? Because there's a huge crossover link between the circadian waves and the mitochondria, and also between sleep and the lowering of cortisol and your immune system.</span><span class="zh">我們來講第三點：生理時鐘錯位。那是什麼？ 意思是你的生理節律出了問題，我們這裡主要聚焦在睡眠。 所以睡得好——不管是時數還是品質——對降低罹癌風險都非常關鍵。 為什麼？因為生理節律和粒線體之間有非常大的交叉連結，睡眠也跟皮質醇下降、以及免疫系統密切相關。</span></p><p class="bp para" data-end="504" data-sec="4" data-start="468" id="p15"><button aria-label="從 07:48 開始播放" class="spk spk-p" data-end="504" data-start="468" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="468" title="跳到影片這個時間" type="button">7:48</button><span class="en" lang="en">Realize too, when you increase cortisol, you actually shut down the immune system. Also, melatonin, the main sleep hormone, uses this system to work. Okay, it doesn't use this system. This is why people with chronic disease, including cancer, usually always have problems with their circadian clocks and their sleep cycles. And then number four. This is interesting. Loneliness, social isolation, not only will double the risk of diabetes, but it also increases the risk of cancer.</span><span class="zh">你也要知道，皮質醇升高時，其實會把免疫系統關掉。 還有，主要的睡眠荷爾蒙褪黑激素，是走這套系統來作用的，不是走那一套。 這就是為什麼慢性病患者，包括癌症患者，通常總是有生理時鐘和睡眠週期的問題。 然後是第四點，這個很有意思：孤獨、社交隔離，不但會讓糖尿病風險加倍，也會增加罹癌風險。</span></p><p class="bp para" data-end="538" data-sec="4" data-start="504" id="p16"><button aria-label="從 08:24 開始播放" class="spk spk-p" data-end="538" data-start="504" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="504" title="跳到影片這個時間" type="button">8:24</button><span class="en" lang="en">Socializing with others, with groups, with individuals, is just as essential as good healthy food and water and exercise. Now there are a lot more items to unload from this article that I want to give you. Go to my website. I'll put a link down below of all 15 ways to lower your cancer risk. So go ahead and click the link down below, and I will see you on the other side. Now because of the censoring and the suppressing of the algorithms on YouTube, it's becoming more difficult to find my content, and there's a lot of content that I cannot put on YouTube, unfortunately.</span><span class="zh">和他人來往、參加團體、與人互動，就跟健康的食物、水和運動一樣不可或缺。 這篇文章裡還有很多項目我想分享給你。 到我的網站去，我會在下方放一個連結，裡面有全部十五種降低罹癌風險的方法。 請點下方的連結，我們在另一邊見。 現在，因為YouTube上的審查和演算法壓制，要找到我的內容越來越難，而且有很多內容很不幸，沒辦法放上YouTube。</span></p><p class="bp para" data-sec="4" data-start="538" id="p17"><button aria-label="從 08:58 開始播放" class="spk spk-p" data-start="538" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="538" title="跳到影片這個時間" type="button">8:58</button><span class="en" lang="en">So to make sure you have full access of all my information, go to drberg.com and subscribe to my newsletter by clicking the link down below in the description. I will see you on the other side.</span><span class="zh">為了確保你能完整取得我所有的資訊，請到drberg.com，並點擊說明欄下方的連結訂閱電子報。 我們在另一邊見。</span></p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 2 筆：已核實 2 筆（本次以 PubMed 或出版者頁面逐筆確認），未能確認 0 筆。本片核心架構直接取自說明欄引用的 Casanova et al. (2023)《Frontiers in Physiology》綜述論文；以下核對該文獻並補充說明未具單一來源之推論。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・已核實・原影片</div><div class="fen">Dr. Eric Berg DC — "4 Big Ways to Drop Your Cancer Risk" (YouTube, 2023-12-11 上傳)</div><div>Dr. Berg 原影片。本整理稿的中文內容取自本頻道的中文配音稿，英文內容取自原片英文字幕；兩者逐句對齊，時間碼與「中文配音＋無字幕版」（https://youtu.be/Ml8mSQ7tzhc）一致。</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=_ekWWHnwCbQ" rel="noopener" target="_blank">https://www.youtube.com/watch?v=_ekWWHnwCbQ</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/Ml8mSQ7tzhc" rel="noopener" target="_blank">https://youtu.be/Ml8mSQ7tzhc</a></div></div>
+<div class="ref" id="r-casanova2023"><div class="rst ok"><span class="fnl">註 1</span>・已核實・綜述論文</div><div class="fen">Casanova A et al. (2023). Mitochondria: It is all about energy. Frontiers in Physiology, 14, 1114231.</div><div>Dr. Berg 在本片說明欄直接引用的主要綜述論文，全面探討粒線體的內共生起源、能量代謝（電子傳遞鏈）、瓦爾堡效應與癌症的代謝關聯，以及運動、斷食、生理時鐘與社交環境對粒線體健康的影響。</div><div class="rl">DOI：<a href="https://doi.org/10.3389/fphys.2023.1114231" rel="noopener" target="_blank">https://doi.org/10.3389/fphys.2023.1114231</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>「孤獨、社交隔離會讓糖尿病風險加倍」為講者對觀察性流行病學研究之口頭概括，實際風險倍數依族群與追蹤年限而異。</li><li>「定期一次斷食好幾天或更久」及「化療期間配合斷食」須高度考量個人體重、營養狀態與用藥安全，癌症患者或慢性病患務必先與腫瘤科／主治醫師討論。</li></ul>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">抗癌防復發精選 1｜Dr. Berg：這就是癌細胞不會死的原因</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e1.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 2｜Dr. Berg：十字花科芽菜的抗癌效力是成株的一百倍</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e2.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 3｜Dr. Berg：啟動殺癌細胞的第一祕密</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e3.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 4｜Dr. Berg：降低罹癌風險的四大方法</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e4.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing</span></a>（目前）<br/><a href="https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 5｜Dr. Berg：用生酮飲食對抗腫瘤與癌症</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e5.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">抗癌防復發精選 6｜Dr. Berg：警告：這六種食物可能讓你罹癌</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s5e6.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing</span></a></span></p></div>
+</section>
+<p class="back-end"><a href="catalog.html">← Dr. Berg 總覽</a></p>
+</main>
+<script>window.EP={"vid": "Ml8mSQ7tzhc", "chapters": [{"sec": 1, "id": "ch0", "start": 0, "title": "開場：癌症是正常細胞因粒線體受損而啟動的代謝適應", "end": 86}, {"sec": 2, "id": "ch1", "start": 86, "title": "粒線體的古老起源、多重功能與癌細胞抵抗凋亡的特性", "end": 255}, {"sec": 3, "id": "ch2", "start": 255, "title": "方法一與二：斷食與運動誘發「反瓦爾堡效應」與粒線體自噬", "end": 433}, {"sec": 4, "id": "ch3", "start": 433, "title": "方法三與四：生理時鐘與睡眠品質、避免孤獨與社交隔離", "end": null}], "paras": [{"id": "p1", "start": 0, "end": 33, "sec": 1}, {"id": "p2", "start": 33, "end": 70, "sec": 1}, {"id": "p3", "start": 70, "end": 86, "sec": 1}, {"id": "p4", "start": 86, "end": 120, "sec": 2}, {"id": "p5", "start": 120, "end": 160, "sec": 2}, {"id": "p6", "start": 160, "end": 197, "sec": 2}, {"id": "p7", "start": 197, "end": 234, "sec": 2}, {"id": "p8", "start": 234, "end": 255, "sec": 2}, {"id": "p9", "start": 255, "end": 288, "sec": 3}, {"id": "p10", "start": 288, "end": 323, "sec": 3}, {"id": "p11", "start": 323, "end": 359, "sec": 3}, {"id": "p12", "start": 359, "end": 396, "sec": 3}, {"id": "p13", "start": 396, "end": 433, "sec": 3}, {"id": "p14", "start": 433, "end": 468, "sec": 4}, {"id": "p15", "start": 468, "end": 504, "sec": 4}, {"id": "p16", "start": 504, "end": 538, "sec": 4}, {"id": "p17", "start": 538, "end": null, "sec": 4}], "duration": 554, "next": "s5e5.html", "series": 5, "label": "精選 4"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播放到影片結束, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  
+  function jumpToCurrent(){
+    var t = (ready && player && typeof player.getCurrentTime === 'function') ? player.getCurrentTime() : 0;
+    var p = paraOf(t) || (D.paras && D.paras[0]);
+    if (!p) return;
+    highlight(t);
+    var el = document.getElementById(p.id);
+    if (el){
+      scrollToEl(el);
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      setTimeout(function(){ el.classList.remove('jump-flash'); }, 1800);
+    }
+  }
+  var jc = $('#jumpCur'); if (jc) jc.onclick = jumpToCurrent;
+  var nw = $('#now'); if (nw){ nw.style.cursor = 'pointer'; nw.title = '點此跳到目前播放的段落'; nw.onclick = jumpToCurrent; }
+
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>

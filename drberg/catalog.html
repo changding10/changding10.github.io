@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>聽懂 Dr. Berg 健康影片 整理稿總覽（網頁版）</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+
+.toc{background:#f6efe0;border:1px solid #e2d6bc;border-radius:10px;padding:8px 14px;margin:14px 0}
+.toc h2{margin-top:.3em}
+.toc-item{margin:.15em 0 .15em 1em;line-height:1.7}
+.hint{font-size:.82em;color:#666}
+.series-head{scroll-margin-top:12px}
+.h2-back{font-size:.75em;font-weight:normal;white-space:nowrap}
+.ep{margin:0 0 1.3em}
+.et{margin:0 0 .2em;line-height:1.75}
+.pl{margin:0;font-size:.88em;line-height:1.7}
+.wip{color:#8a6d1f;font-weight:bold}
+.totop{margin-top:1.5em}
+.web{font-weight:bold}
+.toc-group{font-weight:bold;color:var(--navy);margin:.2em 0 .3em}
+.toc-meta{color:#666;font-size:.9em}
+.ept{color:#3a3a3a;font-weight:bold}
+.toc{page-break-before:auto}
+.wip2{color:#777}
+.toc-group{font-weight:bold;color:#1d3557;margin:.2em 0 .3em}
+.toc-meta{color:#666;font-size:.9em}
+.ept{color:#3a3a3a;font-weight:bold}
+.toc{page-break-before:auto}
+.navlinks{font-size:.92em;margin:.2em 0 .6em}
+</style></head>
+<body>
+<main class="wrap">
+<div class="utility" style="justify-content:flex-end;margin-top:6px"><span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span></div>
+<div class="switch3"><span class="cur">🌐 網頁版<span class="curmark">（目前）</span></span>｜PDF 📱 <a href="https://drive.google.com/file/d/1EJZMLDpANn7_RTzyqdQ6SYTD9MVz_PtA/view?usp=sharing" target="_blank" rel="noopener">手機版</a> ／ 💻 <a href="https://drive.google.com/file/d/1hMxKmDYZxSmDHeYe-s1DubC7M5QzQe5T/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></div>
+<h1 id="top">聽懂 Dr. Berg 健康影片 整理稿總覽<span class="tsub">（11 個系列・39 支）</span></h1>
+<p class="navlinks">其他總覽：<a href="https://changding10.github.io/" target="_blank" rel="noopener">01健康知識 整理稿總覽</a>　｜　<a href="https://changding10.github.io/drberg/" target="_blank" rel="noopener">02健康飲食 整理稿總覽</a></p>
+<p>整理稿內容包括：影片的摘要、重點整理、目錄、英中對照逐字稿、參考資料備註與查核</p>
+<p class="note">整理稿「🌐 網頁版（同步朗讀）」是把整理稿內容和影片放在同一頁：頁面上方是本頻道「中文配音＋無字幕版」影片的官方 YouTube 播放器，點整理稿中各段的喇叭圖示就能從那一段開始播放。</p>
+<p class="note">逐字稿內文採英中對照（每段先列英文原文，下面是對應的繁體中文）；說明、摘要、重點整理、目錄、參考資料等其他部分只用繁體中文。參考資料中的原文論文、書名與機構名稱照原文呈現，並附上繁體中文對照。</p>
+<p class="note">📋 每份整理稿（網頁版與 PDF 版）最後都附有「參考資料總整理」，列出影片提到的研究論文、書籍、機構出處與查核備註。</p>
+<div class="toc" id="toc"><h2 class="toc-title">目錄</h2><p class="hint">點擊系列名稱可直接跳到該系列；各系列標題右側可點「⬆ 回目錄」返回。</p><p class="toc-group">聽懂 Dr. Berg 健康影片（39 支）（約345分）</p>
+<p class="toc-item" id="toc-d1"><a href="#d1">1｜Dr. Berg 健康生酮入門＋新手指南</a><span class="toc-meta">（13支）（約96分）</span></p>
+<p class="toc-item" id="toc-d2"><a href="#d2">2｜陽光與粒線體精選</a><span class="toc-meta">（2支）（約78分）</span></p>
+<p class="toc-item" id="toc-d3"><a href="#d3">3｜粒線體與自由基精選</a><span class="toc-meta">（1支）（約16分）</span></p>
+<p class="toc-item" id="toc-d4"><a href="#d4">4｜長者營養與照護精選</a><span class="toc-meta">（6支）（約42分）</span></p>
+<p class="toc-item" id="toc-d5"><a href="#d5">5｜抗癌防復發精選</a><span class="toc-meta">（6支）（約41分）</span></p>
+<p class="toc-item" id="toc-d6"><a href="#d6">6｜胰島素阻抗精選</a><span class="toc-meta">（3支）（約17分）</span></p>
+<p class="toc-item" id="toc-d7"><a href="#d7">7｜食物搭配精選</a><span class="toc-meta">（2支）（約5分）</span></p>
+<p class="toc-item" id="toc-d8"><a href="#d8">8｜關節疼痛精選</a><span class="toc-meta">（2支）（約16分）</span></p>
+<p class="toc-item" id="toc-d9"><a href="#d9">9｜代謝與斷食精選</a><span class="toc-meta">（2支）（約18分）</span></p>
+<p class="toc-item" id="toc-d10"><a href="#d10">10｜發酵食物精選</a><span class="toc-meta">（1支）（約5分）</span></p>
+<p class="toc-item" id="toc-d11"><a href="#d11">11｜男性健康精選</a><span class="toc-meta">（1支）（約11分）</span></p>
+</div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d1">1｜Dr. Berg 健康生酮入門＋新手指南（<a href="https://www.youtube.com/playlist?list=PLHTh9eDRarAA" target="_blank" rel="noopener">13支</a>）（約96分）<span class="h2-back">　　<a href="#toc-d1">⬆ 回目錄</a></span></h2>
+<p class="note">這 13 支也列在 <a href="https://changding10.github.io/drberg/" target="_blank" rel="noopener">02健康飲食 整理稿總覽</a>，兩邊連到同一份整理稿。</p>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 1｜Dr. Berg：健康生酮飲食入門：間歇性斷食與燃脂</span> | （<a href="https://youtu.be/Zz8bAqhf3bQ" target="_blank" rel="noopener">約 8 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1OcoNv5aQvX_6K2y9kyMLDi9wERrw473S/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/18G7Hx10hvZ0Ycor2SPf_0ieEcP8_z9bQ/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 2｜Dr. Berg：健康生酮第二步：該吃什麼</span> | （<a href="https://youtu.be/28lNcuyqESw" target="_blank" rel="noopener">約 10 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/18hJok1G6-1PyAy5SoGPDAimLzTH0U3Cn/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/16_iTbUDq4Fg3cfsLTVMqaueAZvMz7wZx/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 3｜Dr. Berg：什麼是酮症？</span> | （<a href="https://youtu.be/_h0cK507lMU" target="_blank" rel="noopener">約 5 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e3.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1sAqFDJvMitLFZKa27Viz7GstIO12WRrG/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1lAS0bOKwMH1nQwvI8fMAWQkGkCvAhj7Q/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 4｜Dr. Berg：間歇性斷食其實很簡單</span> | （<a href="https://youtu.be/NjstTeaXGCQ" target="_blank" rel="noopener">約 8 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e4.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1gteGiE5gsV9RfcAh00GL2nm603xFN8s-/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1KPxPJ874X8FVvGgGlEFTc-8WZT3Rnn8O/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 5｜Dr. Berg：生酮與間歇性斷食：給初學者的完整總覽</span> | （<a href="https://youtu.be/JD9y1o8gCiY" target="_blank" rel="noopener">約 11 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e5.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1Ihi9E7BH6aVIl2GQeAL-3lfjRzToqIpy/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1cAb9XYWzekC2M0HtDTar9uq9sOfoyQHc/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 6｜Dr. Berg：讓胰島素飆高的十三件事</span> | （<a href="https://youtu.be/Khw3PjXPoQo" target="_blank" rel="noopener">約 5 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e6.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1gKMdhLrrLBvuRM8U6xGdpVE_LrInYw6L/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1IyoF3_UDdzztcJOW_nSdJ5bgeRrP0ulb/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 7｜Dr. Berg：生酮該吃多少蛋白質，一次講清楚</span> | （<a href="https://youtu.be/wsC6pQ6pnf0" target="_blank" rel="noopener">約 3 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e7.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1fChoQ1Y3U9iGezDMhHw6Gg4tJXQm5TsE/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1BpLNoyy0DgxqcLdOHP0o-78G37SP42Y9/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 8｜Dr. Berg：好脂肪對上壞脂肪</span> | （<a href="https://youtu.be/ttutEwq14fY" target="_blank" rel="noopener">約 5 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e8.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1GmvQ6MwzVgoEPHOpyk6KHM1XbT2CoWkE/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1FfbSHyzyWgKidlgb-qGrtsq8hxqnbWqK/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 9｜Dr. Berg：生酮脂肪怎樣才算太多？</span> | （<a href="https://youtu.be/E5Lw_BkI5Mo" target="_blank" rel="noopener">約 4 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e9.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1mIe9WrStyxYS9P7ta-UR73ULQHOeIgfN/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1FlMhytVsnbvmOLT647GZyyOuGd2yP1ds/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮入門 10｜Dr. Berg：生酮飲食食物清單：速查表</span> | （<a href="https://youtu.be/TGw16CfWAuI" target="_blank" rel="noopener">約 4 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e10.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1-iz0gwVv-v9WXdO74v2q_lv9nLDnDBnp/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1zBXImD2xEPczxKplaR_yX4lxuQrK5bqA/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮新手指南 3｜Dr. Berg：健康生酮與間歇性斷食最好用的技巧</span> | （<a href="https://youtu.be/Wmo9KJtbVYY" target="_blank" rel="noopener">約 17 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e11.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1cy7pJI69IpFMKSxA1H50nISqjezYtuK1/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1gE7sWZaLduiBQLK8Py-pZI8i50-3qFQr/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮新手指南 4｜Dr. Berg：不必檢測就能看出已進入酮症的九個清楚跡象</span> | （<a href="https://youtu.be/73FpHN9jmoM" target="_blank" rel="noopener">約 11 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e12.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1JdzBvyPMcYWZ9ULxlWhGB8cb5rKaRa99/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1kmn6EGmXCQrKz-cnlKMEQR4v7rtrL_b4/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">健康生酮新手指南 5｜Dr. Berg：你應該做健康生酮的另一個理由</span> | （<a href="https://youtu.be/pkdR37FLRYk" target="_blank" rel="noopener">約 5 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s1e13.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1G3jG3GWLE-kgQLgMLoTNWGks0bW5-A0M/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1prFpTfHCri_991WeFxHjbFF6y7VelVs5/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d2">2｜陽光與粒線體精選（<a href="https://www.youtube.com/playlist?list=PLHALbKG2ZcGY" target="_blank" rel="noopener">2支</a>）（約78分）<span class="h2-back">　　<a href="#toc-d2">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">陽光與粒線體精選 1｜Dr. Berg：醫師揭曉地球上最被忽視的藥物</span> | （<a href="https://youtu.be/i1JEuk6Bvx0" target="_blank" rel="noopener">約 25 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s2e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1fqrg2RVmPaQWi4pcj0HMfPrYqPbu75rI/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1rCyxYdn0GKMZPSdwa43YXQYli3LBms9m/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">陽光與粒線體精選 2｜Dr. Berg：你的身體非常需要維生素D</span> | （<a href="https://youtu.be/H1g89EZBTvQ" target="_blank" rel="noopener">約 53 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s2e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1dFstAJyXhXCAV-X1TeCErlr0vLDcgfGF/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1M3lMYWKcmKX9njYUDL3Aut8H5v-pjyvA/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d3">3｜粒線體與自由基精選（<a href="https://www.youtube.com/playlist?list=PLOvNaSUuaWlk" target="_blank" rel="noopener">1支</a>）（約16分）<span class="h2-back">　　<a href="#toc-d3">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">粒線體與自由基精選 1｜Dr. Berg：看完這支影片你再也不想吃糖</span> | （<a href="https://youtu.be/qM64fsxqbAk" target="_blank" rel="noopener">約 16 分</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s3e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1GAI4tluVtnpgFmXSCIXA2O4lO00fndcm/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1in-oWJxQ0c4ZGRtd2ZHyKQV-fF6fQIB-/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d4">4｜長者營養與照護精選（<a href="https://www.youtube.com/playlist?list=PLXWh1BT5un30" target="_blank" rel="noopener">6支</a>）（約42分）<span class="h2-back">　　<a href="#toc-d4">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">長者營養與照護精選 1｜Dr. Berg：胃酸過低最常見的徵兆</span> | （<a href="https://youtu.be/8lvwtwBN8j4" target="_blank" rel="noopener">約 6 分 4 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s4e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1JmAKzYgR1yVn6fvtsfef_OVk9U0FzfK9/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/19xXA_pFLUlYUfICRG7BJFwc-Rom4hjyS/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">長者營養與照護精選 2｜Dr. Berg：老年人最常見的營養缺乏</span> | （<a href="https://youtu.be/-UzQy-aOJBI" target="_blank" rel="noopener">約 4 分 10 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s4e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1l4MaTYardabALVzPFO3gHCIbPa5pqMAY/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1n7WAm_uPTJAEFIEqlsZWjqe1Q9v8h-Zu/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">長者營養與照護精選 3｜Dr. Berg：改善阿茲海默症狀最該避免的第一種食物</span> | （<a href="https://youtu.be/R_Q7oyWVItw" target="_blank" rel="noopener">約 8 分 59 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s4e3.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1s3KtFiS39a69gLHQMNHzF5hctrKWWmt3/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1yHb7IUwawByT4OF-n0jebwWRuCuwOuSy/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">長者營養與照護精選 4｜Dr. Berg：蛋白粉裡最危險的成分</span> | （<a href="https://youtu.be/DwnFWBmF7-w" target="_blank" rel="noopener">約 6 分 17 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s4e4.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1lTeT3xoKtUmEVax_uwgtMUnQuYfsGacy/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1DbOYHJEaF9CJiYKLLt67AtZa158xjc8r/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">長者營養與照護精選 5｜Dr. Berg：五十歲後如何長肌肉</span> | （<a href="https://youtu.be/hOMzzjXE5GU" target="_blank" rel="noopener">約 8 分 2 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s4e5.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1ozBzqHdIVDgBAZ8GXLmX5rnDCk_bDhlt/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1Oz15SRAbLlGeWbyTobjMbCLdSl8j98sS/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">長者營養與照護精選 6｜Dr. Berg：維生素缺乏也會看起來像失智</span> | （<a href="https://youtu.be/slGXrLCYdeg" target="_blank" rel="noopener">約 8 分 12 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s4e6.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1sOPuIx8hyPgC1Y8MO_zdzpvD0TVBmF0h/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1kJUl_a9SPpec3iJnCBA6VRBTW9ap47mR/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d5">5｜抗癌防復發精選（<a href="https://www.youtube.com/playlist?list=PLH4_8N2O7oX0" target="_blank" rel="noopener">6支</a>）（約41分）<span class="h2-back">　　<a href="#toc-d5">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">抗癌防復發精選 1｜Dr. Berg：這就是癌細胞不會死的原因</span> | （<a href="https://youtu.be/nXOF4RKB-fM" target="_blank" rel="noopener">約 7 分 33 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s5e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1TIKEf3x3K96UfdWoXPWOWrhX-bpFXzJg/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1-G9WBqWoCvtuEIKUf-iCqqMcZ4kO8SA1/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">抗癌防復發精選 2｜Dr. Berg：十字花科芽菜的抗癌效力是成株的一百倍</span> | （<a href="https://youtu.be/AinBMqRXSVQ" target="_blank" rel="noopener">約 4 分 32 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s5e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1pCk6lrXr_m4p0Anl_Hlz3e3JHY8J9k1H/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1_iEINCz5lR1oTUYu9iM8j7Li-Q6kUZ2S/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">抗癌防復發精選 3｜Dr. Berg：啟動殺癌細胞的第一祕密</span> | （<a href="https://youtu.be/rTPe942TUMQ" target="_blank" rel="noopener">約 8 分 41 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s5e3.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1OART2yOxTf8TGcxK4ZwljQDuyjoa_C2j/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1YfEstMzvI819EnbBqRFE0hJFYi18_q0Y/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">抗癌防復發精選 4｜Dr. Berg：降低罹癌風險的四大方法</span> | （<a href="https://youtu.be/Ml8mSQ7tzhc" target="_blank" rel="noopener">約 9 分 14 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s5e4.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/17MAjGWjzTe94ZUoPqaHQVPnqfpXc6HWe/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1Y8BiJr6HNRk3bHSjDwYgdvb84FjZ2RrY/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">抗癌防復發精選 5｜Dr. Berg：用生酮飲食對抗腫瘤與癌症</span> | （<a href="https://youtu.be/q4VSCZr8kkU" target="_blank" rel="noopener">約 2 分 16 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s5e5.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/17NWwwmozVH3JjI1rM3KnthjKl_97ytGU/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1-ohJu_GGCAENgwPeHPJ1DjkeY89NGG2v/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">抗癌防復發精選 6｜Dr. Berg：警告：這六種食物可能讓你罹癌</span> | （<a href="https://youtu.be/Z95ZpWgtHAY" target="_blank" rel="noopener">約 8 分 19 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s5e6.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/13pEasizTOap5XEc1j5rualEVE-GXVTV7/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1XD6TA5ADGpfgeuD1IKNYzgjxISHk6UC8/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d6">6｜胰島素阻抗精選（<a href="https://www.youtube.com/playlist?list=PLasXmis1rzpI" target="_blank" rel="noopener">3支</a>）（約17分）<span class="h2-back">　　<a href="#toc-d6">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">胰島素阻抗精選 1｜Dr. Berg：胰島素阻抗的 28 個症狀</span> | （<a href="https://youtu.be/FplS2NUrnwE" target="_blank" rel="noopener">約 6 分 16 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s6e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1umYUeoyByW2AEj0IC9Nyzt-tk0ExdpbG/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1QxkvrcrgcMxR00FeouThPErk5ViS8GlP/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">胰島素阻抗精選 2｜Dr. Berg：如何逆轉胰島素阻抗？</span> | （<a href="https://youtu.be/0owI9y3GGD0" target="_blank" rel="noopener">約 5 分 28 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s6e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1kaJ-Lk2SYPz9hJVajBv7i5ySVf4pLXc5/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1v5FDH_G4z7RRCFkvMA43jrQIRSUGkl5-/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">胰島素阻抗精選 3｜Dr. Berg：大腦的胰島素阻抗</span> | （<a href="https://youtu.be/7ipnqRKJYiY" target="_blank" rel="noopener">約 5 分 26 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s6e3.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1qqH0ZmgfOZ0EVsiBJMCY3XDP5XXBOe6v/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1FxrTR-sJQjwhcq7T-Gi-SdoMSQrdpt0B/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d7">7｜食物搭配精選（<a href="https://www.youtube.com/playlist?list=PLU9H5UfKd9kg" target="_blank" rel="noopener">2支</a>）（約5分）<span class="h2-back">　　<a href="#toc-d7">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">食物搭配精選 1｜Dr. Berg：食物組合搭配：脂肪加碳水 vs 脂肪加蛋白質</span> | （<a href="https://youtu.be/ArGiD98ZyQU" target="_blank" rel="noopener">約 2 分 2 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s7e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1H5ChiBQMWa0UGXcntQWlhCKtRkpeTuc-/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/16KJeTHrPj3tvs_Mt-T7MZIpiLILTOFlh/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">食物搭配精選 2｜Dr. Berg：不良食物搭配會讓人老得更快？</span> | （<a href="https://youtu.be/eXTykjxVdeU" target="_blank" rel="noopener">約 2 分 54 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s7e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1V-DsfSmaLWe3Aa3eFk3Zilh-bOjEDji0/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1h4xo4x2cjcAnf17KIFTiYjmfGTafUtsY/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d8">8｜關節疼痛精選（<a href="https://www.youtube.com/playlist?list=PLeGs7VJyix7E" target="_blank" rel="noopener">2支</a>）（約16分）<span class="h2-back">　　<a href="#toc-d8">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">關節疼痛精選 1｜Dr. Berg：膝蓋痛的最佳運動（不用開刀）</span> | （<a href="https://youtu.be/Gd4ft347FD0" target="_blank" rel="noopener">約 6 分 31 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s8e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1ZVEAK44gKBzHmqecrZuF2vsyltwdtmCY/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1GP5iltqcFyZw2geBRD8aUeCpyF9SPVil/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">關節疼痛精選 2｜Dr. Berg：關節痛最該避免的食物</span> | （<a href="https://youtu.be/dbS1Ll0Hy2o" target="_blank" rel="noopener">約 9 分 15 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s8e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/14923eOTChrJF5gzn2Gbn3tdo9C_nQ21d/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1j55wDNjb_zQJvlV_m55_EpBytWaeI__J/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d9">9｜代謝與斷食精選（<a href="https://www.youtube.com/playlist?list=PLS9SVIv-tTzQ" target="_blank" rel="noopener">2支</a>）（約18分）<span class="h2-back">　　<a href="#toc-d9">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">代謝與斷食精選 1｜Dr. Berg：連續 3 天不吃會怎樣？72 小時斷食的好處</span> | （<a href="https://youtu.be/kYUOWhJX3rA" target="_blank" rel="noopener">約 6 分 54 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s9e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1leUcon1XpdgVziFcdnuwoYmEgHdtrRnw/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1j60tyWlbMpN_Fid3Qa6Lyr4J4AVxEMQW/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="ep"><p class="et"><span class="ept">代謝與斷食精選 2｜Dr. Berg：長時間斷食的驚人好處</span> | （<a href="https://youtu.be/jIBZr0YRABI" target="_blank" rel="noopener">約 11 分 24 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s9e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1KpdwjDHK8fC5uNG0RCJW5DPW_SMjlL-0/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1hjDhDCz4lj4jHswHmsM4c4HeUdgCzlXr/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d10">10｜發酵食物精選（<a href="https://www.youtube.com/playlist?list=PLe8F2MgYXwN8" target="_blank" rel="noopener">1支</a>）（約5分）<span class="h2-back">　　<a href="#toc-d10">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">發酵食物精選 1｜Dr. Berg：多吃德式酸菜的 8 大理由</span> | （<a href="https://youtu.be/dG1rpEyKNXE" target="_blank" rel="noopener">約 5 分 5 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s10e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1SI_ePdHAqUJdMczeFvv5xzBe5Nyz_aZH/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1--BZoE6s59qJjDLeaUckEnnK_YZ-_ufy/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div>
+<h2 class="series-head" id="d11">11｜男性健康精選（<a href="https://www.youtube.com/playlist?list=PLbha1W81N3Rg" target="_blank" rel="noopener">1支</a>）（約11分）<span class="h2-back">　　<a href="#toc-d11">⬆ 回目錄</a></span></h2>
+<div class="ep"><p class="et"><span class="ept">男性健康精選 1｜Dr. Berg：大多數男性老了都會有攝護腺癌？PSA 篩檢真相與預防方法</span> | （<a href="https://youtu.be/xw32BygFr7Q" target="_blank" rel="noopener">約 11 分 6 秒</a>）</p><p class="pl v3">整理稿：🌐 <a class="web" href="s11e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1kHqqtLEjZtWwINdui-_sYi9Qi9AJVMyW/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/14U_OGqOlC0Bkka9fU8iSQaBqckEIXg1m/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div>
+<p class="totop"><a href="#toc">⬆ 回目錄</a>　／　<a href="#top">⬆ 回到第一頁</a></p>
+</main>
+<script>
+(function(){var fs=parseInt((function(){try{return localStorage.getItem('hw_fs')}catch(e){return null}})()||'18',10);
+function ap(){document.documentElement.style.setProperty('--fs',fs+'px')} ap();
+document.getElementById('fsMinus').onclick=function(){fs=Math.max(14,fs-1);try{localStorage.setItem('hw_fs',fs)}catch(e){}ap()};
+document.getElementById('fsPlus').onclick=function(){fs=Math.min(26,fs+1);try{localStorage.setItem('hw_fs',fs)}catch(e){}ap()};})();
+</script>
+</body></html>

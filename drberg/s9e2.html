@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 代謝與斷食｜代謝與斷食精選 2｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+.utility .pdf-links{font-size:13.5px;white-space:nowrap}
+.jump-cur{background:#e8f0fe;color:#1d3557;border:1px solid #b6c9e8;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;font-weight:600}
+.jump-cur:hover{background:#d4e3fc}
+.para.jump-flash{outline:2px solid #1a5fb4;background:#fff4cc !important;transition:background .4s ease}
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="catalog.html">← Dr. Berg 總覽</a>
+   <span class="pdf-links">PDF：<a href="https://drive.google.com/file/d/1KpdwjDHK8fC5uNG0RCJW5DPW_SMjlL-0/view?usp=sharing" target="_blank" rel="noopener">手機版</a> ／ <a href="https://drive.google.com/file/d/1hjDhDCz4lj4jHswHmsM4c4HeUdgCzlXr/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></span>
+   <a href="https://youtu.be/jIBZr0YRABI" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器瀏覽」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">代謝與斷食｜代謝與斷食精選 2</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="jumpCur" class="jump-cur" title="捲動到目前播放的段落">📍 跳到目前段落</button>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s9e1.html">⏮ 上一支</a><span style="opacity:.4">下一支 ⏭</span>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="catalog.html">← Dr. Berg 總覽</a></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　Dr. Berg 代謝與斷食精選（2 支）｜代謝與斷食精選 2</p>
+
+<section class="cover">
+<div class="switch3"><span>整理稿：</span><span class="cur">🌐 網頁版（同步朗讀）（目前）</span><span>｜PDF 📱 </span><a href="https://drive.google.com/file/d/1KpdwjDHK8fC5uNG0RCJW5DPW_SMjlL-0/view?usp=sharing" rel="noopener" target="_blank">手機版</a><span> ／ 💻 </span><a href="https://drive.google.com/file/d/1hjDhDCz4lj4jHswHmsM4c4HeUdgCzlXr/view?usp=sharing" rel="noopener" target="_blank">電腦版</a></div>
+<div class="series">Dr. Berg 中文配音｜代謝與斷食精選（2 支）<span style="white-space:nowrap">｜代謝與斷食精選 2</span></div>
+<h1>Dr. Berg：長時間斷食的驚人好處</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/jIBZr0YRABI" rel="noopener" target="_blank">https://youtu.be/jIBZr0YRABI</a>（約 11 分 24 秒）<br/>
+原影片：<a href="https://www.youtube.com/watch?v=EX_kg6Nimbc" rel="noopener" target="_blank">https://www.youtube.com/watch?v=EX_kg6Nimbc</a>（頻道：Dr. Eric Berg DC）<br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLS9SVIv-tTzQ" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLS9SVIv-tTzQ</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 Dr. Eric Berg DC 原影片；中文配音與翻譯由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；開始補充劑、改變飲食或正在用藥、懷孕或哺乳者，請先跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬆ 回目錄</a></span></h2><div class="summary"><p>Dr. Berg 系統介紹連續 48–72 小時以上長時間斷食的八大好處：1）促進海馬迴等腦區神經新生、改善記憶；2）增加粒線體數量與精力；3）啟動深層細胞自噬回收受損蛋白；4）增強幹細胞儲備。</p><p>接續說明 5）強效降低慢性發炎與自體免疫發炎反應；6）耗盡糖分、切換酮體燃料以不利腫瘤環境；7）提升體內抗氧化網絡（含鋅與暫時性升高的尿酸）；8）強化細胞對氧化與治療壓力的抵抗韌性。</p><p>實務操作上，他強調循序漸進（從 24→36→48→72 小時，傾聽身體訊號）、孕婦／哺乳期與過瘦需增重者不宜執行長時間斷食，斷食期間須補充足夠海鹽、電解質與綜合維生素礦物質並可喝低咖啡因綠茶，復食則務必少量慢進。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬆ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>神經、粒線體、自噬與幹細胞（好處 1–4）：</b>長時間斷食促使身體進入修復模式，有助海馬迴神經可塑性、粒線體更新、清除受損蛋白質並活化幹細胞儲備。</li><li id="kpi1"><b>抗發炎、代謝環境、抗氧化與抗壓（好處 5–8）：</b>顯著調降發炎反應、提升內生性抗氧化網絡（包含暫時升高的尿酸），並透過差異化抗壓機制增強正常細胞韌性。</li><li id="kpi2"><b>安全執行與禁忌提醒：</b>從短時間漸進拉長，孕期／哺乳期與體重過輕者不建議執行；務必補充海鹽與電解質防昏厥，斷食結束須溫和少量復食。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：神經、粒線體、自噬與幹細胞（好處 1–4）</a><ul><li id="toc-sec-1"><a href="#ch0"><span class="tt">0:00</span>　長時間斷食的定義與好處 1–3：腦細胞再生、粒線體與自噬</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：抗發炎、代謝環境、抗氧化與抗壓（好處 5–8）</a><ul><li id="toc-sec-2"><a href="#ch1"><span class="tt">2:04</span>　好處 4–6：幹細胞儲備、深層抗發炎與抑制腫瘤環境</a></li><li id="toc-sec-3"><a href="#ch2"><span class="tt">4:40</span>　好處 7–8：體內抗氧化網絡、尿酸與細胞抗壓韌性</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：安全執行與禁忌提醒</a><ul><li id="toc-sec-4"><a href="#ch3"><span class="tt">6:35</span>　如何安全執行長時間斷食：循序漸進、禁忌族群、電解質與復食</a></li></ul></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿（英中對照）</h2>
+<p class="note">依原片英文字幕與本頻道中文配音稿整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段右側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<h2 class="kph" id="kpH0">重點 1：神經、粒線體、自噬與幹細胞（好處 1–4）</h2><h3 class="chap" data-sec="1" data-start="0" id="ch0">長時間斷食的定義與好處 1–3：腦細胞再生、粒線體與自噬<button aria-label="從 00:00 開始播放" class="spk spk-ch" data-end="124" data-sec="1" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="36" data-sec="1" data-start="0" id="p1"><button aria-label="從 00:00 開始播放" class="spk spk-p" data-end="36" data-start="0" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">0:00</button><span class="en" lang="en">Hey guys, today we're going to talk about the eight major benefits from prolonged fasting. Now, prolonged fasting is where you'd go 48, 72 hours or longer, sometimes a week, sometimes 21 days, sometimes even longer. There's some interesting benefits that occur when you do this. The body goes into this survival mode. It's kind of like a physiological vacation for your organs, especially for your digestive system, because every time you eat, you kind of like shut down that system. The people that eat frequently, let's say you're doing three meals plus two snacks, never have a chance to get these amazing benefits.</span><span class="zh">大家好，今天我們要談長時間斷食的八大好處。 所謂長時間斷食，是指連續 48、72 小時或更久， 有時一週，有時 21 天，甚至更長。 這樣做會帶來一些很有意思的好處。 身體會進入這種生存模式。 這有點像讓器官放一個生理上的假，尤其是消化系統， 因為你每次一吃東西，就等於把這個休息狀態關掉。 吃得很頻繁的人，比如說一天三餐再加兩次點心， 就永遠沒機會得到這些驚人的好處。</span></p><p class="bp para" data-end="69" data-sec="1" data-start="36" id="p2"><button aria-label="從 00:36 開始播放" class="spk spk-p" data-end="69" data-start="36" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="36" title="跳到影片這個時間" type="button">0:36</button><span class="en" lang="en">Let's start with number one. You actually regrow your brain cells. Not the entire brain, but very specific parts of the brain, including the hippocampus, parts of the brainstem, and other parts as well. So that's really cool. I mean, how many of you could use some extra brain cells? So the part of the hippocampus that's regenerated has to do with memory. Okay, there's like a relay switch in there that helps you get access to your database, your memory, your file cabinet of memories. So you're able to regrow that structure of the brain to improve memory.</span><span class="zh">我們先講第一點：你真的會重新長出腦細胞<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">de Cabo R, Mattson MP. Effects of Intermittent Fasting on Health, Aging, and Disease. N Engl J Med. 2019;381(26):2541–2551.</span><span class="fzh">發表於《新英格蘭醫學雜誌》的綜述，系統整理斷食與代謝切換（轉為燃燒酮體）對細胞自噬、粒線體新生、海馬迴神經可塑性與抗發炎的證據。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/31881139/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31881139/</a><span class="tsgap"></span><a class="tosum" href="#r-decabo2019">👉 參考資料總整理</a></span></details>。 不是整個大腦，而是某些特定的部位， 包括海馬迴、部分腦幹，還有其他部位。 這真的很厲害。你們有誰不希望多一些腦細胞呢？ 海馬迴被再生的那個部分，跟記憶有關。 那裡就像有一個中繼開關，幫助你存取自己的資料庫，也就是記憶、記憶的檔案櫃。 所以你能重新長出大腦的這個結構，來改善記憶。</span></p><p class="bp para" data-end="103" data-sec="1" data-start="69" id="p3"><button aria-label="從 01:09 開始播放" class="spk spk-p" data-end="103" data-start="69" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="69" title="跳到影片這個時間" type="button">1:09</button><span class="en" lang="en">That's really, really cool. Okay, number two: increase mitochondria. The mitochondria are the energy factories of the body, so you're going to find that your energy goes straight through the roof — incredible amounts of energy when you don't eat. Well, remember, you're burning your fat, so you are eating — you're just not eating dietary calories. Number three: autophagy. This is a condition in your body whereby it recycles old, damaged proteins, okay, and other things like microbes and damaged mitochondria.</span><span class="zh">這真的非常非常棒。 好，第二點：增加粒線體。 粒線體是身體的能量工廠， 所以你會發現精力直線暴增，不吃東西的時候，精力會多得驚人。 別忘了，你是在燃燒自己的脂肪，所以其實有在「吃」，只是不是吃進飲食的熱量。 第三點：自噬作用。 這是身體的一種狀態，會把老舊、受損的蛋白質回收再利用， 還有微生物和受損的粒線體之類的東西。</span></p><p class="bp para" data-end="124" data-sec="1" data-start="103" id="p4"><button aria-label="從 01:43 開始播放" class="spk spk-p" data-end="124" data-start="103" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="103" title="跳到影片這個時間" type="button">1:44</button><span class="en" lang="en">So it's kind of a good self-cleaning action going on, and you recycle these proteins into new proteins to build new tissue. This is the epitome of anti-aging, but in order to get into this, you want to do prolonged fasting. Now I do recommend doing this once a month, or once every other month, or even like four times a year would be great.</span><span class="zh">這就像一場很好的自我清潔， 把這些蛋白質回收，做成新的蛋白質，用來建造新的組織。 這就是抗老化的極致。但要進入這種狀態，你需要做長時間斷食。 我建議一個月做一次，或隔一個月一次，甚至一年四次，就很不錯了。</span></p><h2 class="kph" id="kpH1">重點 2：抗發炎、代謝環境、抗氧化與抗壓（好處 5–8）</h2><h3 class="chap" data-sec="2" data-start="124" id="ch1">好處 4–6：幹細胞儲備、深層抗發炎與抑制腫瘤環境<button aria-label="從 02:04 開始播放" class="spk spk-ch" data-end="279" data-sec="2" data-start="124" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="158" data-sec="2" data-start="124" id="p5"><button aria-label="從 02:04 開始播放" class="spk spk-p" data-end="158" data-start="124" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="124" title="跳到影片這個時間" type="button">2:04</button><span class="en" lang="en">All right, next one is enhanced stem cell production. The stem cell is the cell without a purpose. It's not differentiated into a specific cell yet. It just sits there until the body says, I need a new cell because this is damaged or it needs to be replaced, and you actually get new cells. As you age, stem cells go down. The more stress you have, the more sugar you eat, or the more frequently you eat, the more it goes down. So when you do prolonged fasting, you actually enhance your stem cell reserve, your pool of stem cells.</span><span class="zh">好，下一個是增強幹細胞的生成<sup class="call" id="fnc2">2</sup><details class="fn" data-n="2"><summary>註 2</summary><b>2.</b> <span class="fen">Cheng CW et al. Prolonged fasting reduces IGF-1/PKA to promote hematopoietic-stem-cell-based regeneration and reverse immunosuppression. Cell Stem Cell. 2014;14(6):810–823.</span><span class="fzh">研究顯示 48–72 小時以上的長時間斷食週期可降低 IGF-1／PKA 訊號，促進造血幹細胞自我更新與免疫系統再生（主要以小鼠模型與早期化療患者先導數據為主）。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/24905167/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/24905167/</a><span class="tsgap"></span><a class="tosum" href="#r-cheng2014">👉 參考資料總整理</a></span></details>。 幹細胞是還沒有特定用途的細胞，還沒分化成某一種特定細胞。 它就在那裡待命，直到身體說：我需要新的細胞，因為這個受損了或需要被替換， 然後你就真的會長出新細胞。 隨著年齡增長，幹細胞會減少。 壓力越大、糖吃越多、或吃得越頻繁，減少得就越多。 所以當你做長時間斷食，其實是在增強幹細胞的儲備，也就是幹細胞的庫存量。</span></p><p class="bp para" data-end="195" data-sec="2" data-start="158" id="p6"><button aria-label="從 02:38 開始播放" class="spk spk-p" data-end="195" data-start="158" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="158" title="跳到影片這個時間" type="button">2:39</button><span class="en" lang="en">And this is another reason why you would get younger and you would feel more youthful, because you have more replacement. So prolonged fasting is a really amazing repair action. The drugs that promote anti-inflammatory effects basically dominate the market. Most of the money in drugs has to do with anti-inflammatories. Interesting. Rheumatoid arthritis, autoimmune diseases, just pain and inflammation. This tool of prolonged fasting is essential to actually help someone get to the root of why they're stuck in inflammation.</span><span class="zh">這也是為什麼你會變得更年輕、感覺更有活力，因為你有更多可以替換的細胞。 所以長時間斷食是一種非常了不起的修復作用。 具有抗發炎效果的藥物基本上主導了整個市場。 藥物產業大多數的錢都跟抗發炎藥有關。 很有意思。類風濕性關節炎、自體免疫疾病，就是疼痛和發炎。 長時間斷食這個方法，對幫助一個人找到自己為什麼卡在發炎狀態的根源，是非常必要的。</span></p><p class="bp para" data-end="228" data-sec="2" data-start="195" id="p7"><button aria-label="從 03:15 開始播放" class="spk spk-p" data-end="228" data-start="195" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="195" title="跳到影片這個時間" type="button">3:15</button><span class="en" lang="en">A diabetic has a lot of inflammation. So if you have arthritis, bursitis, rheumatoid, any of the "-itises" at all, you need to do prolonged fasting. All of the autoimmune diseases involve inflammation. That's why the remedy for autoimmune, whether it's MS, rheumatoid, always involves taking steroids, okay, like cortisone shots or prednisone. And that's an anti-inflammatory. But the problem is, it rebounds and it creates more inflammation and destroys the adrenal gland. So this is a very safe way of reducing your inflammation.</span><span class="zh">糖尿病患者有很多發炎。 所以如果你有關節炎、滑囊炎、類風濕，任何「炎」字輩的問題，都需要做長時間斷食。 所有的自體免疫疾病都跟發炎有關。 所以自體免疫的治療，不論是多發性硬化症還是類風濕，總是會用到類固醇， 例如可體松注射或普賴鬆。那是抗發炎藥。 但問題是它會反彈，造成更多發炎，還會傷害腎上腺。 所以這是一種非常安全的降低發炎的方式。</span></p><p class="bp para" data-end="266" data-sec="2" data-start="228" id="p8"><button aria-label="從 03:48 開始播放" class="spk spk-p" data-end="266" data-start="228" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="228" title="跳到影片這個時間" type="button">3:49</button><span class="en" lang="en">And if you have an autoimmune condition, this is essential. You can greatly improve that condition because of the effect of prolonged fasting on the immune system. Number six: decrease tumor growth. So whether you have a polyp, a cyst, a boil, a fibroid, you need to do prolonged fasting to improve that situation. When you get into fasting, you run your body on ketones, and tumors cannot survive with ketones. Cancer lives on sugar, and when we do fasting, we deplete the sugar reserves, your glycogen reserves, and we're running on ketones and fatty acids. Well, tumors can't live on that.</span><span class="zh">如果你有自體免疫疾病，這更是必要的。 因為長時間斷食對免疫系統的影響，你可以大大改善那個狀況。 第六點：減少腫瘤生長。 所以不論你有息肉、囊腫、癤瘡還是子宮肌瘤，都需要做長時間斷食來改善這種情況。 進入斷食之後，身體靠酮體運作，而腫瘤無法靠酮體存活。 癌細胞靠糖存活。我們斷食時會耗盡糖的儲備，也就是肝醣， 然後靠酮體和脂肪酸運作。腫瘤沒辦法靠這些存活。</span></p><p class="bp para" data-end="279" data-sec="2" data-start="266" id="p9"><button aria-label="從 04:26 開始播放" class="spk spk-p" data-end="279" data-start="266" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="266" title="跳到影片這個時間" type="button">4:26</button><span class="en" lang="en">Okay, so we starve them off. And also, cancer lives on glucose and L-glutamate. So by doing prolonged fasting, you get to starve cancer as well. So that's another benefit that I didn't mention.</span><span class="zh">所以我們等於是把它們餓死。 而且癌細胞還靠葡萄糖和 L-麩胺酸存活。 所以做長時間斷食，也能讓癌細胞挨餓。 這是我剛才沒提到的另一個好處。</span></p><h3 class="chap" data-sec="3" data-start="279" id="ch2">好處 7–8：體內抗氧化網絡、尿酸與細胞抗壓韌性<button aria-label="從 04:39 開始播放" class="spk spk-ch" data-end="394" data-sec="3" data-start="279" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="316" data-sec="3" data-start="279" id="p10"><button aria-label="從 04:39 開始播放" class="spk spk-p" data-end="316" data-start="279" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="279" title="跳到影片這個時間" type="button">4:40</button><span class="en" lang="en">Number seven: increase antioxidants. Your body has an antioxidant network, okay? So you have vitamin C, vitamin E, zinc can act as an antioxidant, glutathione, lipoic acid — there's a whole bunch of them. So when you go into fasting, your antioxidant levels go way up. Why? Because this is where the body repairs, and it defends itself against microbes and things like that. But zinc actually goes up when you do prolonged fasting, and zinc is involved in a lot of enzymes that are antioxidant.</span><span class="zh">第七點：增加抗氧化劑。 你的身體有一套抗氧化網絡。 例如維生素 C、維生素 E、鋅可以作為抗氧化劑，還有穀胱甘肽、硫辛酸，有一大堆。 進入斷食後，抗氧化劑的濃度會大幅上升。 為什麼？因為這時身體在修復，也在對抗微生物之類的東西。 而且做長時間斷食時，鋅的濃度真的會上升， 而鋅參與許多具有抗氧化作用的酶。</span></p><p class="bp para" data-end="351" data-sec="3" data-start="316" id="p11"><button aria-label="從 05:16 開始播放" class="spk spk-p" data-end="351" data-start="316" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="316" title="跳到影片這個時間" type="button">5:17</button><span class="en" lang="en">Uric acid also goes up. Now, you might think that's a bad thing, but uric acid is one of the most powerful antioxidants in the body that your body uses when it's fasting. So it goes up, but then it will come back down too. So it's not a long-term thing. It's just a thing that will spike up just because the body needs that to clean up some of the stuff that it's dealing with. Okay, number eight: cell resistance to stress. So there's been this idea that when you do prolonged fasting, it's very stressful to the adrenals.</span><span class="zh">尿酸也會上升。 你可能覺得這是壞事，但尿酸其實是身體在斷食時使用的最強力抗氧化劑之一<sup class="call" id="fnc3">3</sup><details class="fn" data-n="3"><summary>註 3</summary><b>3.</b> <span class="fen">Ames BN et al. Uric acid provides an antioxidant defense in humans against oxidant- and radical-caused aging and cancer: a hypothesis. Proc Natl Acad Sci U S A. 1981;78(11):6858–6862.</span><span class="fzh">經典生化假說論文，指出尿酸在人體血漿中具有強力的清除自由基與抗氧化防禦能力。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/6947260/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/6947260/</a><span class="tsgap"></span><a class="tosum" href="#r-ames1981">👉 參考資料總整理</a></span></details>。 所以它會上升，但之後也會降下來，不是長期的現象。 只是暫時升高，因為身體需要它來清理正在處理的一些東西。 好，第八點：細胞對壓力的抵抗力。 一直有一種說法：做長時間斷食會對腎上腺造成很大壓力。</span></p><p class="bp para" data-end="394" data-sec="3" data-start="351" id="p12"><button aria-label="從 05:51 開始播放" class="spk spk-p" data-end="394" data-start="351" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="351" title="跳到影片這個時間" type="button">5:51</button><span class="en" lang="en">Well, actually it's helpful to the adrenals, because it increases your stress tolerance. You're no longer running on the ups and downs of sugar. You're basically going into this interesting repair mode, where the body starts to increase the resistance to all sorts of stresses. And part of that is the antioxidant level, but part of it is just, like if you were on chemo, for example, and doing fasting, your cells would survive better because of this fact right here. So the cells become tougher, okay? It's just kind of a survival mechanism that's established genetically because of years of adaptation in the past. When our bodies don't eat, they have to survive, so they go into that certain mode.</span><span class="zh">其實它對腎上腺是有幫助的，因為它會提高你的抗壓能力。 你不再隨著血糖起伏而運作。 而是進入一種很有意思的修復模式，身體開始提高對各種壓力的抵抗力。 一部分是因為抗氧化劑的濃度；另一部分就像：假設你在做化療，又同時斷食<sup class="call" id="fnc4">4</sup><details class="fn" data-n="4"><summary>註 4</summary><b>4.</b> <span class="fen">Raffaghello L et al. Starvation-dependent differential stress resistance protects normal but not cancer cells against high-dose chemotherapy. Proc Natl Acad Sci U S A. 2008;105(24):8215–8220.</span><span class="fzh">提出「差異化抗壓保護（DSR）」概念：短期斷食可讓正常細胞進入修復防禦模式以耐受高劑量化療壓力，而癌細胞則無法啟動同樣保護。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/18378900/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/18378900/</a><span class="tsgap"></span><a class="tosum" href="#r-raffaghello2008">👉 參考資料總整理</a></span></details>， 你的細胞會因為這一點而存活得更好。 所以細胞會變得更強韌。 這其實是一種生存機制，是過去多年適應所建立的遺傳特質。 當身體沒有進食，就必須求生，於是進入那種特定的模式。</span></p><h2 class="kph" id="kpH2">重點 3：安全執行與禁忌提醒</h2><h3 class="chap" data-sec="4" data-start="394" id="ch3">如何安全執行長時間斷食：循序漸進、禁忌族群、電解質與復食<button aria-label="從 06:34 開始播放" class="spk spk-ch" data-sec="4" data-start="394" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-4">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="432" data-sec="4" data-start="394" id="p13"><button aria-label="從 06:34 開始播放" class="spk spk-p" data-end="432" data-start="394" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="394" title="跳到影片這個時間" type="button">6:35</button><span class="en" lang="en">Now, how do you do prolonged fasting? I would recommend that you let your body tell you how long to fast, especially initially. You want to let your body kind of get used to it. So let's say, for example, the first time you try, you only go 24 hours and you have to eat. That's fine. Well, give it more time. Maybe next month, start again and maybe go to 36 hours, okay, and then work to 48 hours. Let your body tell you when you need to eat, okay? And I'm not talking about just some small amount of hunger. I'm talking about like, oh my gosh, I feel weak, my blood sugars are crashed, I'm hungry.</span><span class="zh">那麼長時間斷食要怎麼做？ 我建議讓身體告訴你該斷多久，尤其是一開始。 要讓身體慢慢適應。 比方說，第一次嘗試你只撐了 24 小時就得吃，沒關係。 那就再給它多一點時間。也許下個月再開始，或許可以到 36 小時，然後再進步到 48 小時。 讓身體告訴你什麼時候該吃。 我說的不是一點點飢餓感， 而是那種「天哪，我覺得虛弱，血糖掉下來了，我好餓」。</span></p><p class="bp para" data-end="469" data-sec="4" data-start="432" id="p14"><button aria-label="從 07:12 開始播放" class="spk spk-p" data-end="469" data-start="432" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="432" title="跳到影片這個時間" type="button">7:12</button><span class="en" lang="en">Well, of course you're ready to eat, okay, just eat. But what you'll find when you do fasting is your hunger goes away, and you feel good mentally and in your digestive system. So if you're feeling great, ride the wave and keep going. The only time I wouldn't recommend fasting in general — intermittent fasting or prolonged fasting — is if you're pregnant, okay, or you're breastfeeding. Healthy keto is fine, but not intermittent fasting. And the other situation that I wouldn't recommend prolonged fasting would be if you're very, very thin and you're trying to gain weight, because you're going to lose some weight on this. So that might be an issue.</span><span class="zh">那當然就該吃了，去吃就好。 但你會發現，斷食時飢餓感會消失，心理上和消化系統都會感覺很好。 所以如果你感覺很好，就順著這股狀態繼續下去。 一般來說，我唯一不建議斷食的情況，不論是間歇性斷食還是長時間斷食， 就是你懷孕了，或正在哺乳。 健康生酮飲食沒問題，但不要做間歇性斷食。 另一個我不建議做長時間斷食的情況，是你非常非常瘦、而且正在設法增重， 因為這會讓你再掉一些體重，那可能會是問題。</span></p><p class="bp para" data-end="502" data-sec="4" data-start="469" id="p15"><button aria-label="從 07:49 開始播放" class="spk spk-p" data-end="502" data-start="469" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="469" title="跳到影片這個時間" type="button">7:50</button><span class="en" lang="en">You can do intermittent fasting, maybe two meals a day, but when you start going more, you're going to lose a lot of weight. So that's just one point about that. But go gradually, and let your body tell you how long to go. So many people do this: they just start fasting and they feel great, so they just keep going, going, going as long as they can. They might get up to 72 hours and then they're ready to eat, okay? So over time, you can do it longer and longer and longer, but you don't want to force yourself. What you're living off is your reserve of nutrients.</span><span class="zh">你可以做間歇性斷食，也許一天兩餐，但時間再拉長，就會掉很多體重。 這只是要提醒的一點。不過要循序漸進，讓身體告訴你能走多久。 很多人就是這樣：一開始斷食，感覺很好，就一直持續、持續、持續，能撐多久就多久。 他們可能撐到 72 小時，然後就準備要吃了。 所以隨著時間，你可以做得越來越久，但不要強迫自己。 你靠的是體內儲備的營養。</span></p><p class="bp para" data-end="538" data-sec="4" data-start="502" id="p16"><button aria-label="從 08:22 開始播放" class="spk spk-p" data-end="538" data-start="502" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="502" title="跳到影片這個時間" type="button">8:22</button><span class="en" lang="en">So I do recommend taking a multivitamin mineral. I do recommend electrolytes and sea salt. I've had people actually pass out by trying to do this too fast, because they weren't taking enough sea salt and electrolytes, and the body needed that. So you know, make sure that you don't omit this. When you actually get done with your fast, you don't want to do this huge meal. You want to go slowly. You want to refeed slowly, because it's kind of a shock to the system, eating too much, okay?</span><span class="zh">所以我建議要吃綜合維他命礦物質，也建議補充電解質和海鹽。 我遇過有人因為做得太急而昏倒， 因為他們沒有補足夠的海鹽和電解質，而身體需要這些。 所以千萬不要省略這一步。 斷食結束之後，不要馬上吃一頓大餐。要慢慢來，要慢慢復食， 因為一下子吃太多，對身體是一種衝擊。</span></p><p class="bp para" data-end="581" data-sec="4" data-start="538" id="p17"><button aria-label="從 08:58 開始播放" class="spk spk-p" data-end="581" data-start="538" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="538" title="跳到影片這個時間" type="button">8:59</button><span class="en" lang="en">So go just eat a little bit, wait a little bit, eat a little bit more, gradually ease into it. A really good thing to do when you're fasting is green tea. Naturally decaffeinated would be good. That will really help increase your antioxidant level. And another tea that's great for prolonged fasting would be Hoodia, gardenia, and that will help suppress appetite, so it just makes it even easier. There's a product called EDTA. You can find it online. This is a chelator. I like this product because it pulls out heavy metals, specifically iron and calcium, especially if you have a lot of calcium deposits and stiffness or kidney stones, and a lot of other minerals.</span><span class="zh">所以先吃一點點，等一下，再吃一點點，慢慢適應。 斷食期間很推薦喝綠茶，天然的低咖啡因綠茶會比較好。 這真的有助於提高抗氧化劑的濃度。 另一種很適合長時間斷食的茶是荷蒂亞（Hoodia）和梔子，可以抑制食欲，讓斷食更容易。 有一種產品叫 EDTA，可以在網路上找到。這是一種螯合劑。 我喜歡這個產品，因為它能把重金屬排出體外，特別是鐵和鈣， 尤其是如果你有很多鈣沉積、身體僵硬或腎結石，還有其他很多礦物質的問題。</span></p><p class="bp para" data-end="618" data-sec="4" data-start="581" id="p18"><button aria-label="從 09:41 開始播放" class="spk spk-p" data-end="618" data-start="581" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="581" title="跳到影片這個時間" type="button">9:41</button><span class="en" lang="en">But if your iron is too high, you can have a lot of problems with the body. So this is a good chelator to pull the excess free iron out of the body. So if you took this, let's say you took it twice a week, and you just took it in the morning, and then in the afternoon you took your electrolytes, that would be awesome, because this does pull out other minerals too, so we want to put the ones back in that we want. But EDTA, I recommend it to take excess calcium out of your body and excess iron out of the mitochondria, which you're going to find that's going to enhance your energy even more.</span><span class="zh">如果體內鐵太高，身體會出現很多問題。 所以這是一種很好的螯合劑，可以把多餘的游離鐵從身體裡帶走。 假設你一週吃兩次，早上吃，下午再補電解質，那就非常理想， 因為它也會把其他礦物質帶走，所以我們要把想保留的那些補回去。 我推薦 EDTA，是為了把多餘的鈣從身體排出，把多餘的鐵從粒線體排出， 你會發現這樣能進一步提升精力。</span></p><p class="bp para" data-end="655" data-sec="4" data-start="618" id="p19"><button aria-label="從 10:18 開始播放" class="spk spk-p" data-end="655" data-start="618" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="618" title="跳到影片這個時間" type="button">10:18</button><span class="en" lang="en">It's great for circulation, it's good for cardiovascular function and also mitochondrial function. So it's just an extra thing that is very beneficial to take, but you just need to take it like twice a week. You don't have to take it on a regular basis, just because you could pull out too many minerals. So there you have it: the eight benefits of prolonged fasting in a nutshell. Thanks for watching. Hey guys, I want to introduce you to my new Dr. Berg app. It's right here. I'm really excited about it. You need to download it. It's free, has a lot of great data, it has all my videos, it's updated on a regular basis.</span><span class="zh">它對血液循環很好，對心血管功能和粒線體功能也都有幫助。 所以這只是額外很有益的東西，但一週大概只需要吃兩次。 不必天天規律吃，因為可能會排出太多礦物質。 以上就是長時間斷食的八大好處，簡單總結。感謝收看。 各位，我想介紹我新的 Dr. Berg App，就在這裡。我真的很興奮。 你應該下載它，它是免費的，有很多很好的資料，包含我所有的影片，而且會定期更新。</span></p><p class="bp para" data-sec="4" data-start="655" id="p20"><button aria-label="從 10:55 開始播放" class="spk spk-p" data-start="655" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="655" title="跳到影片這個時間" type="button">10:56</button><span class="en" lang="en">I also have the audio version of the videos, audio episodes. I also have a mini course that you can take. I also have a button for new content, so you can really know of all the recent content that I'm putting out. And I also have something called PDF resources, which gives you additional cool little one-page PDF documents on all sorts of health things. So download it, check it out, and tell me what you think about it, and don't forget to give me a review. It's Dr. Berg's app.</span><span class="zh">我也有影片的音訊版本、音訊節目，還有你可以上的迷你課程。 還有一個「新內容」按鈕，讓你能掌握我最新推出的所有內容。 還有一個叫做 PDF 資源的功能，提供各種健康主題、精簡的單頁 PDF 文件。 所以下載來看看，告訴我你的想法，也別忘了給我一個評價。 這就是 Dr. Berg App。</span></p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 5 筆：已核實 5 筆（本次以 PubMed 或出版者頁面逐筆確認），未能確認 0 筆。本集核實 NEJM 斷食綜述、72 小時幹細胞再生研究、尿酸抗氧化經典論文與化療差異化抗壓研究；涉及腫瘤代謝簡化說法與口服 EDTA／荷蒂亞茶之安全性提醒已於下方標註。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・已核實・原影片</div><div class="fen">Dr. Eric Berg DC — "Amazing Benefits of Prolonged Fasting - Dr. Berg" (YouTube 原影片)</div><div>Dr. Berg 原影片。本整理稿的中文內容取自本頻道的中文配音稿，英文內容取自原片英文字幕；兩者逐句對齊，時間碼與「中文配音＋無字幕版」（https://youtu.be/jIBZr0YRABI）一致。</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=EX_kg6Nimbc" rel="noopener" target="_blank">https://www.youtube.com/watch?v=EX_kg6Nimbc</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/jIBZr0YRABI" rel="noopener" target="_blank">https://youtu.be/jIBZr0YRABI</a></div></div>
+<div class="ref" id="r-decabo2019"><div class="rst ok"><span class="fnl">註 1</span>・已核實・權威醫學綜述</div><div class="fen">de Cabo R, Mattson MP. Effects of Intermittent Fasting on Health, Aging, and Disease. N Engl J Med. 2019;381(26):2541–2551.</div><div>發表於《新英格蘭醫學雜誌》的綜述，系統整理斷食與代謝切換（轉為燃燒酮體）對細胞自噬、粒線體新生、海馬迴神經可塑性與抗發炎的證據。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/31881139/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31881139/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1056/NEJMra1905136" rel="noopener" target="_blank">https://doi.org/10.1056/NEJMra1905136</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<div class="ref" id="r-cheng2014"><div class="rst ok"><span class="fnl">註 2</span>・已核實・幹細胞機轉研究</div><div class="fen">Cheng CW et al. Prolonged fasting reduces IGF-1/PKA to promote hematopoietic-stem-cell-based regeneration and reverse immunosuppression. Cell Stem Cell. 2014;14(6):810–823.</div><div>研究顯示 48–72 小時以上的長時間斷食週期可降低 IGF-1／PKA 訊號，促進造血幹細胞自我更新與免疫系統再生（主要以小鼠模型與早期化療患者先導數據為主）。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/24905167/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/24905167/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1016/j.stem.2014.04.014" rel="noopener" target="_blank">https://doi.org/10.1016/j.stem.2014.04.014</a></div><div class="rback"><a class="rb" href="#fnc2">↩ 回 註2</a></div></div>
+<div class="ref" id="r-ames1981"><div class="rst ok"><span class="fnl">註 3</span>・已核實・生化學論文</div><div class="fen">Ames BN et al. Uric acid provides an antioxidant defense in humans against oxidant- and radical-caused aging and cancer: a hypothesis. Proc Natl Acad Sci U S A. 1981;78(11):6858–6862.</div><div>經典生化假說論文，指出尿酸在人體血漿中具有強力的清除自由基與抗氧化防禦能力。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/6947260/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/6947260/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1073/pnas.78.11.6858" rel="noopener" target="_blank">https://doi.org/10.1073/pnas.78.11.6858</a></div><div class="rback"><a class="rb" href="#fnc3">↩ 回 註3</a></div></div>
+<div class="ref" id="r-raffaghello2008"><div class="rst ok"><span class="fnl">註 4</span>・已核實・細胞與動物研究</div><div class="fen">Raffaghello L et al. Starvation-dependent differential stress resistance protects normal but not cancer cells against high-dose chemotherapy. Proc Natl Acad Sci U S A. 2008;105(24):8215–8220.</div><div>提出「差異化抗壓保護（DSR）」概念：短期斷食可讓正常細胞進入修復防禦模式以耐受高劑量化療壓力，而癌細胞則無法啟動同樣保護。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/18378900/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/18378900/</a></div><div class="rl">DOI：<a href="https://doi.org/10.1073/pnas.0708100105" rel="noopener" target="_blank">https://doi.org/10.1073/pnas.0708100105</a></div><div class="rback"><a class="rb" href="#fnc4">↩ 回 註4</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>「腫瘤與癌細胞完全無法靠酮體存活、只能靠糖」為簡化自華堡效應的模型；現代腫瘤代謝研究顯示部分癌細胞仍可利用麩醯胺酸、脂肪酸或酮體，斷食與飲食介入僅能作為輔助探討，絕不可取代正規腫瘤治療（化療期間斷食亦須經腫瘤科醫師嚴格評估）。</li><li>「每週兩次口服 EDTA 排出體內多餘鈣與粒線體游離鐵」缺乏人體臨床實證：口服 EDTA 腸道吸收率極低（約 5% 以下），並未被證實能安全清除粒線體游離鐵或血管鈣化；任何螯合療法均須由醫師評估執行。</li><li>「荷蒂亞（Hoodia）茶抑制食慾」：人體隨機對照試驗（如 Blom 2011, AJCN）顯示荷蒂亞萃取物不僅減重效果有限，且可能伴隨血壓與心率上升等不良反應，使用宜審慎。</li></ul>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">代謝與斷食精選 1｜Dr. Berg：連續 3 天不吃會怎樣？72 小時斷食的好處</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s9e1.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1leUcon1XpdgVziFcdnuwoYmEgHdtrRnw/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1leUcon1XpdgVziFcdnuwoYmEgHdtrRnw/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1j60tyWlbMpN_Fid3Qa6Lyr4J4AVxEMQW/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1j60tyWlbMpN_Fid3Qa6Lyr4J4AVxEMQW/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">代謝與斷食精選 2｜Dr. Berg：長時間斷食的驚人好處</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s9e2.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1KpdwjDHK8fC5uNG0RCJW5DPW_SMjlL-0/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1KpdwjDHK8fC5uNG0RCJW5DPW_SMjlL-0/view?usp=sharing</span></a>（目前）<br/><a href="https://drive.google.com/file/d/1hjDhDCz4lj4jHswHmsM4c4HeUdgCzlXr/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1hjDhDCz4lj4jHswHmsM4c4HeUdgCzlXr/view?usp=sharing</span></a></span></p></div>
+</section>
+<p class="back-end"><a href="catalog.html">← Dr. Berg 總覽</a></p>
+</main>
+<script>window.EP={"vid": "jIBZr0YRABI", "chapters": [{"sec": 1, "id": "ch0", "start": 0, "title": "長時間斷食的定義與好處 1–3：腦細胞再生、粒線體與自噬", "end": 124}, {"sec": 2, "id": "ch1", "start": 124, "title": "好處 4–6：幹細胞儲備、深層抗發炎與抑制腫瘤環境", "end": 279}, {"sec": 3, "id": "ch2", "start": 279, "title": "好處 7–8：體內抗氧化網絡、尿酸與細胞抗壓韌性", "end": 394}, {"sec": 4, "id": "ch3", "start": 394, "title": "如何安全執行長時間斷食：循序漸進、禁忌族群、電解質與復食", "end": null}], "paras": [{"id": "p1", "start": 0, "end": 36, "sec": 1}, {"id": "p2", "start": 36, "end": 69, "sec": 1}, {"id": "p3", "start": 69, "end": 103, "sec": 1}, {"id": "p4", "start": 103, "end": 124, "sec": 1}, {"id": "p5", "start": 124, "end": 158, "sec": 2}, {"id": "p6", "start": 158, "end": 195, "sec": 2}, {"id": "p7", "start": 195, "end": 228, "sec": 2}, {"id": "p8", "start": 228, "end": 266, "sec": 2}, {"id": "p9", "start": 266, "end": 279, "sec": 2}, {"id": "p10", "start": 279, "end": 316, "sec": 3}, {"id": "p11", "start": 316, "end": 351, "sec": 3}, {"id": "p12", "start": 351, "end": 394, "sec": 3}, {"id": "p13", "start": 394, "end": 432, "sec": 4}, {"id": "p14", "start": 432, "end": 469, "sec": 4}, {"id": "p15", "start": 469, "end": 502, "sec": 4}, {"id": "p16", "start": 502, "end": 538, "sec": 4}, {"id": "p17", "start": 538, "end": 581, "sec": 4}, {"id": "p18", "start": 581, "end": 618, "sec": 4}, {"id": "p19", "start": 618, "end": 655, "sec": 4}, {"id": "p20", "start": 655, "end": null, "sec": 4}], "duration": 684, "next": null, "series": 9, "label": "精選 2"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播放到影片結束, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  
+  function jumpToCurrent(){
+    var t = (ready && player && typeof player.getCurrentTime === 'function') ? player.getCurrentTime() : 0;
+    var p = paraOf(t) || (D.paras && D.paras[0]);
+    if (!p) return;
+    highlight(t);
+    var el = document.getElementById(p.id);
+    if (el){
+      scrollToEl(el);
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      setTimeout(function(){ el.classList.remove('jump-flash'); }, 1800);
+    }
+  }
+  var jc = $('#jumpCur'); if (jc) jc.onclick = jumpToCurrent;
+  var nw = $('#now'); if (nw){ nw.style.cursor = 'pointer'; nw.title = '點此跳到目前播放的段落'; nw.onclick = jumpToCurrent; }
+
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>
