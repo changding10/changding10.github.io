@@ -1,0 +1,766 @@
+/* Shared 整理稿互動播放器引擎 (hw-upgrade.js)
+ * Features:
+ * 1. Step-by-step static auto-follow (aligns Chinese first line below sticky player; pauses on manual scroll; resumes on jump)
+ * 2. Bilingual 「只看中文／英中對照」 toggle (localStorage persisted)
+ * 3. Same-page series continuous playback (▶ 系列連續播放 via series_manifest.json + history.pushState + player.loadVideoById)
+ * 4. In-player version switcher (中配無字/CC｜中配中字｜中配雙語｜英文原聲; preserves timestamp + play state + localStorage)
+ */
+(function () {
+  var D = window.EP;
+  if (!D) return;
+
+  var VER_ORDER = [
+    { key: 'nosub', label: '中配無字/CC' },
+    { key: 'zh',    label: '中配中字' },
+    { key: 'bi',    label: '中配雙語' },
+    { key: 'en',    label: '英文原聲' }
+  ];
+
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var isPlaying = false;
+  var autoFollow = true;
+  var autoFollowPaused = false;
+  var programmaticScrollUntil = 0;
+  var zhOnly = false;
+  var seriesCont = false;
+  var activeVerKey = null;
+  var manifest = null;
+  var switchingEpisode = false;
+
+  var shell = document.querySelector('.player-shell');
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function ls(k, v) {
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, String(v));
+    } catch (e) { return null; }
+  }
+  function fmt(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return (h ? h + ':' + ('0' + m).slice(-2) : ('0' + m).slice(-2)) + ':' + ('0' + s).slice(-2);
+  }
+  function currentSlug() {
+    if (D && D.slug) return D.slug;
+    var p = location.pathname.split('/').pop() || '';
+    return p.replace(/\.html$/i, '');
+  }
+
+  // Sticky height -> CSS variable --stick
+  function setStick() {
+    if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', setStick);
+
+  // Font size (hw_fs)
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  if (isNaN(fs)) fs = 18;
+  function applyFs() {
+    document.documentElement.style.setProperty('--fs', fs + 'px');
+    setStick();
+  }
+  function bindFsButtons() {
+    var minus = $('#fsMinus'), plus = $('#fsPlus');
+    if (minus) minus.onclick = function () { fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+    if (plus) plus.onclick = function () { fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+  }
+  applyFs();
+  bindFsButtons();
+
+  // Mini / large screen toggle (hw_size)
+  function applySize(sz) {
+    if (!shell) return;
+    shell.classList.toggle('mini', sz === 'mini');
+    var st = $('#sizeToggle');
+    if (st) st.textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面';
+    ls('hw_size', sz);
+    setTimeout(setStick, 40);
+  }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  var sizeBtn = $('#sizeToggle');
+  if (sizeBtn) {
+    sizeBtn.onclick = function () {
+      applySize(shell.classList.contains('mini') ? 'large' : 'mini');
+    };
+  }
+
+  // LINE/FB browser tip (hw_tip)
+  var tip = $('#tip');
+  if (tip && ls('hw_tip') === '0') tip.style.display = 'none';
+  var tipClose = $('#tipClose');
+  if (tipClose && tip) {
+    tipClose.onclick = function () { tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+  }
+
+  // Play mode (hw_mode)
+  mode = ls('hw_mode') || 'cont';
+  function applyMode() {
+    $all('.seg [data-mode]').forEach(function (b) {
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function (b) {
+    b.onclick = function () {
+      mode = b.getAttribute('data-mode');
+      ls('hw_mode', mode);
+      applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn);
+      else if (mode === 'cont') stopAt = null;
+      updateNow();
+    };
+  });
+
+  // Ensure jump-to-current button exists on ALL episode pages
+  var controls = $('.controls');
+  var jumpBtn = $('#jumpNow') || $('#jumpCur');
+  if (!jumpBtn && controls) {
+    jumpBtn = document.createElement('button');
+    jumpBtn.type = 'button';
+    jumpBtn.id = 'jumpNow';
+    jumpBtn.className = 'jumpbtn';
+    jumpBtn.title = '捲動到影片目前播放的段落並恢復自動跟讀';
+    jumpBtn.textContent = '📍 跳到目前段落';
+    var stBtn = $('#sizeToggle');
+    if (stBtn && stBtn.parentNode === controls) controls.insertBefore(jumpBtn, stBtn);
+    else controls.appendChild(jumpBtn);
+  }
+
+  // Feature 1A: Step-by-step static auto-follow button
+  autoFollow = ls('hw_autofollow') !== '0';
+  var autoFollowBtn = null;
+  if (controls) {
+    autoFollowBtn = document.createElement('button');
+    autoFollowBtn.type = 'button';
+    autoFollowBtn.id = 'autoFollowBtn';
+    autoFollowBtn.className = 'hw-btn';
+    autoFollowBtn.title = '隨影片播放逐段捲動對齊目前中文段落（手動捲動會自動暫停）';
+    controls.appendChild(autoFollowBtn);
+  }
+  function renderAutoFollowBtn() {
+    if (!autoFollowBtn) return;
+    if (!autoFollow) {
+      autoFollowBtn.textContent = '📜 跟讀：關';
+      autoFollowBtn.classList.remove('on', 'paused');
+      autoFollowBtn.setAttribute('aria-pressed', 'false');
+    } else if (autoFollowPaused) {
+      autoFollowBtn.textContent = '📜 跟讀：已暫停';
+      autoFollowBtn.classList.remove('on');
+      autoFollowBtn.classList.add('paused');
+      autoFollowBtn.setAttribute('aria-pressed', 'false');
+    } else {
+      autoFollowBtn.textContent = '📜 跟讀：開';
+      autoFollowBtn.classList.remove('paused');
+      autoFollowBtn.classList.add('on');
+      autoFollowBtn.setAttribute('aria-pressed', 'true');
+    }
+  }
+  renderAutoFollowBtn();
+  if (autoFollowBtn) {
+    autoFollowBtn.onclick = function () {
+      if (autoFollow && autoFollowPaused) {
+        autoFollowPaused = false;
+        renderAutoFollowBtn();
+        jumpToCurrent(false);
+      } else {
+        autoFollow = !autoFollow;
+        autoFollowPaused = false;
+        ls('hw_autofollow', autoFollow ? '1' : '0');
+        renderAutoFollowBtn();
+        if (autoFollow) jumpToCurrent(false);
+      }
+    };
+  }
+
+  // Pause auto-follow immediately when user manually scrolls
+  function onManualScrollIntent() {
+    if (!autoFollow || autoFollowPaused) return;
+    if (Date.now() <= programmaticScrollUntil) return;
+    autoFollowPaused = true;
+    renderAutoFollowBtn();
+  }
+  window.addEventListener('wheel', onManualScrollIntent, { passive: true });
+  window.addEventListener('touchmove', onManualScrollIntent, { passive: true });
+  window.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || ev.key === 'PageDown' || ev.key === 'PageUp' || ev.key === ' ') {
+      onManualScrollIntent();
+    }
+  });
+
+  // Feature 1B: Bilingual 「只看中文／英中對照」 toggle
+  zhOnly = ls('hw_zh_only') === '1';
+  var langBtn = null;
+  function ensureLangToggle() {
+    var hasEn = !!document.querySelector('.para .en');
+    if (hasEn) {
+      if (!langBtn && controls) {
+        langBtn = document.createElement('button');
+        langBtn.type = 'button';
+        langBtn.id = 'langToggle';
+        langBtn.className = 'hw-btn';
+        langBtn.title = '切換只顯示中文逐字稿或英中對照';
+        langBtn.onclick = function () {
+          zhOnly = !zhOnly;
+          ls('hw_zh_only', zhOnly ? '1' : '0');
+          applyLangToggle();
+        };
+        controls.appendChild(langBtn);
+      }
+      if (langBtn) langBtn.hidden = false;
+      applyLangToggle();
+    } else {
+      if (langBtn) langBtn.hidden = true;
+      document.body.classList.remove('zh-only');
+    }
+  }
+  function applyLangToggle() {
+    document.body.classList.toggle('zh-only', zhOnly);
+    if (langBtn) {
+      langBtn.textContent = zhOnly ? '🔤 英中對照' : '🈶 只看中文';
+      langBtn.classList.toggle('on', zhOnly);
+      langBtn.setAttribute('aria-pressed', zhOnly ? 'true' : 'false');
+    }
+    setTimeout(setStick, 30);
+  }
+  ensureLangToggle();
+
+  // Feature 2: Same-page series continuous playback (▶ 系列連續播放)
+  seriesCont = ls('hw_series_cont') === '1';
+  var seriesBtn = null;
+  if (controls) {
+    seriesBtn = document.createElement('button');
+    seriesBtn.type = 'button';
+    seriesBtn.id = 'seriesContBtn';
+    seriesBtn.className = 'hw-btn';
+    seriesBtn.title = '播完本集後不重新載入頁面，自動無縫續播本系列下一集';
+    controls.appendChild(seriesBtn);
+  }
+  function renderSeriesBtn() {
+    if (!seriesBtn) return;
+    var hasSeries = hasMultipleInSeries();
+    seriesBtn.hidden = !hasSeries;
+    seriesBtn.textContent = seriesCont ? '▶ 系列連續播放：開' : '▶ 系列連續播放';
+    seriesBtn.classList.toggle('on', seriesCont);
+    seriesBtn.setAttribute('aria-pressed', seriesCont ? 'true' : 'false');
+    var chk = $('#autoNext');
+    if (chk) chk.checked = seriesCont;
+  }
+  function hasMultipleInSeries() {
+    var list = getSeriesEpisodes();
+    if (list && list.length > 1) return true;
+    return !!(D && D.next);
+  }
+  function getSeriesEpisodes() {
+    if (!manifest || !manifest.series) return null;
+    var slug = currentSlug();
+    for (var i = 0; i < manifest.series.length; i++) {
+      var s = manifest.series[i];
+      if (!s.episodes) continue;
+      for (var j = 0; j < s.episodes.length; j++) {
+        if (s.episodes[j].slug === slug) return s.episodes;
+      }
+    }
+    return null;
+  }
+  function getNeighborSlug(delta) {
+    var list = getSeriesEpisodes();
+    var slug = currentSlug();
+    if (list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].slug === slug) {
+          var target = list[i + delta];
+          return target ? target.slug : null;
+        }
+      }
+    }
+    if (delta === 1 && D && D.next) return D.next.replace(/\.html$/i, '');
+    return null;
+  }
+  if (seriesBtn) {
+    seriesBtn.onclick = function () {
+      seriesCont = !seriesCont;
+      ls('hw_series_cont', seriesCont ? '1' : '0');
+      renderSeriesBtn();
+      setTimeout(setStick, 20);
+    };
+  }
+  function bindAutoNextCheckbox() {
+    var chk = $('#autoNext');
+    if (!chk) return;
+    chk.checked = seriesCont;
+    chk.onchange = function () {
+      seriesCont = !!chk.checked;
+      ls('hw_series_cont', seriesCont ? '1' : '0');
+      renderSeriesBtn();
+    };
+  }
+  bindAutoNextCheckbox();
+  renderSeriesBtn();
+
+  // Fetch ./series_manifest.json asynchronously
+  fetch('series_manifest.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (data) {
+        manifest = data;
+        renderSeriesBtn();
+        setTimeout(setStick, 20);
+      }
+    })
+    .catch(function () {});
+
+  // Feature 3: In-player version switcher (中配無字/CC｜中配中字｜中配雙語｜英文原聲)
+  var verBar = null;
+  function ensureVerBar() {
+    if (!verBar) {
+      verBar = document.createElement('div');
+      verBar.className = 'ver-bar';
+      verBar.id = 'verBar';
+      verBar.setAttribute('role', 'group');
+      verBar.setAttribute('aria-label', '切換影片版本');
+      var stage = $('.stage');
+      if (stage && stage.parentNode) {
+        stage.parentNode.insertBefore(verBar, stage.nextSibling);
+      }
+    }
+    return verBar;
+  }
+  function availableVersions(ep) {
+    var v = (ep && ep.versions) ? ep.versions : {};
+    var out = [];
+    for (var i = 0; i < VER_ORDER.length; i++) {
+      var item = VER_ORDER[i];
+      if (v[item.key]) out.push({ key: item.key, label: item.label, vid: v[item.key] });
+    }
+    return out;
+  }
+  function pickInitialVersion(ep) {
+    var list = availableVersions(ep);
+    if (!list.length) return { key: null, vid: ep.vid };
+    var saved = ls('hw_ver');
+    if (saved) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].key === saved) return list[i];
+      }
+    }
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].vid === ep.vid) return list[j];
+    }
+    return list[0];
+  }
+  function updateUtilityYoutubeLink(vid) {
+    var util = $('.utility');
+    if (!util || !vid) return;
+    var links = $all('a', util);
+    for (var i = 0; i < links.length; i++) {
+      if (/youtu\.be\/|youtube\.com\/watch/.test(links[i].href)) {
+        links[i].href = 'https://youtu.be/' + vid;
+        break;
+      }
+    }
+  }
+  function renderVerBar() {
+    var bar = ensureVerBar();
+    var list = availableVersions(D);
+    if (list.length <= 1) {
+      bar.hidden = true;
+      bar.innerHTML = '';
+      setTimeout(setStick, 20);
+      return;
+    }
+    bar.hidden = false;
+    var html = '<span class="ver-lbl">版本：</span>';
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      var on = it.key === activeVerKey;
+      html += '<button type="button" class="ver-pill' + (on ? ' on' : '') + '" data-ver="' + it.key + '" data-vid="' + it.vid + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + it.label + '</button>';
+    }
+    bar.innerHTML = html;
+    $all('.ver-pill', bar).forEach(function (btn) {
+      btn.onclick = function () {
+        var key = btn.getAttribute('data-ver');
+        var vid = btn.getAttribute('data-vid');
+        if (!vid || key === activeVerKey) return;
+        activeVerKey = key;
+        ls('hw_ver', key);
+        updateUtilityYoutubeLink(vid);
+        renderVerBar();
+        if (ready && player) {
+          var t = 0;
+          try { t = player.getCurrentTime() || 0; } catch (e) {}
+          var state = -1;
+          try { state = player.getPlayerState(); } catch (e) {}
+          var wasPlaying = (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING);
+          if (wasPlaying) player.loadVideoById({ videoId: vid, startSeconds: t });
+          else player.cueVideoById({ videoId: vid, startSeconds: t });
+        }
+      };
+    });
+    setTimeout(setStick, 20);
+  }
+
+  var initialPick = pickInitialVersion(D);
+  activeVerKey = initialPick.key;
+  updateUtilityYoutubeLink(initialPick.vid);
+  renderVerBar();
+
+  // Paragraph / chapter helpers
+  function endFor(btn) {
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function (p) { if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t) {
+    var c = null;
+    D.chapters.forEach(function (ch) { if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; });
+    return c;
+  }
+  function paraOf(t) {
+    var c = null;
+    D.paras.forEach(function (p) { if (t + 0.75 >= p.start) c = p; });
+    return c;
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    programmaticScrollUntil = Date.now() + 850;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 10;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+  function scrollToPara(pe) {
+    if (!pe) return;
+    var zhEl = pe.querySelector('.zh');
+    scrollToEl(zhEl || pe);
+  }
+
+  function highlight(t, allowFollow) {
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    var paraChanged = (pe !== curPara);
+    if (paraChanged) {
+      if (curPara) curPara.classList.remove('playing');
+      if (pe) pe.classList.add('playing');
+      curPara = pe;
+      if (allowFollow && pe && autoFollow && !autoFollowPaused && isPlaying) {
+        scrollToPara(pe);
+      }
+    }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap) {
+      if (curChap) curChap.classList.remove('playing');
+      if (ce) ce.classList.add('playing');
+      curChap = ce;
+    }
+    var ms = $('#miniChap');
+    if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+
+  function updateNow(msg) {
+    var el = $('#now');
+    if (!el) return;
+    if (msg) { el.innerHTML = msg; return; }
+    var t = (ready && player && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = '<span class="nowjump" role="button" tabindex="0" title="跳到目前段落">' +
+      (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '目前：') + fmt(t) +
+      '</span>　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play) {
+    if (!ready) { pending = { sec: sec, play: play }; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn) {
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    var ed = $('#ended');
+    if (ed) ed.classList.remove('show');
+    autoFollowPaused = false;
+    renderAutoFollowBtn();
+    doSeek(st, true);
+    highlight(st, false);
+    updateNow();
+  }
+
+  function jumpToCurrent(resumeFollow) {
+    if (resumeFollow !== false) {
+      autoFollow = true;
+      autoFollowPaused = false;
+      ls('hw_autofollow', '1');
+      renderAutoFollowBtn();
+    }
+    var t = (ready && player && typeof player.getCurrentTime === 'function') ? player.getCurrentTime() : 0;
+    var p = paraOf(t) || (D.paras && D.paras[0]);
+    if (!p) return;
+    highlight(t, false);
+    var el = document.getElementById(p.id);
+    if (el) {
+      scrollToPara(el);
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      setTimeout(function () { el.classList.remove('jump-flash'); }, 1600);
+    }
+  }
+
+  if (jumpBtn) jumpBtn.onclick = function () { jumpToCurrent(true); };
+  var nowEl = $('#now');
+  if (nowEl) {
+    nowEl.style.cursor = 'pointer';
+    nowEl.title = '點此跳到目前播放的段落並恢復自動跟讀';
+    nowEl.onclick = function () { jumpToCurrent(true); };
+  }
+
+  // Click delegation for speaker/timestamp buttons + in-page prev/next links
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (b) {
+      e.preventDefault();
+      playFrom(b);
+      return;
+    }
+    var a = e.target.closest ? e.target.closest('.controls a[href], #ended a[href]') : null;
+    if (a && ready && player && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      var href = a.getAttribute('href') || '';
+      var m = href.match(/^(s\d+e\d+)\.html$/i);
+      if (m) {
+        e.preventDefault();
+        loadEpisodeInPage(m[1], true, true);
+      }
+    }
+  });
+
+  // Same-page episode loader (preserves existing YouTube player for seamless mobile autoplay!)
+  function extractEpFromDoc(doc) {
+    var scripts = doc.querySelectorAll('script');
+    for (var i = 0; i < scripts.length; i++) {
+      var txt = scripts[i].textContent || '';
+      var m = txt.match(/window\.EP\s*=\s*(\{[\s\S]*?\})\s*;?/);
+      if (m) {
+        try { return JSON.parse(m[1]); } catch (e) {}
+      }
+    }
+    return null;
+  }
+
+  function loadEpisodeInPage(slug, autoplay, pushHistory) {
+    if (switchingEpisode) return;
+    switchingEpisode = true;
+    updateNow('正在切換至 ' + slug + ' …');
+    fetch(slug + '.html')
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function (html) {
+        var parser = new DOMParser();
+        var doc = parser.parseFromString(html, 'text/html');
+        var newEP = extractEpFromDoc(doc);
+        var newMain = doc.querySelector('main.wrap');
+        if (!newEP || !newMain) throw new Error('Missing EP/main');
+
+        var curMain = $('main.wrap');
+        if (curMain) curMain.innerHTML = newMain.innerHTML;
+
+        var newUtil = doc.querySelector('.utility');
+        var curUtil = $('.utility');
+        if (newUtil && curUtil) {
+          curUtil.innerHTML = newUtil.innerHTML;
+          bindFsButtons();
+        }
+
+        var newMt = doc.querySelector('.mini-info .mt');
+        var curMt = $('.mini-info .mt');
+        if (newMt && curMt) curMt.textContent = newMt.textContent;
+
+        var newControls = doc.querySelector('.controls');
+        if (newControls && controls) {
+          $all('a, span.dis, span[style*="opacity"]', controls).forEach(function (el) {
+            if (el.parentNode === controls) controls.removeChild(el);
+          });
+          var anchor = $('#autoFollowBtn') || null;
+          Array.prototype.slice.call(newControls.children).forEach(function (ch) {
+            if (ch.tagName === 'A' || (ch.tagName === 'SPAN' && (ch.classList.contains('dis') || (ch.getAttribute('style') || '').indexOf('opacity') !== -1))) {
+              var clone = ch.cloneNode(true);
+              if (anchor && anchor.parentNode === controls) controls.insertBefore(clone, anchor);
+              else controls.appendChild(clone);
+            }
+          });
+        }
+
+        var newEnded = doc.querySelector('#ended');
+        var curEnded = $('#ended');
+        if (newEnded && curEnded) {
+          curEnded.innerHTML = newEnded.innerHTML;
+          curEnded.classList.remove('show');
+          bindAutoNextCheckbox();
+        }
+
+        document.title = doc.title || document.title;
+        if (!newEP.slug) newEP.slug = slug;
+        D = window.EP = newEP;
+        curPara = null;
+        curChap = null;
+        stopAt = null;
+        activeBtn = null;
+        autoFollowPaused = false;
+        renderAutoFollowBtn();
+        ensureLangToggle();
+        renderSeriesBtn();
+
+        if (pushHistory) {
+          try { history.pushState({ slug: slug }, '', slug + '.html'); } catch (e) {}
+        }
+
+        var pick = pickInitialVersion(D);
+        activeVerKey = pick.key;
+        updateUtilityYoutubeLink(pick.vid);
+        renderVerBar();
+
+        programmaticScrollUntil = Date.now() + 800;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(setStick, 40);
+
+        if (ready && player) {
+          if (autoplay) player.loadVideoById({ videoId: pick.vid, startSeconds: 0 });
+          else player.cueVideoById({ videoId: pick.vid, startSeconds: 0 });
+        }
+        highlight(0, false);
+        updateNow();
+        switchingEpisode = false;
+      })
+      .catch(function () {
+        switchingEpisode = false;
+        location.href = slug + '.html';
+      });
+  }
+
+  window.addEventListener('popstate', function (ev) {
+    var slug = (ev.state && ev.state.slug) || currentSlug();
+    if (slug && ready && player) {
+      loadEpisodeInPage(slug, false, false);
+    }
+  });
+
+  // Poll timer
+  var timer = null;
+  var inTick = false;
+  function tick() {
+    if (!ready || inTick) return;
+    inTick = true;
+    try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody() {
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t, true);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15) {
+      var at = stopAt;
+      stopAt = null;
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll() { if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll() { if (timer) { clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  function onEnded() {
+    var box = $('#ended');
+    if (box) box.classList.add('show');
+    var nextSlug = getNeighborSlug(1);
+    if (seriesCont && nextSlug) {
+      loadEpisodeInPage(nextSlug, true, true);
+    }
+  }
+
+  // YouTube IFrame API bootstrap
+  window.onYouTubeIframeAPIReady = function () {
+    var startVid = initialPick.vid || D.vid;
+    player = new YT.Player('player', {
+      videoId: startVid,
+      width: '100%',
+      height: '100%',
+      playerVars: {
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1,
+        origin: (location.origin && location.origin !== 'null') ? location.origin : undefined
+      },
+      events: {
+        onReady: function () {
+          ready = true;
+          setStick();
+          handleParams();
+          if (pending) { doSeek(pending.sec, pending.play); pending = null; }
+          updateNow();
+        },
+        onStateChange: function (ev) {
+          isPlaying = (ev.data === YT.PlayerState.PLAYING);
+          if (isPlaying) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function (ev) {
+          updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 影片」觀看。');
+        }
+      }
+    });
+  };
+
+  if (window.YT && window.YT.Player) {
+    window.onYouTubeIframeAPIReady();
+  } else {
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+  setTimeout(function () {
+    if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。');
+  }, 8000);
+
+  // Query param deep-linking (?sec=N, ?t=SS)
+  var paramsHandled = false;
+  function handleParams() {
+    if (paramsHandled) return;
+    paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== '') {
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function (c) { return c.sec === n; })[0];
+      if (ch) {
+        var el = document.getElementById(ch.id);
+        setTimeout(function () { scrollToEl(el); }, 60);
+        highlight(ch.start, false);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn;
+        stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== '') {
+      var ts = parseFloat(t) || 0;
+      highlight(ts, false);
+      var p = paraOf(ts);
+      setTimeout(function () { scrollToPara(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+
+  window.addEventListener('load', setStick);
+  setStick();
+})();

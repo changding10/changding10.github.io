@@ -1,0 +1,130 @@
+/* Shared 整理稿互動與版面升級樣式 (hw-upgrade.css) */
+
+/* 1. 總覽頁版面微調：標題與連結列間距 9px、emoji+標籤不斷行、斜線緊湊 */
+.epgrp { margin: 0 0 1.65em !important; }
+.epgrp .et { margin: 0 0 9px !important; line-height: 1.75; }
+.epgrp .pl { margin-top: 0; }
+.nw { white-space: nowrap; display: inline; }
+.sl { margin: 0 .12em; }
+
+/* 2. 單集頂部 utility 列：整理稿 PDF 手機版／電腦版緊湊同列不散開 */
+.utility { gap: 3px 8px !important; }
+.utility .pdfsw,
+.utility .pdf-links { white-space: nowrap; font-size: 13.5px; display: inline-flex; align-items: center; gap: 0; }
+.utility .pdfsw a,
+.utility .pdf-links a { white-space: nowrap; }
+.utility .sl { margin: 0 .1em; }
+
+/* 3. 播放器內版本切換列（中配無字/CC｜中配中字｜中配雙語｜英文原聲） */
+.ver-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.ver-bar[hidden] { display: none !important; }
+.ver-lbl {
+  font-size: 12.5px;
+  color: #5c5346;
+  margin-right: 2px;
+  white-space: nowrap;
+}
+.ver-pill {
+  border: 1px solid #cfc2a6;
+  background: #fffaf0;
+  color: var(--navy, #1b365d);
+  border-radius: 14px;
+  padding: 2px 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.ver-pill:hover { background: #f2e7cf; }
+.ver-pill.on {
+  background: var(--navy, #1b365d);
+  color: #fff;
+  border-color: var(--navy, #1b365d);
+  font-weight: 600;
+}
+
+/* 4. 控制列新增按鈕（自動跟讀、只看中文、系列連續播放） */
+.controls { gap: 4px 4px !important; }
+.controls button.hw-btn.on {
+  background: var(--navy, #1b365d);
+  color: #fff;
+  border-color: var(--navy, #1b365d);
+}
+.controls button.hw-btn.paused {
+  background: #fff3d6;
+  color: #7a4b00;
+  border-color: #d4a64a;
+}
+
+/* 5. 只看中文模式（英中對照頁切換） */
+body.zh-only .para .en { display: none !important; }
+body.zh-only .para .tsbtn { margin-right: 4px; }
+
+/* 6. 跳轉段落高亮動畫 */
+@keyframes hwJumpFlash {
+  0% { background: #ffe28a; box-shadow: 0 0 0 5px #ffe28a; }
+  100% { background: #fff3c4; box-shadow: 0 0 0 4px #fff3c4; }
+}
+.para.jump-flash { animation: hwJumpFlash 1.5s ease-out; }
+
+/* 7. 手機版（~375px）緊湊防橫向溢出 */
+@media (max-width: 480px) {
+  .player-inner { padding: 5px 8px 5px; }
+  .utility { font-size: 13px; gap: 2px 7px !important; }
+  .utility a, .utility button { font-size: 13px; }
+  .utility .pdfsw, .utility .pdf-links { font-size: 13px; }
+  .ver-pill { padding: 2px 7px; font-size: 12px; }
+  .controls button, .controls a, .seg button, .controls .dis {
+    padding: 2px 7px;
+    font-size: 12.5px;
+  }
+}
+
+/* 8. 參考資料總整理獨立頁連結、講者簡介卡與共用 [註N] */
+.refs-pl { margin-top: 2px; }
+.refs-standalone {
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: 500;
+  color: var(--navy, #1b365d);
+  background: #fff8e7;
+  border: 1px solid #cfc2a6;
+  border-radius: 14px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.refs-standalone:hover { background: #f2e7cf; text-decoration: none; }
+.speaker-box {
+  background: #fffdf8;
+  border: 1px solid #dcd1b8;
+  border-left: 4px solid var(--navy, #1b365d);
+  border-radius: 8px;
+  padding: 10px 13px;
+  margin: 0 0 14px;
+}
+.speaker-box .sp-title { font-weight: 700; color: var(--navy, #1b365d); font-size: 0.95em; margin: 0 0 4px; }
+.speaker-box .sp-desc { font-size: 0.89em; color: #3a3630; margin: 0 0 5px; line-height: 1.65; }
+.speaker-box .sp-links { font-size: 0.83em; color: #555; line-height: 1.6; word-break: break-word; }
+.speaker-box .sp-links a { margin-right: 10px; }
+a.fn-jump {
+  font-size: 0.76em;
+  vertical-align: super;
+  color: var(--link, #1f5ea8);
+  text-decoration: none;
+  margin: 0 1px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+a.fn-jump:hover { text-decoration: underline; }
