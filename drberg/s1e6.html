@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 02健康飲食｜第六期・健康生酮入門 6｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="index.html#s1">⬆ 回總覽</a>
+   <a href="https://drive.google.com/file/d/1gKMdhLrrLBvuRM8U6xGdpVE_LrInYw6L/view?usp=sharing" target="_blank" rel="noopener">📄 回到 PDF</a><span style="font-size:13px">（<a href="https://drive.google.com/file/d/1IyoF3_UDdzztcJOW_nSdJ5bgeRrP0ulb/view?usp=sharing" target="_blank" rel="noopener">💻 電腦版</a>）</span>
+   <a href="https://youtu.be/Khw3PjXPoQo" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器開啟」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">02健康飲食｜第六期・健康生酮入門 6</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s1e5.html">⏮ 上一期</a><a href="s1e7.html">下一期 ⏭</a>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="s1e7.html">前往下一期（第七期）▶</a>　<label><input type="checkbox" id="autoNext"> 之後播完自動前往下一期</label></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　Dr. Berg 02健康飲食・健康生酮入門＋新手指南｜第六期・健康生酮入門 6</p>
+
+<section class="cover">
+<div class="switch3"><span>整理稿：</span><span class="cur">🌐 網頁版（同步朗讀）（目前）</span><span>｜PDF 📱 </span><a href="https://drive.google.com/file/d/1gKMdhLrrLBvuRM8U6xGdpVE_LrInYw6L/view?usp=sharing" rel="noopener" target="_blank">手機版</a><span> ／ 💻 </span><a href="https://drive.google.com/file/d/1IyoF3_UDdzztcJOW_nSdJ5bgeRrP0ulb/view?usp=sharing" rel="noopener" target="_blank">電腦版</a></div>
+<div class="series">Dr. Berg 中文配音｜02健康飲食・健康生酮入門＋新手指南（13 期）<span style="white-space:nowrap">｜第六期・健康生酮入門 6</span></div>
+<h1>Dr. Berg：讓胰島素飆高的十三件事</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/Khw3PjXPoQo" rel="noopener" target="_blank">https://youtu.be/Khw3PjXPoQo</a>（約 5 分鐘）<br/>
+原影片：<a href="https://www.youtube.com/watch?v=V28XNHWHxcc" rel="noopener" target="_blank">https://www.youtube.com/watch?v=V28XNHWHxcc</a>（2018-01-15 上傳，頻道：Dr. Eric Berg DC）<br/>
+播放清單（常鼎頻道）：02健康飲食　<a href="https://www.youtube.com/playlist?list=PLNIsWZYY3xpk" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLNIsWZYY3xpk</a><br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLHTh9eDRarAA" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLHTh9eDRarAA</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 Dr. Eric Berg DC 原影片；中文配音與翻譯由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；糖尿病患者、正在用藥（尤其是降血糖藥或胰島素）、懷孕或哺乳者，在改變飲食或開始斷食前，請先跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬆ 回目錄</a></span></h2><div class="summary"><p>這一期是 02健康飲食「健康生酮入門＋新手指南」的第六期。Dr. Berg 說，很多健康問題背後都是胰島素，只要搞懂會讓胰島素升高的觸發因素並避開，就能變得很健康。他也提醒：身體需要正常的胰島素，但不需要過量的胰島素。</p><p>他說明胰島素阻抗：胰島素過高時，接收胰島素的受體會變得阻抗、被堵住，身體再叫胰臟分泌更多胰島素，結果變成胰島素太多卻沒有效。接著他逐一列出十三個觸發因素：糖、精製穀物、進食頻率、瘦蛋白質、蛋白質過量、大豆油等植物油、反式脂肪、皮質醇與類固醇藥物、利尿劑、他汀類降膽固醇藥、味精，以及礦物質缺乏和維生素缺乏。</p><p>礦物質部分談到鉀、鎂、鈉、鋅、鉻與鈣；維生素部分談到 B1、維生素 D 與維生素 A。最後他介紹自己的新版書籍。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬆ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>胰島素阻抗：胰島素太多，卻沒有效：</b>胰島素過高會讓受體變得阻抗、被堵住，身體再叫胰臟分泌更多胰島素，形成惡性循環。身體需要正常的胰島素，但不需要過量。</li><li id="kpi1"><b>飲食類觸發因素：糖、精製穀物、進食頻率：</b>所有的糖都算，包括蜂蜜。精製穀物如麵包、義大利麵、麥片。每吃一次就觸發一次胰島素，所以他建議間歇性斷食。</li><li id="kpi2"><b>蛋白質：瘦蛋白質與蛋白質過量：</b>瘦的蛋白質比帶脂肪的蛋白質更能觸發胰島素。他建議每餐蛋白質食物三到六盎司；體型大或做間歇性斷食的人可以多一點。</li><li id="kpi3"><b>油脂與藥物：大豆油、反式脂肪、皮質醇、利尿劑、他汀類藥物：</b>大豆油等植物油與氫化油會造成胰島素阻抗。類固醇藥物、利尿劑和他汀類降膽固醇藥也會提高胰島素。正在用藥者不要自行停藥，請先跟醫師討論。</li><li id="kpi4"><b>味精，以及礦物質與維生素缺乏：</b>味精可能讓人吃完很快又餓。鉀、鎂、鈉、鋅、鉻不足，鈣過高，以及 B1、維生素 D、維生素 A 不足，都可能讓人容易有胰島素阻抗。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：胰島素阻抗：胰島素太多，卻沒有效</a><ul><li id="toc-sec-1"><a href="#ch0"><span class="tt">00:00</span>　開場：十三個讓胰島素升高的觸發因素，以及什麼是胰島素阻抗</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：飲食類觸發因素：糖、精製穀物、進食頻率</a><ul><li id="toc-sec-2"><a href="#ch1"><span class="tt">00:47</span>　第一、二項：各種糖，以及麵包、義大利麵等精製穀物</a></li><li id="toc-sec-3"><a href="#ch2"><span class="tt">01:07</span>　第三項：進食頻率——吃的次數越多，胰島素被觸發越多次</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：蛋白質：瘦蛋白質與蛋白質過量</a><ul><li id="toc-sec-4"><a href="#ch3"><span class="tt">01:17</span>　第四、五項：瘦蛋白質比帶脂肪的蛋白質更能觸發胰島素；蛋白質過量</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH3">重點 4：油脂與藥物：大豆油、反式脂肪、皮質醇、利尿劑、他汀類藥物</a><ul><li id="toc-sec-5"><a href="#ch4"><span class="tt">01:56</span>　第六、七項：大豆油等植物油，以及反式脂肪（氫化油）</a></li><li id="toc-sec-6"><a href="#ch5"><span class="tt">02:26</span>　第八到十項：皮質醇與類固醇藥物、利尿劑、他汀類降膽固醇藥</a></li><li id="toc-sec-7"><a href="#ch6"><span class="tt">03:05</span>　第十一項：味精（MSG）</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH4">重點 5：味精，以及礦物質與維生素缺乏</a><ul><li id="toc-sec-8"><a href="#ch7"><span class="tt">03:36</span>　第十二、十三項：礦物質與維生素缺乏（鉀、鎂、鈉、鋅、鉻、鈣、B1、D、A）</a></li><li id="toc-sec-9"><a href="#ch8"><span class="tt">04:48</span>　片尾：新版書籍介紹</a></li></ul></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿（英中對照）</h2>
+<p class="note">依原片英文字幕與本頻道中文配音稿整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段右側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<h2 class="kph" id="kpH0">重點 1：胰島素阻抗：胰島素太多，卻沒有效</h2><h3 class="chap" data-sec="1" data-start="1" id="ch0">開場：十三個讓胰島素升高的觸發因素，以及什麼是胰島素阻抗<button aria-label="從 00:01 開始播放" class="spk spk-ch" data-end="47" data-sec="1" data-start="1" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="47" data-sec="1" data-start="1" id="p1"><button aria-label="從 00:01 開始播放" class="spk spk-p" data-end="47" data-start="1" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">00:00</button><span class="en" lang="en">Hi guys, I'm back. In this video we're gonna talk about the 13 insulin triggers, okay? Now, as you may or may not know, insulin is behind so many health problems, and if you could just understand all the triggers and avoid these things, you can be very healthy. So what I did is, out of this book, I summarized all of the triggers to increasing insulin, and just realize that we need normal insulin, but we don't need excessive amounts of insulin. So when you have high levels of insulin, it causes the receptor that it's supposed to be received in to downgrade and become resistive and blocked. So that's called insulin resistance, and then it sends a signal back to the pancreas, increasing your insulin. So you have a situation: we have too much insulin, yet it's ineffective, it's not working, okay?</span><span class="zh">大家好，我又來了。這支影片我們要講讓胰島素升高的十三個觸發因素，好嗎？ 好，你可能知道也可能不知道，很多健康問題背後都是胰島素， 只要你能搞懂所有觸發因素、避開這些東西，就可以非常健康。 所以我做的就是：從這本書裡，把所有會讓胰島素升高的觸發因素整理出來， 要知道我們需要正常的胰島素，但不需要過量的胰島素。 所以當胰島素過高時，會讓本來該接收它的受體 減少、變得阻抗、被堵住。這就叫胰島素阻抗， 然後它會傳訊號回胰臟，讓胰島素再增加。 於是就變成：胰島素太多，卻沒有效、不起作用，好嗎？</span></p><h2 class="kph" id="kpH1">重點 2：飲食類觸發因素：糖、精製穀物、進食頻率</h2><h3 class="chap" data-sec="2" data-start="47" id="ch1">第一、二項：各種糖，以及麵包、義大利麵等精製穀物<button aria-label="從 00:47 開始播放" class="spk spk-ch" data-end="67" data-sec="2" data-start="47" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="67" data-sec="2" data-start="47" id="p2"><button aria-label="從 00:47 開始播放" class="spk spk-p" data-end="67" data-start="47" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="47" title="跳到影片這個時間" type="button">00:47</button><span class="en" lang="en">So let's start with number one: sugar. And I'm talking about all the sugars, okay? Like dextrose, high-fructose corn syrup, table sugar, brown sugar, raw sugar, honey — all the sugars. Number two: refined grains, in the form of breads, pasta, cereal, crackers, biscuits, things like that.</span><span class="zh">那我們從第一個開始：糖。我講的是所有的糖，好嗎？ 例如右旋糖、高果糖玉米糖漿、蔗糖、紅糖、原糖、蜂蜜——所有的糖。 第二：精製穀物，像麵包、義大利麵、麥片、蘇打餅、餅乾，這類東西。</span></p><h3 class="chap" data-sec="3" data-start="67" id="ch2">第三項：進食頻率——吃的次數越多，胰島素被觸發越多次<button aria-label="從 01:07 開始播放" class="spk spk-ch" data-end="77" data-sec="3" data-start="67" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="77" data-sec="3" data-start="67" id="p3"><button aria-label="從 01:07 開始播放" class="spk spk-p" data-end="77" data-start="67" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="67" title="跳到影片這個時間" type="button">01:07</button><span class="en" lang="en">Number three: frequency of eating. Every time you eat, you trigger insulin, so the more times you eat, the worse it is. That's why we do intermittent fasting.</span><span class="zh">第三：進食頻率。你每吃一次，就會觸發胰島素， 所以吃的次數越多越糟。這就是為什麼我們要做間歇性斷食。</span></p><h2 class="kph" id="kpH2">重點 3：蛋白質：瘦蛋白質與蛋白質過量</h2><h3 class="chap" data-sec="4" data-start="77" id="ch3">第四、五項：瘦蛋白質比帶脂肪的蛋白質更能觸發胰島素；蛋白質過量<button aria-label="從 01:17 開始播放" class="spk spk-ch" data-end="116" data-sec="4" data-start="77" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-4">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="116" data-sec="4" data-start="77" id="p4"><button aria-label="從 01:17 開始播放" class="spk spk-p" data-end="116" data-start="77" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="77" title="跳到影片這個時間" type="button">01:17</button><span class="en" lang="en">Number four: there's an insulin scale that measures all the non-carbohydrate things that can trigger insulin, and lean proteins will trigger insulin more than fattier proteins. So you don't want to focus on lean low-fat protein; you want to get the whole fat in there, as nature has provided. Number five: excessive protein. Too much protein can trigger insulin, so the optimum amount is between three and six ounces. If you're a real big guy, or you're doing intermittent fasting, you're having less frequent meals, then consume a little bit more, but try not to go too much.</span><span class="zh">第四：有一個胰島素量表，用來衡量所有非碳水化合物、卻能觸發胰島素的東西， 瘦的蛋白質比脂肪較多的蛋白質更能觸發胰島素。 所以不要只專注瘦的低脂蛋白質，要把完整的脂肪一起吃進去，就像自然界本來的樣子。 第五：蛋白質過量。蛋白質吃太多也能觸發胰島素， 所以最適量是三到六盎司。 如果你體型很大，或是在做間歇性斷食、進食次數比較少， 就可以多吃一點，但盡量不要吃太多。</span></p><h2 class="kph" id="kpH3">重點 4：油脂與藥物：大豆油、反式脂肪、皮質醇、利尿劑、他汀類藥物</h2><h3 class="chap" data-sec="5" data-start="116" id="ch4">第六、七項：大豆油等植物油，以及反式脂肪（氫化油）<button aria-label="從 01:56 開始播放" class="spk spk-ch" data-end="146" data-sec="5" data-start="116" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-5">⬆ 回目錄</a>　<a href="#kpi3">⬆ 回 重點</a></span></h3><p class="bp para" data-end="146" data-sec="5" data-start="116" id="p5"><button aria-label="從 01:56 開始播放" class="spk spk-p" data-end="146" data-start="116" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="116" title="跳到影片這個時間" type="button">01:56</button><span class="en" lang="en">Number six: soy oil, which most definitely is genetically modified, and even corn oil and other oils as well, but it's sprayed with glyphosate, okay? This is an herbicide, Roundup Ready, part of the GMO thing. So we want to avoid soy oil, because that can trigger insulin resistance and then spike insulin. Trans fats — that's all the hydrogenated oils. You want to avoid all that; that can actually cause insulin resistance and increase insulin.</span><span class="zh">第六：大豆油，幾乎可以肯定是基改的，連玉米油和其他油也一樣， 而且還噴了嘉磷塞，好嗎？這是一種除草劑，叫做農達抗性，屬於基改的一環。 所以我們要避開大豆油，因為它會觸發胰島素阻抗，接著讓胰島素飆高。 反式脂肪——就是所有氫化油。這些都要避開； 它們確實會造成胰島素阻抗、提高胰島素。</span></p><h3 class="chap" data-sec="6" data-start="146" id="ch5">第八到十項：皮質醇與類固醇藥物、利尿劑、他汀類降膽固醇藥<button aria-label="從 02:26 開始播放" class="spk spk-ch" data-end="185" data-sec="6" data-start="146" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-6">⬆ 回目錄</a>　<a href="#kpi3">⬆ 回 重點</a></span></h3><p class="bp para" data-end="185" data-sec="6" data-start="146" id="p6"><button aria-label="從 02:26 開始播放" class="spk spk-p" data-end="185" data-start="146" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="146" title="跳到影片這個時間" type="button">02:26</button><span class="en" lang="en">Cortisol — that's the adrenal stress hormone, and that includes all the medication that has cortisol in a synthetic version, like prednisone shots, cortisol creams, things like that — steroids. Number nine: diuretics. So many people are on high blood pressure medication, and this is, they use a diuretic, which gets rid of fluid, but one of the side effects: it causes insulin resistance, which then increases your insulin, causing more blood pressure, okay? Number 10: statins. It's a cholesterol medication, causes insulin resistance, increasing insulin, thereby increasing cholesterol. It's crazy.</span><span class="zh">皮質醇——就是腎上腺的壓力荷爾蒙，也包括所有含合成皮質醇的藥物， 例如潑尼松注射、皮質醇乳膏，這類東西——類固醇。 第九：利尿劑。很多人都在吃高血壓藥，而他們用的是利尿劑，用來把水分排掉，<sup class="call" id="fnc1">1</sup><details class="fn" data-n="1"><summary>註 1</summary><b>1.</b> <span class="fen">Elliott WJ, Meyer PM. Incident diabetes in clinical trials of antihypertensive drugs: a network meta-analysis. Lancet. 2007;369(9557):201-207.</span><span class="fzh">分析 22 項臨床試驗、143,153 人，比較各類降血壓藥與新發生糖尿病的關聯：以利尿劑作為比較基準時，ARB、ACE 抑制劑、鈣離子阻斷劑和安慰劑組新發生糖尿病的比率都比利尿劑組低；利尿劑與乙型阻斷劑排在較後面。可作為「利尿劑與血糖、胰島素問題有關」的參考。研究看的是新發生糖尿病，沒有直接測量胰島素阻抗，也沒有說利尿劑會讓血壓更高。正在服用降血壓藥的人不要自行停藥，請先跟醫師討論。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/17240286/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/17240286/</a><span class="tsgap"></span><a class="tosum" href="#r-diuretic">👉 參考資料總整理</a></span></details> 可是其中一個副作用是造成胰島素阻抗，接著胰島素升高，血壓反而更高，好嗎？ 第十：他汀類藥物。這是降膽固醇藥，卻會造成胰島素阻抗、讓胰島素升高，結果膽固醇更高。很誇張。<sup class="call" id="fnc2">2</sup><details class="fn" data-n="2"><summary>註 2</summary><b>2.</b> <span class="fen">Sattar N, Preiss D, Murray HM, et al. Statins and risk of incident diabetes: a collaborative meta-analysis of randomised statin trials. Lancet. 2010;375(9716):735-742.</span><span class="fzh">統合 13 項他汀類藥物隨機試驗、91,140 人，發現他汀類藥物治療與新發生糖尿病風險增加約 9% 有關，但絕對風險低。可作為「他汀類藥物與血糖問題有關」的參考；研究沒有說他汀類藥物會讓膽固醇更高。正在服用降膽固醇藥的人不要自行停藥，請先跟醫師討論。<br/>PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/20167359/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/20167359/</a><span class="tsgap"></span><a class="tosum" href="#r-statin">👉 參考資料總整理</a></span></details></span></p><h3 class="chap" data-sec="7" data-start="185" id="ch6">第十一項：味精（MSG）<button aria-label="從 03:05 開始播放" class="spk spk-ch" data-end="216" data-sec="7" data-start="185" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-7">⬆ 回目錄</a>　<a href="#kpi3">⬆ 回 重點</a></span></h3><p class="bp para" data-end="216" data-sec="7" data-start="185" id="p7"><button aria-label="從 03:05 開始播放" class="spk spk-p" data-end="216" data-start="185" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="185" title="跳到影片這個時間" type="button">03:05</button><span class="en" lang="en">Number 11: MSG, monosodium glutamate. Another name for that would be modified food starch. It's in so many foods, it's in fast-food restaurants, it's in a lot of other restaurants. So if the food tastes a bit too good, suspect MSG and avoid it, because it can increase insulin. This is probably why you go to a Chinese restaurant and you eat, and an hour later you're starving. Why? Because the blood sugars go down, and now you're hungry again, okay? You're not satisfied.</span><span class="zh">第十一：MSG，味精，也就是麩胺酸鈉。另一個名稱是修飾澱粉。 非常多食物都有，速食店有，很多其他餐廳也有。 所以如果食物好吃到不太對勁，就要懷疑有味精，盡量避開，因為它會讓胰島素升高。 這大概就是為什麼你去中餐廳吃飯，一小時後又餓了。 為什麼？因為血糖降下來，你又餓了，好嗎？你沒有飽足感。</span></p><h2 class="kph" id="kpH4">重點 5：味精，以及礦物質與維生素缺乏</h2><h3 class="chap" data-sec="8" data-start="216" id="ch7">第十二、十三項：礦物質與維生素缺乏（鉀、鎂、鈉、鋅、鉻、鈣、B1、D、A）<button aria-label="從 03:36 開始播放" class="spk spk-ch" data-end="288" data-sec="8" data-start="216" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-8">⬆ 回目錄</a>　<a href="#kpi4">⬆ 回 重點</a></span></h3><p class="bp para" data-end="256" data-sec="8" data-start="216" id="p8"><button aria-label="從 03:36 開始播放" class="spk spk-p" data-end="256" data-start="216" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="216" title="跳到影片這個時間" type="button">03:36</button><span class="en" lang="en">Number 12 and 13 are mineral deficiencies and vitamin deficiencies. They can set you up for insulin resistance and thereby increase insulin. So: low potassium — potassium deficiencies, magnesium deficiencies, low sodium or a low-salt diet can increase the risk of getting insulin resistance. So this is one of the things that doctors recommend: going on a low-salt diet, thereby creating higher insulin, which then causes the retention of sodium. It's crazy. Okay, zinc deficiency: you need zinc to make insulin. Zinc is necessary to support the cells that make insulin — the beta cells.</span><span class="zh">第十二和十三是礦物質缺乏和維生素缺乏。 它們會讓你容易有胰島素阻抗，進而讓胰島素升高。 例如：鉀不足——鉀缺乏、鎂缺乏、鈉不足或低鹽飲食， 都會增加得到胰島素阻抗的風險。 而這正好是醫師常建議的：改吃低鹽飲食， 結果胰島素更高，反而造成鈉滯留。很誇張。 好，鋅缺乏：製造胰島素需要鋅。鋅是支持製造胰島素的細胞——貝塔細胞——所必需的。</span></p><p class="bp para" data-end="288" data-sec="8" data-start="256" id="p9"><button aria-label="從 04:16 開始播放" class="spk spk-p" data-end="288" data-start="256" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="256" title="跳到影片這個時間" type="button">04:16</button><span class="en" lang="en">In fact, the number one cell in the body that absorbs the most zinc is the cells that make insulin, the beta cells. So if you're low in zinc, it can set you up for diabetes, okay? Low chromium can do it. High levels of calcium can cause insulin resistance. Low B1, thiamine; low vitamin D; and low vitamin A. All right, so here you have it. These are the things that can set you up for insulin resistance and increase insulin.</span><span class="zh">事實上，身體裡吸收鋅最多的，就是製造胰島素的貝塔細胞。 所以鋅不夠，就可能讓你更容易得糖尿病，好嗎？ 鉻不足也會。鈣過高也會造成胰島素阻抗。 維生素 B1（硫胺素）不足、維生素 D 不足，還有維生素 A 不足。 好，就是這些。這些都會讓你容易有胰島素阻抗、讓胰島素升高。</span></p><h3 class="chap" data-sec="9" data-start="288" id="ch8">片尾：新版書籍介紹<button aria-label="從 04:48 開始播放" class="spk spk-ch" data-sec="9" data-start="288" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-9">⬆ 回目錄</a>　<a href="#kpi4">⬆ 回 重點</a></span></h3><p class="bp para" data-sec="9" data-start="288" id="p10"><button aria-label="從 04:48 開始播放" class="spk spk-p" data-start="288" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="288" title="跳到影片這個時間" type="button">04:48</button><span class="en" lang="en">Hey guys, a lot of you already have my book, some of you don't, but this new edition called The New Body Type Guide is an upgrade from my last edition, called The Seven Principles of Fat Burning. It has 156 images, 378 pages, full glossary. I talked about keto and intermittent fasting, the body types in detail. I have a new stress chapter. I'm going to show you exactly what to eat, and a comprehensive FAQ. I put a link down below — check it out.</span><span class="zh">大家好，很多人已經有我的書了，有些人還沒有。這個新版叫做「新身體類型指南」， 是上一版《脂肪燃燒七原則》的升級版。 有 156 張圖片、378 頁，還有完整詞彙表。 我講了生酮和間歇性斷食，還有身體類型的細節。也有新的壓力章節。 我會告訴你到底該吃什麼，還有完整的常見問題。下方我放了連結，去看看吧。</span></p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 3 筆：已核實 3 筆（本次以 PubMed 或出版者頁面逐筆確認），未能確認 0 筆。影片本身沒有點名任何研究；下面列出的相關研究，是整理時另外查核補上的參考資料。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・已核實・原影片</div><div class="fen">Dr. Eric Berg DC — "13 Things That Spike Insulin – Causes of Insulin Resistance – Dr. Berg" (YouTube, 2018-01-15 上傳)</div><div>Dr. Berg 原影片。本整理稿的中文內容取自本頻道的中文配音稿，英文內容取自原片英文字幕；兩者逐句對齊，時間碼與「中文配音＋無字幕版」（https://youtu.be/Khw3PjXPoQo）一致。</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=V28XNHWHxcc" rel="noopener" target="_blank">https://www.youtube.com/watch?v=V28XNHWHxcc</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/Khw3PjXPoQo" rel="noopener" target="_blank">https://youtu.be/Khw3PjXPoQo</a></div></div>
+<div class="ref" id="r-diuretic"><div class="rst ok"><span class="fnl">註 1</span>・已核實・期刊論文（統合分析）</div><div class="fen">Elliott WJ, Meyer PM. Incident diabetes in clinical trials of antihypertensive drugs: a network meta-analysis. Lancet. 2007;369(9557):201-207.</div><div>分析 22 項臨床試驗、143,153 人，比較各類降血壓藥與新發生糖尿病的關聯：以利尿劑作為比較基準時，ARB、ACE 抑制劑、鈣離子阻斷劑和安慰劑組新發生糖尿病的比率都比利尿劑組低；利尿劑與乙型阻斷劑排在較後面。可作為「利尿劑與血糖、胰島素問題有關」的參考。研究看的是新發生糖尿病，沒有直接測量胰島素阻抗，也沒有說利尿劑會讓血壓更高。正在服用降血壓藥的人不要自行停藥，請先跟醫師討論。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/17240286/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/17240286/</a></div><div class="rback"><a class="rb" href="#fnc1">↩ 回 註1</a></div></div>
+<div class="ref" id="r-statin"><div class="rst ok"><span class="fnl">註 2</span>・已核實・期刊論文（統合分析）</div><div class="fen">Sattar N, Preiss D, Murray HM, et al. Statins and risk of incident diabetes: a collaborative meta-analysis of randomised statin trials. Lancet. 2010;375(9716):735-742.</div><div>統合 13 項他汀類藥物隨機試驗、91,140 人，發現他汀類藥物治療與新發生糖尿病風險增加約 9% 有關，但絕對風險低。可作為「他汀類藥物與血糖問題有關」的參考；研究沒有說他汀類藥物會讓膽固醇更高。正在服用降膽固醇藥的人不要自行停藥，請先跟醫師討論。</div><div class="rl">PubMed：<a href="https://pubmed.ncbi.nlm.nih.gov/20167359/" rel="noopener" target="_blank">https://pubmed.ncbi.nlm.nih.gov/20167359/</a></div><div class="rback"><a class="rb" href="#fnc2">↩ 回 註2</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>「味精會讓胰島素升高」「大豆油、氫化油會造成胰島素阻抗」：講者的說法，影片沒有提出具體研究。</li><li>「低鹽飲食會讓胰島素更高、造成鈉滯留」「鋅缺乏容易導致糖尿病」：講者的說法，影片沒有提出具體研究。</li><li>中文配音把味精的「另一個名稱」說成「修飾澱粉」，原文是 modified food starch（改性食用澱粉）；兩者不是同一種東西，這裡照配音內容保留。</li></ul>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">健康生酮入門 1｜Dr. Berg：健康生酮飲食入門：間歇性斷食與燃脂 | 第一期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e1.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1OcoNv5aQvX_6K2y9kyMLDi9wERrw473S/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1OcoNv5aQvX_6K2y9kyMLDi9wERrw473S/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/18G7Hx10hvZ0Ycor2SPf_0ieEcP8_z9bQ/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/18G7Hx10hvZ0Ycor2SPf_0ieEcP8_z9bQ/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 2｜Dr. Berg：健康生酮第二步：該吃什麼 | 第二期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e2.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/18hJok1G6-1PyAy5SoGPDAimLzTH0U3Cn/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/18hJok1G6-1PyAy5SoGPDAimLzTH0U3Cn/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/16_iTbUDq4Fg3cfsLTVMqaueAZvMz7wZx/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/16_iTbUDq4Fg3cfsLTVMqaueAZvMz7wZx/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 3｜Dr. Berg：什麼是酮症？ | 第三期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e3.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1sAqFDJvMitLFZKa27Viz7GstIO12WRrG/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1sAqFDJvMitLFZKa27Viz7GstIO12WRrG/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1lAS0bOKwMH1nQwvI8fMAWQkGkCvAhj7Q/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1lAS0bOKwMH1nQwvI8fMAWQkGkCvAhj7Q/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 4｜Dr. Berg：間歇性斷食其實很簡單 | 第四期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e4.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1gteGiE5gsV9RfcAh00GL2nm603xFN8s-/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1gteGiE5gsV9RfcAh00GL2nm603xFN8s-/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1KPxPJ874X8FVvGgGlEFTc-8WZT3Rnn8O/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1KPxPJ874X8FVvGgGlEFTc-8WZT3Rnn8O/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 5｜Dr. Berg：生酮與間歇性斷食：給初學者的完整總覽 | 第五期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e5.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1Ihi9E7BH6aVIl2GQeAL-3lfjRzToqIpy/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1Ihi9E7BH6aVIl2GQeAL-3lfjRzToqIpy/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1cAb9XYWzekC2M0HtDTar9uq9sOfoyQHc/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1cAb9XYWzekC2M0HtDTar9uq9sOfoyQHc/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 6｜Dr. Berg：讓胰島素飆高的十三件事 | 第六期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e6.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1gKMdhLrrLBvuRM8U6xGdpVE_LrInYw6L/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1gKMdhLrrLBvuRM8U6xGdpVE_LrInYw6L/view?usp=sharing</span></a>（目前）<br/><a href="https://drive.google.com/file/d/1IyoF3_UDdzztcJOW_nSdJ5bgeRrP0ulb/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1IyoF3_UDdzztcJOW_nSdJ5bgeRrP0ulb/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 7｜Dr. Berg：生酮該吃多少蛋白質，一次講清楚 | 第七期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e7.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1fChoQ1Y3U9iGezDMhHw6Gg4tJXQm5TsE/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1fChoQ1Y3U9iGezDMhHw6Gg4tJXQm5TsE/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1BpLNoyy0DgxqcLdOHP0o-78G37SP42Y9/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1BpLNoyy0DgxqcLdOHP0o-78G37SP42Y9/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 8｜Dr. Berg：好脂肪對上壞脂肪 | 第八期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e8.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1GmvQ6MwzVgoEPHOpyk6KHM1XbT2CoWkE/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1GmvQ6MwzVgoEPHOpyk6KHM1XbT2CoWkE/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1FfbSHyzyWgKidlgb-qGrtsq8hxqnbWqK/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1FfbSHyzyWgKidlgb-qGrtsq8hxqnbWqK/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 9｜Dr. Berg：生酮脂肪怎樣才算太多？ | 第九期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e9.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1mIe9WrStyxYS9P7ta-UR73ULQHOeIgfN/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1mIe9WrStyxYS9P7ta-UR73ULQHOeIgfN/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1FlMhytVsnbvmOLT647GZyyOuGd2yP1ds/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1FlMhytVsnbvmOLT647GZyyOuGd2yP1ds/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 10｜Dr. Berg：生酮飲食食物清單：速查表 | 第十期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e10.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1-iz0gwVv-v9WXdO74v2q_lv9nLDnDBnp/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-iz0gwVv-v9WXdO74v2q_lv9nLDnDBnp/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1zBXImD2xEPczxKplaR_yX4lxuQrK5bqA/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1zBXImD2xEPczxKplaR_yX4lxuQrK5bqA/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮新手指南 3｜Dr. Berg：健康生酮與間歇性斷食最好用的技巧 | 第十一期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e11.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1cy7pJI69IpFMKSxA1H50nISqjezYtuK1/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1cy7pJI69IpFMKSxA1H50nISqjezYtuK1/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1gE7sWZaLduiBQLK8Py-pZI8i50-3qFQr/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1gE7sWZaLduiBQLK8Py-pZI8i50-3qFQr/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮新手指南 4｜Dr. Berg：不必檢測就能看出已進入酮症的九個清楚跡象 | 第十二期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e12.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1JdzBvyPMcYWZ9ULxlWhGB8cb5rKaRa99/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1JdzBvyPMcYWZ9ULxlWhGB8cb5rKaRa99/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1kmn6EGmXCQrKz-cnlKMEQR4v7rtrL_b4/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1kmn6EGmXCQrKz-cnlKMEQR4v7rtrL_b4/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮新手指南 5｜Dr. Berg：你應該做健康生酮的另一個理由 | 第十三期（收官篇）</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e13.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1G3jG3GWLE-kgQLgMLoTNWGks0bW5-A0M/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1G3jG3GWLE-kgQLgMLoTNWGks0bW5-A0M/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1prFpTfHCri_991WeFxHjbFF6y7VelVs5/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1prFpTfHCri_991WeFxHjbFF6y7VelVs5/view?usp=sharing</span></a></span></p></div>
+</section>
+<p class="back-end"><a href="index.html#s1">⬆ 回總覽</a></p>
+</main>
+<script>window.EP={"vid": "Khw3PjXPoQo", "chapters": [{"sec": 1, "id": "ch0", "start": 1, "title": "開場：十三個讓胰島素升高的觸發因素，以及什麼是胰島素阻抗", "end": 47}, {"sec": 2, "id": "ch1", "start": 47, "title": "第一、二項：各種糖，以及麵包、義大利麵等精製穀物", "end": 67}, {"sec": 3, "id": "ch2", "start": 67, "title": "第三項：進食頻率——吃的次數越多，胰島素被觸發越多次", "end": 77}, {"sec": 4, "id": "ch3", "start": 77, "title": "第四、五項：瘦蛋白質比帶脂肪的蛋白質更能觸發胰島素；蛋白質過量", "end": 116}, {"sec": 5, "id": "ch4", "start": 116, "title": "第六、七項：大豆油等植物油，以及反式脂肪（氫化油）", "end": 146}, {"sec": 6, "id": "ch5", "start": 146, "title": "第八到十項：皮質醇與類固醇藥物、利尿劑、他汀類降膽固醇藥", "end": 185}, {"sec": 7, "id": "ch6", "start": 185, "title": "第十一項：味精（MSG）", "end": 216}, {"sec": 8, "id": "ch7", "start": 216, "title": "第十二、十三項：礦物質與維生素缺乏（鉀、鎂、鈉、鋅、鉻、鈣、B1、D、A）", "end": 288}, {"sec": 9, "id": "ch8", "start": 288, "title": "片尾：新版書籍介紹", "end": null}], "paras": [{"id": "p1", "start": 1, "end": 47, "sec": 1}, {"id": "p2", "start": 47, "end": 67, "sec": 2}, {"id": "p3", "start": 67, "end": 77, "sec": 3}, {"id": "p4", "start": 77, "end": 116, "sec": 4}, {"id": "p5", "start": 116, "end": 146, "sec": 5}, {"id": "p6", "start": 146, "end": 185, "sec": 6}, {"id": "p7", "start": 185, "end": 216, "sec": 7}, {"id": "p8", "start": 216, "end": 256, "sec": 8}, {"id": "p9", "start": 256, "end": 288, "sec": 8}, {"id": "p10", "start": 288, "end": null, "sec": 9}], "duration": 326, "next": "s1e7.html", "series": 1, "label": "第六期"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播放到影片結束, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>

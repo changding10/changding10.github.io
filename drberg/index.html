@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 整理稿總覽（網頁版）</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+
+.toc{background:#f6efe0;border:1px solid #e2d6bc;border-radius:10px;padding:8px 14px;margin:14px 0}
+.toc h2{margin-top:.3em}
+.toc-item{margin:.15em 0 .15em 1em;line-height:1.7}
+.hint{font-size:.82em;color:#666}
+.series-head{scroll-margin-top:12px}
+.h2-back{font-size:.75em;font-weight:normal;white-space:nowrap}
+.ep{margin:0 0 1.3em}
+.et{margin:0 0 .2em;line-height:1.75}
+.pl{margin:0;font-size:.88em;line-height:1.7}
+.wip{color:#8a6d1f;font-weight:bold}
+.totop{margin-top:1.5em}
+.web{font-weight:bold}
+</style></head>
+<body>
+<main class="wrap">
+<div class="utility" style="justify-content:flex-end;margin-top:6px"><span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span></div>
+<h1 id="top">Dr. Berg 整理稿總覽<span class="tsub">（聽懂 Dr. Berg 健康影片中文配音）</span></h1>
+<p>整理稿內容包括：摘要、重點整理、目錄、影片的英中對照逐字稿、參考資料備註與查核、<span style="white-space:nowrap">同步朗讀🔊</span></p>
+<p class="note">🌐 「整理稿網頁版」把整理稿內容和影片放在同一頁：頁面上方是本頻道「中文配音＋無字幕版」的官方 YouTube 播放器，點整理稿中各段的喇叭圖示就能從那一段開始播放，也可以選擇「播完本段停」或「連續播放到影片結束」。</p>
+<p class="note">逐字稿內文採英中對照（每段先列英文原文，下面是對應的繁體中文）；摘要、重點整理、目錄、參考資料等其他部分只用繁體中文。</p>
+<div id="toc" class="toc"><h2 class="toc-title">目錄</h2><p class="hint">點擊系列名稱可直接跳到該系列；系列標題右側可點「⬆ 回目錄」返回。</p><p class="toc-item"><a href="#s1">1｜02健康飲食・健康生酮入門＋新手指南（13 期）</a></p></div>
+<div class="sep" style="color:#b9ad94;text-align:center;margin:.6em 0">────────────</div><h2 class="series-head" id="s1">Dr. Berg 02健康飲食・健康生酮入門＋新手指南（13 期）<span class="h2-back">　　<a href="#toc">⬆ 回目錄</a></span></h2><p class="pl">播放清單（02健康飲食）：<a href="https://www.youtube.com/playlist?list=PLNIsWZYY3xpk" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PLNIsWZYY3xpk</a></p><div class="ep"><p class="et"><b>健康生酮入門 1｜Dr. Berg：健康生酮飲食入門：間歇性斷食與燃脂</b> | 第一期　<a href="https://youtu.be/Zz8bAqhf3bQ" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e1.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1OcoNv5aQvX_6K2y9kyMLDi9wERrw473S/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/18G7Hx10hvZ0Ycor2SPf_0ieEcP8_z9bQ/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 2｜Dr. Berg：健康生酮第二步：該吃什麼</b> | 第二期　<a href="https://youtu.be/28lNcuyqESw" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e2.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/18hJok1G6-1PyAy5SoGPDAimLzTH0U3Cn/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/16_iTbUDq4Fg3cfsLTVMqaueAZvMz7wZx/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 3｜Dr. Berg：什麼是酮症？</b> | 第三期　<a href="https://youtu.be/_h0cK507lMU" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e3.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1sAqFDJvMitLFZKa27Viz7GstIO12WRrG/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1lAS0bOKwMH1nQwvI8fMAWQkGkCvAhj7Q/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 4｜Dr. Berg：間歇性斷食其實很簡單</b> | 第四期　<a href="https://youtu.be/NjstTeaXGCQ" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e4.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1gteGiE5gsV9RfcAh00GL2nm603xFN8s-/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1KPxPJ874X8FVvGgGlEFTc-8WZT3Rnn8O/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 5｜Dr. Berg：生酮與間歇性斷食：給初學者的完整總覽</b> | 第五期　<a href="https://youtu.be/JD9y1o8gCiY" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e5.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1Ihi9E7BH6aVIl2GQeAL-3lfjRzToqIpy/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1cAb9XYWzekC2M0HtDTar9uq9sOfoyQHc/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 6｜Dr. Berg：讓胰島素飆高的十三件事</b> | 第六期　<a href="https://youtu.be/Khw3PjXPoQo" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e6.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1gKMdhLrrLBvuRM8U6xGdpVE_LrInYw6L/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1IyoF3_UDdzztcJOW_nSdJ5bgeRrP0ulb/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 7｜Dr. Berg：生酮該吃多少蛋白質，一次講清楚</b> | 第七期　<a href="https://youtu.be/wsC6pQ6pnf0" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e7.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1fChoQ1Y3U9iGezDMhHw6Gg4tJXQm5TsE/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1BpLNoyy0DgxqcLdOHP0o-78G37SP42Y9/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 8｜Dr. Berg：好脂肪對上壞脂肪</b> | 第八期　<a href="https://youtu.be/ttutEwq14fY" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e8.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1GmvQ6MwzVgoEPHOpyk6KHM1XbT2CoWkE/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1FfbSHyzyWgKidlgb-qGrtsq8hxqnbWqK/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 9｜Dr. Berg：生酮脂肪怎樣才算太多？</b> | 第九期　<a href="https://youtu.be/E5Lw_BkI5Mo" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e9.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1mIe9WrStyxYS9P7ta-UR73ULQHOeIgfN/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1FlMhytVsnbvmOLT647GZyyOuGd2yP1ds/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮入門 10｜Dr. Berg：生酮飲食食物清單：速查表</b> | 第十期　<a href="https://youtu.be/TGw16CfWAuI" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e10.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1-iz0gwVv-v9WXdO74v2q_lv9nLDnDBnp/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1zBXImD2xEPczxKplaR_yX4lxuQrK5bqA/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮新手指南 3｜Dr. Berg：健康生酮與間歇性斷食最好用的技巧</b> | 第十一期　<a href="https://youtu.be/Wmo9KJtbVYY" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e11.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1cy7pJI69IpFMKSxA1H50nISqjezYtuK1/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1gE7sWZaLduiBQLK8Py-pZI8i50-3qFQr/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮新手指南 4｜Dr. Berg：不必檢測就能看出已進入酮症的九個清楚跡象</b> | 第十二期　<a href="https://youtu.be/73FpHN9jmoM" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e12.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1JdzBvyPMcYWZ9ULxlWhGB8cb5rKaRa99/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1kmn6EGmXCQrKz-cnlKMEQR4v7rtrL_b4/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><div class="ep"><p class="et"><b>健康生酮新手指南 5｜Dr. Berg：你應該做健康生酮的另一個理由</b> | 第十三期（收官篇）　<a href="https://youtu.be/pkdR37FLRYk" target="_blank" rel="noopener">▶ 中文配音＋無字幕版</a></p><p class="pl">整理稿：🌐 <a class="web" href="s1e13.html">網頁版（同步朗讀）</a>｜PDF 📱 <a href="https://drive.google.com/file/d/1G3jG3GWLE-kgQLgMLoTNWGks0bW5-A0M/view?usp=sharing" target="_blank" rel="noopener">手機版</a>　／　💻 <a href="https://drive.google.com/file/d/1prFpTfHCri_991WeFxHjbFF6y7VelVs5/view?usp=sharing" target="_blank" rel="noopener">電腦版</a></p></div><p class="totop"><a href="#toc">⬆ 回目錄</a>　／　<a href="#top">⬆ 回到第一頁</a></p>
+</main>
+<script>
+(function(){var fs=parseInt((function(){try{return localStorage.getItem('hw_fs')}catch(e){return null}})()||'18',10);
+function ap(){document.documentElement.style.setProperty('--fs',fs+'px')} ap();
+document.getElementById('fsMinus').onclick=function(){fs=Math.max(14,fs-1);try{localStorage.setItem('hw_fs',fs)}catch(e){}ap()};
+document.getElementById('fsPlus').onclick=function(){fs=Math.min(26,fs+1);try{localStorage.setItem('hw_fs',fs)}catch(e){}ap()};})();
+</script>
+</body></html>

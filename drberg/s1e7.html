@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dr. Berg 02健康飲食｜第七期・健康生酮入門 7｜整理稿網頁版</title>
+<style>
+:root{--bg:#fbf6ec;--navy:#1d3557;--text:#3a3a3a;--link:#1a5fb4;--line:#e9c46a;--card:#f3ecdc;--fs:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.95}
+a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* sticky player */
+.player-shell{position:sticky;top:0;z-index:50;background:#f6efe0;border-bottom:1px solid #e2d6bc;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.player-inner{max-width:760px;margin:0 auto;padding:6px 10px 6px}
+.utility{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;line-height:1.6}
+.utility a,.utility button{color:var(--link);background:none;border:0;padding:2px 0;font-size:14px;cursor:pointer}
+.utility .grow{flex:1}
+.utility .fs button{border:1px solid #cfc2a6;border-radius:6px;padding:0 8px;margin-left:3px;background:#fffaf0;color:var(--navy)}
+.tip{position:relative;font-size:13px;line-height:1.55;color:#6b5a2e;background:#fff6d9;border:1px solid #ecdca4;border-radius:6px;padding:4px 28px 4px 8px;margin:4px 0}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#8a7740;cursor:pointer}
+.stage{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.video-box iframe,.video-box #player{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mini-info{display:none}
+.player-shell.mini .video-box{width:46%;max-width:220px;min-width:150px}
+.player-shell.mini .mini-info{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;line-height:1.45;min-width:0;flex:1}
+.mini-info .mt{color:var(--navy);font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini-info .ms{color:#555}
+.controls{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:center;margin-top:5px;font-size:14px;line-height:1.5}
+.controls button,.controls a,.seg button{border:1px solid #cfc2a6;background:#fffaf0;color:var(--navy);border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;cursor:pointer;line-height:1.6}
+.controls .dis,.controls span[style]{border:1px solid #cfc2a6;border-radius:16px;padding:2px 8px;font-size:13.5px;white-space:nowrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid #cfc2a6;border-radius:16px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fffaf0}
+.seg button.on{background:var(--navy);color:#fff}
+.now{font-size:13px;color:#555;margin-top:3px;line-height:1.5;min-height:1.4em}
+.now b{color:var(--navy)}
+.ended{display:none;margin-top:4px;font-size:14px;background:#eef5ea;border:1px solid #bcd6b3;border-radius:6px;padding:4px 8px}
+.ended.show{display:block}
+/* content */
+h1{font-size:1.32em;line-height:1.5;margin:.4em 0 .5em;color:var(--navy)}
+h2{font-size:1.15em;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:.15em;margin:1.6em 0 .6em;line-height:1.5}
+h3{font-size:1.05em;color:#2a6f97;margin:1.3em 0 .4em;line-height:1.6}
+.tsub{font-size:.86em;font-weight:normal}
+.series{font-size:.8em;color:#666}
+.meta{font-size:.8em;line-height:1.75;background:var(--card);padding:10px 12px;border-radius:8px}
+.credit{font-size:.8em;color:#555;margin-top:10px;line-height:1.7}
+.summary p,.transcript p{margin:0 0 .8em}
+.kp{padding-left:1.5em}.kp li{margin-bottom:.7em}
+.kpl{color:var(--navy);border-bottom:1px dotted var(--link)}
+.note{font-size:.8em;color:#666}
+.toc{list-style:none;padding:0;margin:.4em 0;font-size:.95em;line-height:1.8}.toc li{margin-bottom:.35em}
+.toc ul{list-style:none;padding-left:1.2em;margin:.2em 0 .4em}
+.toc>li>a.tk{font-weight:bold;color:var(--navy)}
+.toc>li.kpe{margin-left:.6em}
+.toc .tt{font-family:monospace;color:var(--link)}
+.back{font-size:.8em;font-weight:normal;display:block;margin:.2em 0 .3em;line-height:1.6}
+.back a{margin-right:.8em}
+h2 .back{display:inline;margin-left:.4em}
+.spk{border:0;background:none;cursor:pointer;padding:2px;line-height:0;vertical-align:middle;color:#1a5fb4;border-radius:6px}
+.spk svg{display:block;fill:currentColor}
+.spk:hover,.spk:focus-visible{background:#e8f0fb}
+.spk-ch{margin-left:.3em}
+.spk-ch svg{width:19px;height:19px}
+.spk-p{float:right;margin:.12em 0 0 .45em;padding:3px 1px 3px 3px}
+.spk-p svg{width:16px;height:16px}
+.spk-ch.playing,.spk-p.playing{color:#b5651d}
+.backtoc-s{font-size:.78em;font-weight:normal;white-space:nowrap;margin-left:.5em}
+h2 .backtoc-s{float:right;margin-left:.6em}
+ol.toc li[id^="toc-"]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.ts,.tsbtn{font-size:.72em;color:var(--link);margin-right:.35em;font-family:monospace;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline dotted}
+sup.call{font-size:.65em;color:var(--link)}
+details.fn{display:block;margin:.3em 0 .5em;font-size:.78em;line-height:1.6;background:#fffaf0;border-left:3px solid #d8cdb4;padding:2px 10px;color:#444}
+details.fn summary{cursor:pointer;color:var(--navy)}
+.fen{font-family:"Noto Sans",sans-serif}
+.fzh{display:block}
+.nc{color:#b5473a}
+.ref{border:1px solid #d8cdb4;background:#fffaf0;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.82em;line-height:1.7;overflow-wrap:anywhere}
+.rst{font-weight:bold;margin-bottom:.2em}.rst.ok{color:#2b7a3d}.rst.nc{color:#b5473a}
+.rl{font-size:.95em;margin-top:.2em}
+.rback{margin-top:.2em}
+.um{font-size:.88em;padding-left:1.3em}.um li{margin-bottom:.5em}
+.endblk{margin-top:1em}.end{color:#666}
+.share{font-size:.85em;color:#555;line-height:1.8}
+.epgrp{display:block;margin:0 0 1.6em}
+.stitle{display:inline-block;font-weight:bold;color:var(--navy);margin-bottom:.2em;line-height:1.6}
+.weblink{display:block}
+.back-end{margin-top:1em}
+.chap,.para,h2,ol.toc,[id]{scroll-margin-top:calc(var(--stick,220px) + 8px)}
+.para.playing{background:#fff3c4;border-radius:6px;box-shadow:0 0 0 4px #fff3c4}
+.chap.playing{background:#fde9a8;border-radius:6px;padding:2px 6px;margin-left:-6px}
+button.spk.playing{filter:drop-shadow(0 0 3px #e09f3e)}
+.tocplay{margin-left:.4em}
+@media (min-width:800px){ :root{--fs:19px} }
+
+:root{--bg:#faf8f3;--text:#2b2b2b}
+html,body{background:#faf8f3;color:#2b2b2b}
+.para .en{display:block;font-family:"Noto Sans","Noto Sans CJK TC",sans-serif;color:#4d4d4d;font-size:.86em;line-height:1.7;margin:.1em 0 .25em}
+.para .zh{display:block}
+.switch3{font-size:.86em;color:#444;line-height:1.7}
+.switch3 .cur{font-weight:bold;color:var(--navy)}
+.endblk .webl{display:block}
+.endblk .wip{color:#777}
+</style></head>
+<body>
+<div class="player-shell" id="playerShell">
+ <div class="player-inner">
+  <div class="utility">
+   <a href="index.html#s1">⬆ 回總覽</a>
+   <a href="https://drive.google.com/file/d/1fChoQ1Y3U9iGezDMhHw6Gg4tJXQm5TsE/view?usp=sharing" target="_blank" rel="noopener">📄 回到 PDF</a><span style="font-size:13px">（<a href="https://drive.google.com/file/d/1BpLNoyy0DgxqcLdOHP0o-78G37SP42Y9/view?usp=sharing" target="_blank" rel="noopener">💻 電腦版</a>）</span>
+   <a href="https://youtu.be/wsC6pQ6pnf0" target="_blank" rel="noopener">▶ YouTube 影片</a>
+   <span class="grow"></span>
+   <span class="fs"><button type="button" id="fsMinus" aria-label="縮小字體">A-</button><button type="button" id="fsPlus" aria-label="放大字體">A+</button></span>
+  </div>
+  <div class="tip" id="tip">提示：若在 LINE／Facebook 內建瀏覽器播放不順，請點右上角選「以預設瀏覽器開啟」（Chrome／Safari）。<button type="button" id="tipClose" aria-label="關閉提示">✕</button></div>
+  <div class="stage">
+   <div class="video-box"><div id="player"></div></div>
+   <div class="mini-info"><div class="mt">02健康飲食｜第七期・健康生酮入門 7</div><div class="ms" id="miniChap"></div></div>
+  </div>
+  <div class="controls">
+   <span class="seg" role="group" aria-label="播放模式"><button type="button" data-mode="stop">播完本段停</button><button type="button" data-mode="cont">連續播放到影片結束</button></span>
+   <button type="button" id="sizeToggle">🔳 小畫面</button>
+   <a href="s1e6.html">⏮ 上一期</a><a href="s1e8.html">下一期 ⏭</a>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="ended" id="ended">本集已播完。　<a href="s1e8.html">前往下一期（第八期）▶</a>　<label><input type="checkbox" id="autoNext"> 之後播完自動前往下一期</label></div>
+ </div>
+</div>
+<main class="wrap">
+<p class="series" style="margin-top:10px">整理稿網頁版　｜　Dr. Berg 02健康飲食・健康生酮入門＋新手指南｜第七期・健康生酮入門 7</p>
+
+<section class="cover">
+<div class="switch3"><span>整理稿：</span><span class="cur">🌐 網頁版（同步朗讀）（目前）</span><span>｜PDF 📱 </span><a href="https://drive.google.com/file/d/1fChoQ1Y3U9iGezDMhHw6Gg4tJXQm5TsE/view?usp=sharing" rel="noopener" target="_blank">手機版</a><span> ／ 💻 </span><a href="https://drive.google.com/file/d/1BpLNoyy0DgxqcLdOHP0o-78G37SP42Y9/view?usp=sharing" rel="noopener" target="_blank">電腦版</a></div>
+<div class="series">Dr. Berg 中文配音｜02健康飲食・健康生酮入門＋新手指南（13 期）<span style="white-space:nowrap">｜第七期・健康生酮入門 7</span></div>
+<h1>Dr. Berg：生酮該吃多少蛋白質，一次講清楚</h1>
+<div class="meta">中文配音影片（無字幕版）：<a href="https://youtu.be/wsC6pQ6pnf0" rel="noopener" target="_blank">https://youtu.be/wsC6pQ6pnf0</a>（約 3 分鐘）<br/>
+原影片：<a href="https://www.youtube.com/watch?v=yA8-dsGexyk" rel="noopener" target="_blank">https://www.youtube.com/watch?v=yA8-dsGexyk</a>（2018-11-11 上傳，頻道：Dr. Eric Berg DC）<br/>
+播放清單（常鼎頻道）：02健康飲食　<a href="https://www.youtube.com/playlist?list=PLNIsWZYY3xpk" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLNIsWZYY3xpk</a><br/>
+本系列播放清單（中文配音＋無字幕版）：<a href="https://www.youtube.com/playlist?list=PLHTh9eDRarAA" rel="noopener" target="_blank">https://www.youtube.com/playlist?list=PLHTh9eDRarAA</a>
+</div>
+<div class="credit">本整理稿的影片內容、觀點與著作權屬於 Dr. Eric Berg DC 原影片；中文配音與翻譯由「聽懂 Dr. Berg 健康影片中文配音」（常鼎頻道）製作，僅供個人學習與分享，不收取任何費用，目前尚未取得原權利人授權。逐字稿內文採英中對照：每段先列英文原文，下面是對應的繁體中文；其他部分（說明、摘要、重點整理、目錄、參考資料）只用繁體中文。內容是健康知識，不能取代醫師診斷；糖尿病患者、正在用藥（尤其是降血糖藥或胰島素）、懷孕或哺乳者，在改變飲食或開始斷食前，請先跟醫師討論。</div>
+<h2 id="summary">摘要 <span class="back"><a href="#toc-summary">⬆ 回目錄</a></span></h2><div class="summary"><p>這一期是第七期，很短，專門澄清一個一直出現的困惑：Dr. Berg 建議平均每餐吃三到六盎司蛋白質，這個份量是指肉、魚、蛋本身的重量，還是指裡面的蛋白質含量？</p><p>答案是：指整份食物的實際重量。他舉例，六盎司整塊雞肉含 56 公克蛋白質，牛排 52 公克，羊肉 46 公克，豬肉和鮭魚各 44 公克，龍蝦 32 公克，四顆蛋 28 公克。一盎司這類食物大約重 28 公克，但裡面平均只有 7 到 8 公克蛋白質。</p><p>最後他說，一個人需要多少蛋白質，會因代謝、體型、年齡、壓力、身體狀況和消化能力而不同，建議自己試驗：這一餐吃三盎司，下一餐吃六盎司，看看感覺。他自己平均每餐大約四盎司，會覺得精力、力氣和耐力都很好。</p></div>
+<h2 id="kp">重點整理 <span class="back"><a href="#toc-keypoints">⬆ 回目錄</a></span></h2><ol class="kp"><li id="kpi0"><b>三到六盎司，指的是食物本身的重量：</b>不是指食物裡的蛋白質含量，而是那塊肉、那條魚或那幾顆蛋的實際重量。</li><li id="kpi1"><b>同樣的重量，蛋白質含量不同：</b>六盎司：雞肉 56 公克、牛排 52 公克、羊肉 46 公克、豬肉與鮭魚 44 公克、龍蝦 32 公克；四顆蛋 28 公克。</li><li id="kpi2"><b>需要多少，因人而異：</b>取決於代謝、體型、年齡、壓力、身體狀況與消化能力。可以一餐三盎司、下一餐六盎司來比較感覺；他本人平均每餐約四盎司。</li></ol>
+<h2 class="tocH" id="toc">目錄</h2><ol class="toc"><li id="toc-summary"><a href="#summary">摘要</a></li><li id="toc-keypoints"><a href="#kp">重點整理</a></li><li class="kpe"><a class="tk" href="#kpH0">重點 1：三到六盎司，指的是食物本身的重量</a><ul><li id="toc-sec-1"><a href="#ch0"><span class="tt">00:00</span>　開場：澄清一個一直出現的困惑</a></li><li id="toc-sec-2"><a href="#ch1"><span class="tt">00:12</span>　問題：三到六盎司，是食物的重量還是裡面的蛋白質含量？</a></li><li id="toc-sec-3"><a href="#ch2"><span class="tt">00:29</span>　答案：指整份食物的實際重量</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH1">重點 2：同樣的重量，蛋白質含量不同</a><ul><li id="toc-sec-4"><a href="#ch3"><span class="tt">00:41</span>　舉例：同樣六盎司，雞肉、牛排、羊肉、豬肉、鮭魚、龍蝦與四顆蛋的蛋白質含量</a></li><li id="toc-sec-5"><a href="#ch4"><span class="tt">01:14</span>　一盎司約 28 公克，但裡面平均只有 7 到 8 公克蛋白質</a></li></ul></li><li class="kpe"><a class="tk" href="#kpH2">重點 3：需要多少，因人而異</a><ul><li id="toc-sec-6"><a href="#ch5"><span class="tt">01:47</span>　到底需要多少蛋白質？因人而異，建議自己試驗</a></li></ul></li><li class="kpe" id="toc-refs"><a class="tk" href="#refs">參考資料總整理</a></li></ol>
+</section>
+<section class="transcript"><h2>整理逐字稿（英中對照）</h2>
+<p class="note">依原片英文字幕與本頻道中文配音稿整理，每段先列英文原文，下面是對應的繁體中文。段首時間可點擊跳到影片該處，每段右側的喇叭圖示可從該段開始播放。少數字詞可能和原音有出入，請以影片為準。上標數字是註腳，出處列在同頁下方。</p>
+<h2 class="kph" id="kpH0">重點 1：三到六盎司，指的是食物本身的重量</h2><h3 class="chap" data-sec="1" data-start="1" id="ch0">開場：澄清一個一直出現的困惑<button aria-label="從 00:01 開始播放" class="spk spk-ch" data-end="12" data-sec="1" data-start="1" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-1">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="12" data-sec="1" data-start="1" id="p1"><button aria-label="從 00:01 開始播放" class="spk spk-p" data-end="12" data-start="1" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="0" title="跳到影片這個時間" type="button">00:00</button><span class="en" lang="en">Hey guys, today we're gonna talk about protein in keto. I'm gonna clarify a confusion that keeps coming up over and over and over again, okay? So this is a clarification on this one point, okay, and that is this:</span><span class="zh">大家好，今天我們要來談生酮飲食裡的蛋白質。 我要澄清一個一直一直一直出現的困惑，好嗎？ 所以這是針對這一個點的澄清，好嗎，就是這個：</span></p><h3 class="chap" data-sec="2" data-start="12" id="ch1">問題：三到六盎司，是食物的重量還是裡面的蛋白質含量？<button aria-label="從 00:12 開始播放" class="spk spk-ch" data-end="29" data-sec="2" data-start="12" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-2">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="29" data-sec="2" data-start="12" id="p2"><button aria-label="從 00:12 開始播放" class="spk spk-p" data-end="29" data-start="12" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="12" title="跳到影片這個時間" type="button">00:12</button><span class="en" lang="en">I've been recommending three to six ounces on average of protein per meal, okay? But people want to know: is that the actual weight of the meat or the fish or the egg, or is that the protein in the meat, chicken or fish or egg?</span><span class="zh">我一直建議，平均每一餐吃三到六盎司的蛋白質，好嗎？ 但大家想知道：那是肉、魚或蛋的實際重量， 還是這些肉、雞肉、魚或蛋裡面的蛋白質含量？</span></p><h3 class="chap" data-sec="3" data-start="29" id="ch2">答案：指整份食物的實際重量<button aria-label="從 00:29 開始播放" class="spk spk-ch" data-end="41" data-sec="3" data-start="29" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-3">⬆ 回目錄</a>　<a href="#kpi0">⬆ 回 重點</a></span></h3><p class="bp para" data-end="41" data-sec="3" data-start="29" id="p3"><button aria-label="從 00:29 開始播放" class="spk spk-p" data-end="41" data-start="29" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="29" title="跳到影片這個時間" type="button">00:29</button><span class="en" lang="en">Okay, so when I talk about 3 to 6 ounces, I'm talking about the actual weight of the whole product — as steak, lamb, chicken, or whatever, okay? Take a look at this.</span><span class="zh">好，所以當我說三到六盎司，我指的是整份食物的實際重量—— 例如牛排、羊肉、雞肉，或其他類似的，好嗎？來看這個。</span></p><h2 class="kph" id="kpH1">重點 2：同樣的重量，蛋白質含量不同</h2><h3 class="chap" data-sec="4" data-start="41" id="ch3">舉例：同樣六盎司，雞肉、牛排、羊肉、豬肉、鮭魚、龍蝦與四顆蛋的蛋白質含量<button aria-label="從 00:41 開始播放" class="spk spk-ch" data-end="74" data-sec="4" data-start="41" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-4">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="74" data-sec="4" data-start="41" id="p4"><button aria-label="從 00:41 開始播放" class="spk spk-p" data-end="74" data-start="41" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="41" title="跳到影片這個時間" type="button">00:41</button><span class="en" lang="en">So let's say for example we have six ounces of whole chicken — that's only going to give us 56 grams of protein. 6 ounces of steak is 52 grams, and then lamb we have 46 grams. These are all the same amounts. Pork — six ounces of pork is 44 grams. 6 ounces of salmon is 44 grams. So you can see that they all vary, they're not the same. And then we have six ounces of lobster — is 32 grams of protein. And then we have four eggs, which is 28 grams of protein.</span><span class="zh">比如說，六盎司的整塊雞肉，裡面其實只有 56 公克的蛋白質。 六盎司牛排是 52 公克，羊肉則是 46 公克。 這些都是同樣的份量。豬肉——六盎司豬肉是 44 公克。 六盎司鮭魚是 44 公克。所以你可以看到，它們都不一樣。 然後，六盎司的龍蝦，是 32 公克的蛋白質。 再來是四顆蛋，是 28 公克的蛋白質。</span></p><h3 class="chap" data-sec="5" data-start="74" id="ch4">一盎司約 28 公克，但裡面平均只有 7 到 8 公克蛋白質<button aria-label="從 01:14 開始播放" class="spk spk-ch" data-end="107" data-sec="5" data-start="74" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-5">⬆ 回目錄</a>　<a href="#kpi1">⬆ 回 重點</a></span></h3><p class="bp para" data-end="107" data-sec="5" data-start="74" id="p5"><button aria-label="從 01:14 開始播放" class="spk spk-p" data-end="107" data-start="74" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="74" title="跳到影片這個時間" type="button">01:14</button><span class="en" lang="en">Okay, so generally speaking, one ounce of any of these protein weighs about 28 grams, but it has on average about between 7 to 8 grams of protein in that total amount. So you can see that they're not the same. Did you get that? So I just wanted to kind of really clarify this one point. So this amount is not the actual protein in their product — it's the amount of that meat or fish or egg, okay?</span><span class="zh">好，一般來說，以上任何一種蛋白質食物，一盎司大約重 28 公克， 但裡面平均大約只有 7 到 8 公克的蛋白質。 所以你可以看到，這兩個不是同一件事。聽懂了嗎？ 我只是想把這一個點講得非常清楚。 所以這個份量，不是食物裡實際的蛋白質含量—— 而是那塊肉、魚或蛋的重量，好嗎？</span></p><h2 class="kph" id="kpH2">重點 3：需要多少，因人而異</h2><h3 class="chap" data-sec="6" data-start="107" id="ch5">到底需要多少蛋白質？因人而異，建議自己試驗<button aria-label="從 01:47 開始播放" class="spk spk-ch" data-sec="6" data-start="107" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button> <span class="back"><a href="#toc-sec-6">⬆ 回目錄</a>　<a href="#kpi2">⬆ 回 重點</a></span></h3><p class="bp para" data-end="142" data-sec="6" data-start="107" id="p6"><button aria-label="從 01:47 開始播放" class="spk spk-p" data-end="142" data-start="107" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="107" title="跳到影片這個時間" type="button">01:47</button><span class="en" lang="en">So the last thing people want to know is how much protein do you need. That varies depending on your metabolism, your size, your age, how much stress that you're going through, how many body problems you have, your ability to digest that protein. I would recommend experimenting, okay? So in one meal you just do three ounces, see how you feel. Next meal you do six ounces, see how you feel. Sometimes people need a little bit more. On average I find that I need about four ounces of protein per meal to feel really really good.</span><span class="zh">最後大家想知道的是：你到底需要多少蛋白質。 這會因人而異，取決於你的代謝、體型、年齡， 你正在承受多少壓力、身上有多少問題， 還有你消化蛋白質的能力。 我會建議你自己試試看，好嗎？ 這一餐就吃三盎司，看看自己的感覺。 下一餐吃六盎司，再看看感覺如何。 有時候，有些人需要再多一點。 平均來說，我發現自己每餐大約要四盎司蛋白質，才會覺得非常好。</span></p><p class="bp para" data-sec="6" data-start="142" id="p7"><button aria-label="從 02:22 開始播放" class="spk spk-p" data-start="142" title="從這裡開始播放" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path d="M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><button class="ts tsbtn" data-start="142" title="跳到影片這個時間" type="button">02:22</button><span class="en" lang="en">And I'm talking about energy, strength, endurance, that type of thing. All right, thanks for watching. If you're liking this content, please subscribe now and I will actually keep you updated on future videos.</span><span class="zh">我指的是精力、力氣、耐力，這類的感覺。 好，謝謝收看。 如果你喜歡這些內容，請現在就訂閱，我會持續讓你收到之後的新影片。</span></p>
+</section>
+<section class="refs"><div class="refhead"><h2 id="refs">參考資料總整理 <span class="back"><a href="#toc-refs">⬆ 回目錄</a></span></h2>
+<p class="note">共 1 筆：已核實 1 筆（本次以 PubMed 或出版者頁面逐筆確認），未能確認 0 筆。影片本身沒有點名任何研究；下面列出的相關研究，是整理時另外查核補上的參考資料。</p></div>
+<div class="ref" id="r-src"><div class="rst ok"><span class="fnl">來源</span>・已核實・原影片</div><div class="fen">Dr. Eric Berg DC — "Protein On Keto Diet Clarified - Dr.Berg" (YouTube, 2018-11-11 上傳)</div><div>Dr. Berg 原影片。本整理稿的中文內容取自本頻道的中文配音稿，英文內容取自原片英文字幕；兩者逐句對齊，時間碼與「中文配音＋無字幕版」（https://youtu.be/wsC6pQ6pnf0）一致。</div><div class="rl">原影片：<a href="https://www.youtube.com/watch?v=yA8-dsGexyk" rel="noopener" target="_blank">https://www.youtube.com/watch?v=yA8-dsGexyk</a></div><div class="rl">中文配音＋無字幕版：<a href="https://youtu.be/wsC6pQ6pnf0" rel="noopener" target="_blank">https://youtu.be/wsC6pQ6pnf0</a></div></div>
+<h3>未能確認出處的內容</h3><ul class="um"><li>影片列出的各食物蛋白質含量，是講者給的數字，整理時沒有逐一對照食品成分資料庫。換算：一盎司約 28 公克，三到六盎司約 85 到 170 公克。</li></ul>
+<p class="back-end"><a href="#toc-refs">⬆ 回目錄</a></p>
+<div class="endblk"><p class="end">整理分享，歡迎傳給需要的親友 😊</p>
+<p class="share"><span class="epgrp"><span class="stitle">健康生酮入門 1｜Dr. Berg：健康生酮飲食入門：間歇性斷食與燃脂 | 第一期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e1.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1OcoNv5aQvX_6K2y9kyMLDi9wERrw473S/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1OcoNv5aQvX_6K2y9kyMLDi9wERrw473S/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/18G7Hx10hvZ0Ycor2SPf_0ieEcP8_z9bQ/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/18G7Hx10hvZ0Ycor2SPf_0ieEcP8_z9bQ/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 2｜Dr. Berg：健康生酮第二步：該吃什麼 | 第二期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e2.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/18hJok1G6-1PyAy5SoGPDAimLzTH0U3Cn/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/18hJok1G6-1PyAy5SoGPDAimLzTH0U3Cn/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/16_iTbUDq4Fg3cfsLTVMqaueAZvMz7wZx/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/16_iTbUDq4Fg3cfsLTVMqaueAZvMz7wZx/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 3｜Dr. Berg：什麼是酮症？ | 第三期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e3.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1sAqFDJvMitLFZKa27Viz7GstIO12WRrG/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1sAqFDJvMitLFZKa27Viz7GstIO12WRrG/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1lAS0bOKwMH1nQwvI8fMAWQkGkCvAhj7Q/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1lAS0bOKwMH1nQwvI8fMAWQkGkCvAhj7Q/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 4｜Dr. Berg：間歇性斷食其實很簡單 | 第四期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e4.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1gteGiE5gsV9RfcAh00GL2nm603xFN8s-/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1gteGiE5gsV9RfcAh00GL2nm603xFN8s-/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1KPxPJ874X8FVvGgGlEFTc-8WZT3Rnn8O/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1KPxPJ874X8FVvGgGlEFTc-8WZT3Rnn8O/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 5｜Dr. Berg：生酮與間歇性斷食：給初學者的完整總覽 | 第五期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e5.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1Ihi9E7BH6aVIl2GQeAL-3lfjRzToqIpy/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1Ihi9E7BH6aVIl2GQeAL-3lfjRzToqIpy/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1cAb9XYWzekC2M0HtDTar9uq9sOfoyQHc/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1cAb9XYWzekC2M0HtDTar9uq9sOfoyQHc/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 6｜Dr. Berg：讓胰島素飆高的十三件事 | 第六期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e6.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1gKMdhLrrLBvuRM8U6xGdpVE_LrInYw6L/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1gKMdhLrrLBvuRM8U6xGdpVE_LrInYw6L/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1IyoF3_UDdzztcJOW_nSdJ5bgeRrP0ulb/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1IyoF3_UDdzztcJOW_nSdJ5bgeRrP0ulb/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 7｜Dr. Berg：生酮該吃多少蛋白質，一次講清楚 | 第七期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e7.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1fChoQ1Y3U9iGezDMhHw6Gg4tJXQm5TsE/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1fChoQ1Y3U9iGezDMhHw6Gg4tJXQm5TsE/view?usp=sharing</span></a>（目前）<br/><a href="https://drive.google.com/file/d/1BpLNoyy0DgxqcLdOHP0o-78G37SP42Y9/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1BpLNoyy0DgxqcLdOHP0o-78G37SP42Y9/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 8｜Dr. Berg：好脂肪對上壞脂肪 | 第八期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e8.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1GmvQ6MwzVgoEPHOpyk6KHM1XbT2CoWkE/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1GmvQ6MwzVgoEPHOpyk6KHM1XbT2CoWkE/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1FfbSHyzyWgKidlgb-qGrtsq8hxqnbWqK/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1FfbSHyzyWgKidlgb-qGrtsq8hxqnbWqK/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 9｜Dr. Berg：生酮脂肪怎樣才算太多？ | 第九期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e9.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1mIe9WrStyxYS9P7ta-UR73ULQHOeIgfN/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1mIe9WrStyxYS9P7ta-UR73ULQHOeIgfN/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1FlMhytVsnbvmOLT647GZyyOuGd2yP1ds/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1FlMhytVsnbvmOLT647GZyyOuGd2yP1ds/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮入門 10｜Dr. Berg：生酮飲食食物清單：速查表 | 第十期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e10.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1-iz0gwVv-v9WXdO74v2q_lv9nLDnDBnp/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1-iz0gwVv-v9WXdO74v2q_lv9nLDnDBnp/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1zBXImD2xEPczxKplaR_yX4lxuQrK5bqA/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1zBXImD2xEPczxKplaR_yX4lxuQrK5bqA/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮新手指南 3｜Dr. Berg：健康生酮與間歇性斷食最好用的技巧 | 第十一期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e11.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1cy7pJI69IpFMKSxA1H50nISqjezYtuK1/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1cy7pJI69IpFMKSxA1H50nISqjezYtuK1/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1gE7sWZaLduiBQLK8Py-pZI8i50-3qFQr/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1gE7sWZaLduiBQLK8Py-pZI8i50-3qFQr/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮新手指南 4｜Dr. Berg：不必檢測就能看出已進入酮症的九個清楚跡象 | 第十二期</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e12.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1JdzBvyPMcYWZ9ULxlWhGB8cb5rKaRa99/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1JdzBvyPMcYWZ9ULxlWhGB8cb5rKaRa99/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1kmn6EGmXCQrKz-cnlKMEQR4v7rtrL_b4/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1kmn6EGmXCQrKz-cnlKMEQR4v7rtrL_b4/view?usp=sharing</span></a></span><span class="epgrp"><span class="stitle">健康生酮新手指南 5｜Dr. Berg：你應該做健康生酮的另一個理由 | 第十三期（收官篇）</span><br/><span class="webl"><a href="https://changding10.github.io/drberg/s1e13.html" rel="noopener" target="_blank">🌐 整理稿網頁版</a></span><br/><a href="https://drive.google.com/file/d/1G3jG3GWLE-kgQLgMLoTNWGks0bW5-A0M/view?usp=sharing" rel="noopener" target="_blank">📱 手機版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1G3jG3GWLE-kgQLgMLoTNWGks0bW5-A0M/view?usp=sharing</span></a><br/><a href="https://drive.google.com/file/d/1prFpTfHCri_991WeFxHjbFF6y7VelVs5/view?usp=sharing" rel="noopener" target="_blank">💻 電腦版 PDF 分享連結：<span class="su">https://drive.google.com/file/d/1prFpTfHCri_991WeFxHjbFF6y7VelVs5/view?usp=sharing</span></a></span></p></div>
+</section>
+<p class="back-end"><a href="index.html#s1">⬆ 回總覽</a></p>
+</main>
+<script>window.EP={"vid": "wsC6pQ6pnf0", "chapters": [{"sec": 1, "id": "ch0", "start": 1, "title": "開場：澄清一個一直出現的困惑", "end": 12}, {"sec": 2, "id": "ch1", "start": 12, "title": "問題：三到六盎司，是食物的重量還是裡面的蛋白質含量？", "end": 29}, {"sec": 3, "id": "ch2", "start": 29, "title": "答案：指整份食物的實際重量", "end": 41}, {"sec": 4, "id": "ch3", "start": 41, "title": "舉例：同樣六盎司，雞肉、牛排、羊肉、豬肉、鮭魚、龍蝦與四顆蛋的蛋白質含量", "end": 74}, {"sec": 5, "id": "ch4", "start": 74, "title": "一盎司約 28 公克，但裡面平均只有 7 到 8 公克蛋白質", "end": 107}, {"sec": 6, "id": "ch5", "start": 107, "title": "到底需要多少蛋白質？因人而異，建議自己試驗", "end": null}], "paras": [{"id": "p1", "start": 1, "end": 12, "sec": 1}, {"id": "p2", "start": 12, "end": 29, "sec": 2}, {"id": "p3", "start": 29, "end": 41, "sec": 3}, {"id": "p4", "start": 41, "end": 74, "sec": 4}, {"id": "p5", "start": 74, "end": 107, "sec": 5}, {"id": "p6", "start": 107, "end": 142, "sec": 6}, {"id": "p7", "start": 142, "end": null, "sec": 6}], "duration": 165, "next": "s1e8.html", "series": 1, "label": "第七期"};</script>
+<script>
+(function(){
+  var D = window.EP;
+  var player = null, ready = false, pending = null;
+  var mode = 'cont';            // 'cont' = 連續播放到影片結束, 'stop' = 播完本段停
+  var stopAt = null, activeBtn = null, curPara = null, curChap = null;
+  var shell = document.querySelector('.player-shell');
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  function fmt(t){ t = Math.max(0, Math.floor(t||0)); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return (h? h+':'+('0'+m).slice(-2) : ('0'+m).slice(-2)) + ':' + ('0'+s).slice(-2); }
+
+  // sticky height -> scroll margin
+  function setStick(){ if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  window.addEventListener('resize', setStick);
+
+  // font size
+  var fs = parseInt(ls('hw_fs') || '18', 10);
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); setStick(); }
+  applyFs();
+  $('#fsMinus').onclick = function(){ fs = Math.max(14, fs - 1); ls('hw_fs', fs); applyFs(); };
+  $('#fsPlus').onclick = function(){ fs = Math.min(26, fs + 1); ls('hw_fs', fs); applyFs(); };
+
+  // mini / large
+  function applySize(sz){ shell.classList.toggle('mini', sz === 'mini'); $('#sizeToggle').textContent = sz === 'mini' ? '🔲 大畫面' : '🔳 小畫面'; ls('hw_size', sz); setTimeout(setStick, 30); }
+  applySize(ls('hw_size') || (window.innerWidth < 800 ? 'mini' : 'large'));
+  $('#sizeToggle').onclick = function(){ applySize(shell.classList.contains('mini') ? 'large' : 'mini'); };
+
+  // tip
+  var tip = $('#tip');
+  if (ls('hw_tip') === '0') tip.style.display = 'none';
+  $('#tipClose').onclick = function(){ tip.style.display = 'none'; ls('hw_tip', '0'); setStick(); };
+
+  // mode
+  mode = ls('hw_mode') || 'cont';
+  function applyMode(){ $all('.seg [data-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode); }); }
+  applyMode();
+  $all('.seg [data-mode]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-mode'); ls('hw_mode', mode); applyMode();
+      if (mode === 'stop' && activeBtn) stopAt = endFor(activeBtn); else if (mode === 'cont') stopAt = null; updateNow(); }; });
+
+  function endFor(btn){
+    if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
+    var st = parseFloat(btn.getAttribute('data-start'));
+    var nxt = null;
+    D.paras.forEach(function(p){ if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    return nxt;
+  }
+  function chapOf(t){ var c = null; D.chapters.forEach(function(ch){ if (t + 0.75 >= ch.start || ch.sec === 1) c = ch; }); return c; }
+  function paraOf(t){ var c = null; D.paras.forEach(function(p){ if (t + 0.75 >= p.start) c = p; }); return c; }
+
+  function highlight(t){
+    var p = paraOf(t), c = chapOf(t);
+    var pe = p ? document.getElementById(p.id) : null;
+    if (pe !== curPara){ if (curPara) curPara.classList.remove('playing'); if (pe) pe.classList.add('playing'); curPara = pe; }
+    var ce = c ? document.getElementById(c.id) : null;
+    if (ce !== curChap){ if (curChap) curChap.classList.remove('playing'); if (ce) ce.classList.add('playing'); curChap = ce; }
+    var ms = $('#miniChap'); if (ms && c) ms.textContent = '第 ' + c.sec + ' 段：' + c.title;
+  }
+  function updateNow(msg){
+    var el = $('#now'); if (!el) return;
+    if (msg){ el.innerHTML = msg; return; }
+    var t = (ready && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var c = chapOf(t);
+    var m = mode === 'stop' ? '播完本段停' : '連續播放到影片結束';
+    el.innerHTML = (c ? '目前：<b>第 ' + c.sec + ' 段</b>　' : '') + fmt(t) + '　｜　模式：' + m + (mode === 'stop' && stopAt ? '（到 ' + fmt(stopAt) + ' 停）' : '');
+  }
+
+  function doSeek(sec, play){
+    if (!ready){ pending = {sec: sec, play: play}; return; }
+    player.seekTo(sec, true);
+    if (play) player.playVideo();
+  }
+  function playFrom(btn){
+    var st = parseFloat(btn.getAttribute('data-start')) || 0;
+    activeBtn = btn;
+    stopAt = (mode === 'stop') ? endFor(btn) : null;
+    $('#ended').classList.remove('show');
+    doSeek(st, true);
+    highlight(st);
+    updateNow();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-start]') : null;
+    if (!b) return;
+    e.preventDefault();
+    playFrom(b);
+  });
+  // footnote back links / internal anchors: nothing special needed
+
+  var timer = null;
+  var inTick = false;
+  function tick(){
+    if (!ready || inTick) return;
+    inTick = true; try { tickBody(); } finally { inTick = false; }
+  }
+  function tickBody(){
+    if (!ready) return;
+    var t = player.getCurrentTime();
+    highlight(t);
+    if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15){
+      var at = stopAt; stopAt = null;   // clear first: pauseVideo fires onStateChange -> tick again
+      player.pauseVideo();
+      updateNow('本段播完，已在 <b>' + fmt(at) + '</b> 暫停。點下一段的 🔊 繼續，或切換為「連續播放到影片結束」。');
+      return;
+    }
+    updateNow();
+  }
+  function startPoll(){ if (!timer) timer = setInterval(tick, 250); }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } if (!inTick) tick(); }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('player', {
+      videoId: D.vid,
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin && location.origin !== 'null' ? location.origin : undefined },
+      events: {
+        onReady: function(){ ready = true; setStick(); handleParams(); if (pending){ doSeek(pending.sec, pending.play); pending = null; } updateNow(); },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.PLAYING) startPoll();
+          else stopPoll();
+          if (ev.data === YT.PlayerState.ENDED) onEnded();
+        },
+        onError: function(ev){ updateNow('影片暫時無法在這裡播放（代碼 ' + ev.data + '），可點上方「▶ YouTube 原片」觀看。'); }
+      }
+    });
+  };
+  function onEnded(){
+    var box = $('#ended'); box.classList.add('show');
+    if (D.next && $('#autoNext') && $('#autoNext').checked){ location.href = D.next; }
+  }
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setTimeout(function(){ if (!ready) updateNow('播放器載入中…若一直沒有出現，請確認網路，或改用 Chrome／Safari 開啟。'); }, 8000);
+
+  function scrollToEl(el){ if (!el) return; var top = el.getBoundingClientRect().top + window.pageYOffset - (shell ? shell.offsetHeight : 0) - 8; window.scrollTo({top: top, behavior: 'smooth'}); }
+  var paramsHandled = false;
+  function handleParams(){
+    if (paramsHandled) return; paramsHandled = true;
+    var q = new URLSearchParams(location.search);
+    var hash = location.hash || '';
+    var sec = q.get('sec'), t = q.get('t');
+    var m = hash.match(/^#sec=?(\d+)$/); if (!sec && m) sec = m[1];
+    m = hash.match(/^#t=?(\d+)$/); if (t === null && m) t = m[1];
+    if (sec !== null && sec !== undefined && sec !== ''){
+      var n = parseInt(sec, 10);
+      var ch = D.chapters.filter(function(c){ return c.sec === n; })[0];
+      if (ch){
+        var el = document.getElementById(ch.id);
+        setTimeout(function(){ scrollToEl(el); }, 60);
+        highlight(ch.start);
+        var btn = el ? el.querySelector('button.spk-ch') : null;
+        activeBtn = btn; stopAt = (mode === 'stop' && btn) ? endFor(btn) : null;
+        doSeek(ch.start, q.get('play') !== '0');
+      }
+    } else if (t !== null && t !== undefined && t !== ''){
+      var ts = parseFloat(t) || 0;
+      highlight(ts);
+      var p = paraOf(ts);
+      setTimeout(function(){ scrollToEl(p ? document.getElementById(p.id) : null); }, 60);
+      doSeek(ts, q.get('play') !== '0');
+    }
+  }
+  window.addEventListener('load', setStick);
+  setStick();
+})();
+</script>
+</body></html>
