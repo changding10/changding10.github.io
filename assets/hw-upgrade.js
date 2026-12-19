@@ -185,7 +185,17 @@
     renderAutoFollowBtn();
   }
   window.addEventListener('wheel', onManualScrollIntent, { passive: true });
-  window.addEventListener('touchmove', onManualScrollIntent, { passive: true });
+  // Only a real vertical finger swipe (> 18px) counts as manual scrolling; tiny taps/jitter while holding the phone are ignored
+  var touchStartY = null;
+  window.addEventListener('touchstart', function (ev) {
+    touchStartY = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : null;
+  }, { passive: true });
+  window.addEventListener('touchmove', function (ev) {
+    if (touchStartY === null || !ev.touches || !ev.touches[0]) return;
+    if (Math.abs(ev.touches[0].clientY - touchStartY) > 18) onManualScrollIntent();
+  }, { passive: true });
+  window.addEventListener('touchend', function () { touchStartY = null; }, { passive: true });
+  window.addEventListener('touchcancel', function () { touchStartY = null; }, { passive: true });
   window.addEventListener('keydown', function (ev) {
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || ev.key === 'PageDown' || ev.key === 'PageUp' || ev.key === ' ') {
       onManualScrollIntent();
@@ -395,9 +405,22 @@
           try { t = player.getCurrentTime() || 0; } catch (e) {}
           var state = -1;
           try { state = player.getPlayerState(); } catch (e) {}
-          var wasPlaying = (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING);
+          var wasPlaying = (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING || isPlaying);
           if (wasPlaying) player.loadVideoById({ videoId: vid, startSeconds: t });
           else player.cueVideoById({ videoId: vid, startSeconds: t });
+          // Keep the follow ticker alive across the version switch and re-sync highlight once the new video is in
+          startPoll();
+          lastTickTime = null;
+          [600, 1500].forEach(function (ms) {
+            setTimeout(function () {
+              if (!ready || !player) return;
+              startPoll();
+              var nt = t;
+              try { nt = player.getCurrentTime() || 0; } catch (e) {}
+              highlight(nt, true);
+              updateNow();
+            }, ms);
+          });
         }
       };
     });
@@ -674,9 +697,19 @@
     inTick = true;
     try { tickBody(); } finally { inTick = false; }
   }
+  var lastTickTime = null;
   function tickBody() {
-    if (!ready) return;
-    var t = player.getCurrentTime();
+    if (!ready || !player || typeof player.getCurrentTime !== 'function') return;
+    var st = -1;
+    try { st = player.getPlayerState ? player.getPlayerState() : -1; } catch (e) { st = -1; }
+    var t = 0;
+    try { t = player.getCurrentTime() || 0; } catch (e) { t = 0; }
+    // Derive playing state from the live player state (mobile onStateChange can be missed/delayed after buffering/seek/loadVideoById)
+    if (st === 1) isPlaying = true;
+    else if (st === 2 || st === 0) isPlaying = false;
+    // Playback progress also proves playback, even if YouTube mobile briefly reports an odd state
+    if (lastTickTime !== null && (t - lastTickTime) > 0.05 && st !== 2 && st !== 0) isPlaying = true;
+    lastTickTime = t;
     highlight(t, true);
     if (mode === 'stop' && stopAt !== null && t >= stopAt - 0.15) {
       var at = stopAt;
@@ -688,7 +721,8 @@
     updateNow();
   }
   function startPoll() { if (!timer) timer = setInterval(tick, 250); }
-  function stopPoll() { if (timer) { clearInterval(timer); timer = null; } if (!inTick) tick(); }
+  // GB-94: never stop the ticker on BUFFERING/CUED/odd states; it is lightweight and re-checks state itself
+  function stopPoll() { if (!inTick) tick(); }
 
   function onEnded() {
     var box = $('#ended');
@@ -715,15 +749,19 @@
       events: {
         onReady: function () {
           ready = true;
+          window.__hwPlayer = player;
+          startPoll();
           setStick();
           handleParams();
           if (pending) { doSeek(pending.sec, pending.play); pending = null; }
           updateNow();
         },
         onStateChange: function (ev) {
-          isPlaying = (ev.data === YT.PlayerState.PLAYING);
-          if (isPlaying) startPoll();
-          else stopPoll();
+          if (ev.data === YT.PlayerState.PLAYING) isPlaying = true;
+          else if (ev.data === YT.PlayerState.PAUSED || ev.data === YT.PlayerState.ENDED) isPlaying = false;
+          // BUFFERING (3) / CUED (5) / UNSTARTED (-1): leave isPlaying as-is; tickBody() re-derives it
+          if (ready) startPoll();
+          if (!inTick) tick();
           if (ev.data === YT.PlayerState.ENDED) onEnded();
         },
         onError: function (ev) {
@@ -731,6 +769,7 @@
         }
       }
     });
+    window.__hwPlayer = player;
   };
 
   if (window.YT && window.YT.Player) {
