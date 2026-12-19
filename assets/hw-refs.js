@@ -1,7 +1,7 @@
 /* Standalone 參考資料總整理 互動引擎 (hw-refs.js)
  * - Sticky YouTube IFrame API player
  * - Enlarge / shrink video toggle (for reading slides/charts)
- * - Multi-version switcher (中配無字/CC｜中配中字｜中配雙語｜英文原聲) preserving timestamp + localStorage hw_ver
+ * - Multi-version switcher (配音版本：中文無字/CC雙語｜中文中字｜中文雙語｜英文原聲) preserving timestamp + localStorage hw_ver
  * - Clickable timestamp buttons on each reference item
  * - Font size A-/A+ (shared hw_fs)
  */
@@ -10,9 +10,9 @@
   if (!D) return;
 
   var VER_ORDER = [
-    { key: 'nosub', label: '中配無字/CC' },
-    { key: 'zh',    label: '中配中字' },
-    { key: 'bi',    label: '中配雙語' },
+    { key: 'nosub', label: '中文無字/CC雙語' },
+    { key: 'zh',    label: '中文中字' },
+    { key: 'bi',    label: '中文雙語' },
     { key: 'en',    label: '英文原聲' }
   ];
 
@@ -107,7 +107,7 @@
       return;
     }
     verBar.hidden = false;
-    verBar.innerHTML = '<span class="ver-lbl">影片版本：</span>';
+    verBar.innerHTML = '<span class="ver-lbl">配音版本：</span>';
     verKeys.forEach(function (v) {
       var btn = document.createElement('button');
       btn.type = 'button';

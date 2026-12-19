@@ -3,16 +3,16 @@
  * 1. Step-by-step static auto-follow (aligns Chinese first line below sticky player; pauses on manual scroll; resumes on jump)
  * 2. Bilingual 「只看中文／英中對照」 toggle (localStorage persisted)
  * 3. Same-page series continuous playback (▶ 系列連續播放 via series_manifest.json + history.pushState + player.loadVideoById)
- * 4. In-player version switcher (中配無字/CC｜中配中字｜中配雙語｜英文原聲; preserves timestamp + play state + localStorage)
+ * 4. In-player version switcher (配音版本：中文無字/CC雙語｜中文中字｜中文雙語｜英文原聲; preserves timestamp + play state + localStorage)
  */
 (function () {
   var D = window.EP;
   if (!D) return;
 
   var VER_ORDER = [
-    { key: 'nosub', label: '中配無字/CC' },
-    { key: 'zh',    label: '中配中字' },
-    { key: 'bi',    label: '中配雙語' },
+    { key: 'nosub', label: '中文無字/CC雙語' },
+    { key: 'zh',    label: '中文中字' },
+    { key: 'bi',    label: '中文雙語' },
     { key: 'en',    label: '英文原聲' }
   ];
 
@@ -314,7 +314,7 @@
     })
     .catch(function () {});
 
-  // Feature 3: In-player version switcher (中配無字/CC｜中配中字｜中配雙語｜英文原聲)
+  // Feature 3: In-player version switcher (配音版本：中文無字/CC雙語｜中文中字｜中文雙語｜英文原聲)
   var verBar = null;
   function ensureVerBar() {
     if (!verBar) {
@@ -374,7 +374,7 @@
       return;
     }
     bar.hidden = false;
-    var html = '<span class="ver-lbl">版本：</span>';
+    var html = '<span class="ver-lbl">配音版本：</span>';
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
       var on = it.key === activeVerKey;
@@ -410,11 +410,25 @@
   renderVerBar();
 
   // Paragraph / chapter helpers
+  // Two data schemas: episode pages use {id, start, end}; original-interview pages use {i, s, e} with <p id="pN">
+  // and chapter headings <h3 id="chN"> (N = chapter sec) without an id in the data.
+  function pStart(p) { return (p && p.start != null) ? p.start : (p ? p.s : undefined); }
+  function pEnd(p) { return (p && p.end != null) ? p.end : (p ? p.e : undefined); }
+  function pId(p) {
+    if (!p) return null;
+    if (p.id) return p.id;
+    return (p.i != null) ? 'p' + p.i : null;
+  }
+  function chId(ch) {
+    if (!ch) return null;
+    if (ch.id) return ch.id;
+    return (ch.sec != null) ? 'ch' + ch.sec : null;
+  }
   function endFor(btn) {
     if (btn.hasAttribute('data-end')) return parseFloat(btn.getAttribute('data-end'));
     var st = parseFloat(btn.getAttribute('data-start'));
     var nxt = null;
-    D.paras.forEach(function (p) { if (p.start > st + 0.5 && (nxt === null || p.start < nxt)) nxt = p.start; });
+    D.paras.forEach(function (p) { var ps = pStart(p); if (ps > st + 0.5 && (nxt === null || ps < nxt)) nxt = ps; });
     return nxt;
   }
   function chapOf(t) {
@@ -424,7 +438,7 @@
   }
   function paraOf(t) {
     var c = null;
-    D.paras.forEach(function (p) { if (t + 0.75 >= p.start) c = p; });
+    D.paras.forEach(function (p) { if (t + 0.75 >= pStart(p)) c = p; });
     return c;
   }
 
@@ -442,7 +456,7 @@
 
   function highlight(t, allowFollow) {
     var p = paraOf(t), c = chapOf(t);
-    var pe = p ? document.getElementById(p.id) : null;
+    var pe = p ? document.getElementById(pId(p)) : null;
     var paraChanged = (pe !== curPara);
     if (paraChanged) {
       if (curPara) curPara.classList.remove('playing');
@@ -452,7 +466,7 @@
         scrollToPara(pe);
       }
     }
-    var ce = c ? document.getElementById(c.id) : null;
+    var ce = c ? document.getElementById(chId(c)) : null;
     if (ce !== curChap) {
       if (curChap) curChap.classList.remove('playing');
       if (ce) ce.classList.add('playing');
@@ -503,7 +517,7 @@
     var p = paraOf(t) || (D.paras && D.paras[0]);
     if (!p) return;
     highlight(t, false);
-    var el = document.getElementById(p.id);
+    var el = document.getElementById(pId(p));
     if (el) {
       scrollToPara(el);
       el.classList.remove('jump-flash');
@@ -744,7 +758,7 @@
       var n = parseInt(sec, 10);
       var ch = D.chapters.filter(function (c) { return c.sec === n; })[0];
       if (ch) {
-        var el = document.getElementById(ch.id);
+        var el = document.getElementById(chId(ch));
         setTimeout(function () { scrollToEl(el); }, 60);
         highlight(ch.start, false);
         var btn = el ? el.querySelector('button.spk-ch') : null;
@@ -756,10 +770,40 @@
       var ts = parseFloat(t) || 0;
       highlight(ts, false);
       var p = paraOf(ts);
-      setTimeout(function () { scrollToPara(p ? document.getElementById(p.id) : null); }, 60);
+      setTimeout(function () { scrollToPara(p ? document.getElementById(pId(p)) : null); }, 60);
       doSeek(ts, q.get('play') !== '0');
     }
   }
+
+  // Leaving fullscreen (e.g. iPad/iPhone video fullscreen): re-align to the paragraph being played
+  var wasFullscreen = false;
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || null; }
+  function onFullscreenChange() {
+    var fsNow = !!fsElement();
+    var exited = wasFullscreen && !fsNow;
+    wasFullscreen = fsNow;
+    if (!exited) return;
+    setStick();
+    setTimeout(function () {
+      setStick();
+      if (!ready || !player || typeof player.getCurrentTime !== 'function') return;
+      var t = 0;
+      try { t = player.getCurrentTime() || 0; } catch (e) { t = 0; }
+      if (!(isPlaying || t > 0)) return;
+      var p = paraOf(t);
+      var el = p ? document.getElementById(pId(p)) : null;
+      if (!el) return;
+      highlight(t, false);
+      if (autoFollow) { autoFollowPaused = false; renderAutoFollowBtn(); }
+      scrollToPara(el);
+    }, 150);
+  }
+  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange'].forEach(function (evt) {
+    document.addEventListener(evt, onFullscreenChange);
+  });
+  wasFullscreen = !!fsElement();
+  // iOS Safari plays video in native fullscreen; leaving it fires webkitendfullscreen on the <video>
+  document.addEventListener('webkitendfullscreen', function () { wasFullscreen = true; onFullscreenChange(); }, true);
 
   window.addEventListener('load', setStick);
   setStick();

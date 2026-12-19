@@ -15,7 +15,7 @@
 .utility .pdf-links a { white-space: nowrap; }
 .utility .sl { margin: 0 .1em; }
 
-/* 3. 播放器內版本切換列（中配無字/CC｜中配中字｜中配雙語｜英文原聲） */
+/* 3. 播放器內版本切換列（配音版本：中文無字/CC雙語｜中文中字｜中文雙語｜英文原聲） */
 .ver-bar {
   display: flex;
   flex-wrap: wrap;
