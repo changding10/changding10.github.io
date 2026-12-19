@@ -465,6 +465,99 @@
     return c;
   }
 
+
+  // GB-95: long-paragraph static page-flip (device/font adaptive; discrete jumps, never marquee)
+  var curParaPage = 0;
+  var curParaPageId = null;
+  function visibleBox(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    return r.height > 0 || r.width > 0;
+  }
+  function readAnchor(pe) {
+    var z = pe.querySelector('.zh') || pe.querySelector('.p-zh');
+    return (z && visibleBox(z)) ? z : pe;
+  }
+  function pageMetrics(pe) {
+    var anchor = readAnchor(pe);
+    var stickH = shell ? shell.offsetHeight : 0;
+    var viewH = Math.max(120, window.innerHeight - stickH - 16);
+    // Height of the active reading block: from the Chinese text top (bilingual pages) or paragraph top down to the paragraph bottom
+    var paraH = (anchor === pe) ? pe.offsetHeight : (pe.getBoundingClientRect().bottom - anchor.getBoundingClientRect().top);
+    var cs = getComputedStyle(anchor);
+    var lineH = parseFloat(cs.lineHeight);
+    if (!(lineH > 0)) lineH = (parseFloat(cs.fontSize) || 18) * 1.7;
+    var overlap = Math.min(48, Math.round(lineH * 1.15));
+    var stepH = Math.max(80, viewH - overlap);
+    var pages = 1;
+    if (paraH > viewH + 24) pages = Math.max(1, Math.ceil((paraH - overlap) / stepH));
+    return { anchor: anchor, stickH: stickH, viewH: viewH, paraH: paraH, stepH: stepH, pages: pages };
+  }
+  function paraEndTime(p, idx) {
+    var next = (idx >= 0 && idx + 1 < D.paras.length) ? D.paras[idx + 1] : null;
+    if (next) {
+      var ns = pStart(next);
+      if (ns != null) return ns;
+    }
+    var dur = 0;
+    try { dur = (player && typeof player.getDuration === 'function') ? (player.getDuration() || 0) : 0; } catch (e) { dur = 0; }
+    if (!(dur > 0)) dur = D.duration || 0;
+    var ps = pStart(p) || 0;
+    return dur > ps ? dur : ps + 60;
+  }
+  // Returns {idx, pages} for paragraph p at time t, measured live
+  function computeParaPage(pe, p, t) {
+    var m = pageMetrics(pe);
+    if (m.pages <= 1) return { idx: 0, pages: 1, m: m };
+    var idx = D.paras.indexOf(p);
+    var ps = pStart(p);
+    if (ps == null) ps = 0;
+    var pe2 = paraEndTime(p, idx);
+    if (!(pe2 > ps + 2)) return { idx: 0, pages: 1, m: m };
+    var prog = Math.max(0, Math.min(0.9999, (t - ps) / (pe2 - ps)));
+    return { idx: Math.min(m.pages - 1, Math.floor(prog * m.pages)), pages: m.pages, m: m };
+  }
+  function scrollToParaPage(pe, pageIdx, m) {
+    if (!pe) return;
+    if (!pageIdx) { scrollToPara(pe); curParaPageId = pe.id; return; }
+    m = m || pageMetrics(pe);
+    var baseTop = m.anchor.getBoundingClientRect().top + window.pageYOffset - m.stickH - 10;
+    var maxOffset = Math.max(0, m.paraH - m.viewH + 16);
+    var off = Math.min(maxOffset, pageIdx * m.stepH);
+    // Avoid leaving a text line half-hidden under the sticky player: if the line at the top edge is cut,
+    // start this page at that line's top (slightly less scroll, a bit more overlap).
+    var target = Math.max(0, baseTop + off);
+    var stickBottom = shell ? shell.getBoundingClientRect().bottom : 0;
+    var anchorDocTop = m.anchor.getBoundingClientRect().top + window.pageYOffset;
+    try {
+      var walker = document.createTreeWalker(pe, NodeFilter.SHOW_TEXT);
+      var node, best = null;
+      while ((node = walker.nextNode())) {
+        var par = node.parentElement;
+        if (!par || (par.closest && (par.closest('details') || par.closest('button') || par.closest('svg')))) continue;
+        var txt = node.textContent;
+        for (var i = 0; i < txt.length; i++) {
+          if (!txt.charAt(i).trim()) continue;
+          var rg = document.createRange();
+          rg.setStart(node, i);
+          rg.setEnd(node, i + 1);
+          var r = rg.getBoundingClientRect();
+          if (!r.height) continue;
+          var lt = r.top + window.pageYOffset, lb = r.bottom + window.pageYOffset;
+          if (lt < anchorDocTop - 2) continue; // bilingual: ignore English lines above the Chinese block
+          // line straddles the top edge of the reading area after scrolling to `target`
+          if (lt < target + stickBottom - 1 && lb > target + stickBottom + 1) {
+            if (best === null || lt < best) best = lt;
+          }
+        }
+      }
+      if (best !== null) target = Math.max(0, best - stickBottom - 6);
+    } catch (e) {}
+    programmaticScrollUntil = Date.now() + 850;
+    window.scrollTo({ top: target, behavior: 'smooth' });
+    curParaPageId = pe.id;
+  }
+
   function scrollToEl(el) {
     if (!el) return;
     programmaticScrollUntil = Date.now() + 850;
@@ -485,8 +578,17 @@
       if (curPara) curPara.classList.remove('playing');
       if (pe) pe.classList.add('playing');
       curPara = pe;
-      if (allowFollow && pe && autoFollow && !autoFollowPaused && isPlaying) {
-        scrollToPara(pe);
+      curParaPage = 0;
+    }
+    if (allowFollow && pe && autoFollow && !autoFollowPaused && isPlaying) {
+      // Long paragraph: flip to the next static page when playback progress crosses a page boundary
+      var pp = computeParaPage(pe, p, t);
+      if (paraChanged) {
+        curParaPage = pp.idx;
+        scrollToParaPage(pe, pp.idx, pp.m); // pageIdx 0 == scrollToPara (same as before)
+      } else if (pp.pages > 1 && (curParaPageId !== pe.id || pp.idx !== curParaPage)) {
+        curParaPage = pp.idx;
+        scrollToParaPage(pe, pp.idx, pp.m);
       }
     }
     var ce = c ? document.getElementById(chId(c)) : null;
@@ -542,7 +644,9 @@
     highlight(t, false);
     var el = document.getElementById(pId(p));
     if (el) {
-      scrollToPara(el);
+      var jp = computeParaPage(el, p, t);
+      curParaPage = jp.idx;
+      scrollToParaPage(el, jp.idx, jp.m);
       el.classList.remove('jump-flash');
       void el.offsetWidth;
       el.classList.add('jump-flash');
