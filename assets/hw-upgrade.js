@@ -829,6 +829,11 @@
   function stopPoll() { if (!inTick) tick(); }
 
   function onEnded() {
+    // GB-98: ignore premature ENDED reports (e.g. iPad Safari) while playback is far from the end
+    try {
+      var durE = player.getDuration() || 0, tE = player.getCurrentTime() || 0;
+      if (durE > 0 && tE < durE - 3) return;
+    } catch (e) {}
     var box = $('#ended');
     if (box) box.classList.add('show');
     var nextSlug = getNeighborSlug(1);
@@ -846,6 +851,7 @@
       height: '100%',
       playerVars: {
         playsinline: 1,
+        cc_load_policy: 0,
         rel: 0,
         modestbranding: 1,
         origin: (location.origin && location.origin !== 'null') ? location.origin : undefined
@@ -950,4 +956,195 @@
 
   window.addEventListener('load', setStick);
   setStick();
+})();
+
+/* GB-98: external player control bar + built-in CC suppression + ended-banner guard */
+(function () {
+  var RATES = [0.75, 1, 1.25, 1.5, 2];
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function P() { var p = window.__hwPlayer; return (p && typeof p.getPlayerState === 'function') ? p : null; }
+  function rateLabel(r) { return (r === 1 ? '1' : String(r)) + 'x'; }
+  var savedRate = parseFloat(lsGet('hw_rate'));
+  var curRate = RATES.indexOf(savedRate) >= 0 ? savedRate : 1;
+
+  // ---- ended banner guard ----
+  function endedGuard() {
+    var box = document.getElementById('ended');
+    var p = P();
+    if (!box || !p || !box.classList.contains('show')) return;
+    var st = -1, t = 0, d = 0;
+    try { st = p.getPlayerState(); } catch (e) {}
+    try { t = p.getCurrentTime() || 0; } catch (e) {}
+    try { d = p.getDuration() || 0; } catch (e) {}
+    if (st !== 0 || (d > 0 && t < d - 3)) box.classList.remove('show');
+  }
+
+  // ---- built-in CC suppression ----
+  function suppressCC() {
+    var p = P();
+    if (!p) return;
+    try { if (p.unloadModule) { p.unloadModule('captions'); p.unloadModule('cc'); } } catch (e) {}
+    try { if (p.setOption) { p.setOption('captions', 'track', {}); } } catch (e) {}
+  }
+  // YouTube may switch built-in captions on a few seconds after playback starts, so re-check for ~12 s only
+  function suppressCCSoon() { [800, 2500, 4500, 7000, 9500, 12000].forEach(function (ms) { setTimeout(suppressCC, ms); }); }
+  function applyRate() {
+    var p = P();
+    if (!p || !p.setPlaybackRate) return;
+    try { if (!p.getPlaybackRate || Math.abs(p.getPlaybackRate() - curRate) > 0.001) p.setPlaybackRate(curRate); } catch (e) {}
+  }
+
+  // ---- control bar ----
+  var bar = null, btnPlay = null, selRate = null;
+  function mkBtn(id, text, label) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.className = 'hw-ctl-btn'; b.textContent = text;
+    if (label) b.setAttribute('aria-label', label);
+    return b;
+  }
+  function buildBar() {
+    if (bar || !document.getElementById('player')) return;
+    var stage = document.querySelector('.stage');
+    if (!stage || !stage.parentNode) return;
+    bar = document.createElement('div');
+    bar.className = 'hw-ctl';
+    bar.id = 'hwCtl';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', '影片播放控制');
+    var back = mkBtn('hwCtlBack', '⏪ 10秒', '倒退 10 秒');
+    btnPlay = mkBtn('hwCtlPlay', '▶ 播放', '播放');
+    btnPlay.classList.add('hw-ctl-play');
+    var fwd = mkBtn('hwCtlFwd', '⏩ 10秒', '快轉 10 秒');
+    var rateWrap = document.createElement('label');
+    rateWrap.className = 'hw-ctl-rate';
+    rateWrap.innerHTML = '<span>倍速</span>';
+    selRate = document.createElement('select');
+    selRate.id = 'hwCtlRate';
+    selRate.setAttribute('aria-label', '播放倍速');
+    RATES.forEach(function (r) {
+      var o = document.createElement('option');
+      o.value = String(r); o.textContent = rateLabel(r);
+      if (r === curRate) o.selected = true;
+      selRate.appendChild(o);
+    });
+    rateWrap.appendChild(selRate);
+    var fs = mkBtn('hwCtlFs', '⛶ 全螢幕', '全螢幕');
+    bar.appendChild(back); bar.appendChild(btnPlay); bar.appendChild(fwd); bar.appendChild(rateWrap); bar.appendChild(fs);
+    stage.parentNode.insertBefore(bar, stage.nextSibling);
+
+    function seekBy(delta) {
+      var p = P(); if (!p) return;
+      var t = 0, d = 0;
+      try { t = p.getCurrentTime() || 0; } catch (e) {}
+      try { d = p.getDuration() || 0; } catch (e) {}
+      var nt = Math.max(0, t + delta);
+      if (d > 0 && nt > d - 0.5) nt = Math.max(0, d - 0.5);
+      try { p.seekTo(nt, true); } catch (e) {}
+      setTimeout(syncUI, 150);
+    }
+    back.onclick = function () { seekBy(-10); };
+    fwd.onclick = function () { seekBy(10); };
+    btnPlay.onclick = function () {
+      var p = P(); if (!p) return;
+      var st = -1;
+      try { st = p.getPlayerState(); } catch (e) {}
+      try {
+        if (st === 1 || st === 3) p.pauseVideo();
+        else { if (st === 0) { var d = 0; try { d = p.getDuration() || 0; } catch (e) {} var t = 0; try { t = p.getCurrentTime() || 0; } catch (e) {} if (d > 0 && t >= d - 1) p.seekTo(0, true); } p.playVideo(); }
+      } catch (e) {}
+      setTimeout(syncUI, 150);
+    };
+    selRate.onchange = function () {
+      var r = parseFloat(selRate.value);
+      if (RATES.indexOf(r) < 0) r = 1;
+      curRate = r;
+      lsSet('hw_rate', String(r));
+      applyRate();
+    };
+    fs.onclick = function () {
+      var doc = document;
+      var fsEl = doc.fullscreenElement || doc.webkitFullscreenElement || null;
+      if (fsEl) {
+        try { (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); } catch (e) {}
+        return;
+      }
+      var box = document.querySelector('.video-box') || document.getElementById('player');
+      var ifr = document.querySelector('#player iframe');
+      var target = box;
+      var req = target && (target.requestFullscreen || target.webkitRequestFullscreen);
+      var isIOS = /iP(hone|od|ad)/.test(navigator.platform || '') || /iPhone|iPad|iPod/.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      function fallbackLarge() {
+        try {
+          var shell = document.querySelector('.player-shell');
+          if (shell && shell.classList.contains('mini')) {
+            var st = document.getElementById('sizeToggle');
+            if (st) st.click();
+          }
+          if (shell && shell.scrollIntoView) shell.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        } catch (e) {}
+      }
+      if (!isIOS && req) {
+        try {
+          var rv = req.call(target);
+          if (rv && rv.catch) rv.catch(function () {
+            var r2 = ifr && (ifr.requestFullscreen || ifr.webkitRequestFullscreen);
+            if (r2) { try { var v2 = r2.call(ifr); if (v2 && v2.catch) v2.catch(fallbackLarge); } catch (e2) { fallbackLarge(); } }
+            else fallbackLarge();
+          });
+        } catch (e) { fallbackLarge(); }
+        return;
+      }
+      // iOS (or no Fullscreen API): enlarge to large view; native fullscreen stays on YouTube's own button
+      fallbackLarge();
+    };
+  }
+
+  var lastVid = null;
+  function syncUI() {
+    endedGuard();
+    if (!btnPlay) return;
+    var p = P();
+    var st = -1;
+    if (p) { try { st = p.getPlayerState(); } catch (e) {} }
+    var playing = (st === 1 || st === 3);
+    var txt = playing ? '⏸ 暫停' : '▶ 播放';
+    if (btnPlay.textContent !== txt) {
+      btnPlay.textContent = txt;
+      btnPlay.setAttribute('aria-label', playing ? '暫停' : '播放');
+      btnPlay.classList.toggle('on', playing);
+    }
+    if (p && p.getVideoData) {
+      // keep saved rate after version/episode switches (video id change), without fighting manual changes
+      var vid = null;
+      try { vid = (p.getVideoData() || {}).video_id || null; } catch (e) {}
+      if (vid && vid !== lastVid) { lastVid = vid; setTimeout(applyRate, 400); }
+    }
+  }
+
+  function init() {
+    buildBar();
+    // version pills & external subtitle pills: keep built-in CC from auto-showing on top
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('.ver-pill, .hw-srt-pill') : null;
+      if (t) suppressCCSoon();
+    }, true);
+    var tries = 0;
+    var wait = setInterval(function () {
+      tries++;
+      var p = P();
+      if (p && p.getPlayerState) {
+        clearInterval(wait);
+        applyRate();
+        suppressCCSoon();
+        try {
+          var ifr = document.querySelector('#player iframe');
+          if (ifr && !ifr.getAttribute('allowfullscreen')) ifr.setAttribute('allowfullscreen', '');
+        } catch (e) {}
+      } else if (tries > 80) clearInterval(wait);
+    }, 250);
+    setInterval(syncUI, 300);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
