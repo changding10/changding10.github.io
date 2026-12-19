@@ -241,6 +241,7 @@
 
   // Feature 2: Same-page series continuous playback (▶ 系列連續播放)
   seriesCont = ls('hw_series_cont') === '1';
+  try { if (new URLSearchParams(location.search).get('series') === '1') { seriesCont = true; ls('hw_series_cont', '1'); } } catch (e) {}
   var seriesBtn = null;
   if (controls) {
     seriesBtn = document.createElement('button');
@@ -254,7 +255,7 @@
     if (!seriesBtn) return;
     var hasSeries = hasMultipleInSeries();
     seriesBtn.hidden = !hasSeries;
-    seriesBtn.textContent = seriesCont ? '▶ 系列連續播放：開' : '▶ 系列連續播放';
+    seriesBtn.textContent = seriesCont ? '系列播放：開' : '系列播放';
     seriesBtn.classList.toggle('on', seriesCont);
     seriesBtn.setAttribute('aria-pressed', seriesCont ? 'true' : 'false');
     var chk = $('#autoNext');
@@ -980,15 +981,6 @@
     if (st !== 0 || (d > 0 && t < d - 3)) box.classList.remove('show');
   }
 
-  // ---- built-in CC suppression ----
-  function suppressCC() {
-    var p = P();
-    if (!p) return;
-    try { if (p.unloadModule) { p.unloadModule('captions'); p.unloadModule('cc'); } } catch (e) {}
-    try { if (p.setOption) { p.setOption('captions', 'track', {}); } } catch (e) {}
-  }
-  // YouTube may switch built-in captions on a few seconds after playback starts, so re-check for ~12 s only
-  function suppressCCSoon() { [800, 2500, 4500, 7000, 9500, 12000].forEach(function (ms) { setTimeout(suppressCC, ms); }); }
   function applyRate() {
     var p = P();
     if (!p || !p.setPlaybackRate) return;
@@ -1125,11 +1117,6 @@
 
   function init() {
     buildBar();
-    // version pills & external subtitle pills: keep built-in CC from auto-showing on top
-    document.addEventListener('click', function (ev) {
-      var t = ev.target && ev.target.closest ? ev.target.closest('.ver-pill, .hw-srt-pill') : null;
-      if (t) suppressCCSoon();
-    }, true);
     var tries = 0;
     var wait = setInterval(function () {
       tries++;
@@ -1137,7 +1124,6 @@
       if (p && p.getPlayerState) {
         clearInterval(wait);
         applyRate();
-        suppressCCSoon();
         try {
           var ifr = document.querySelector('#player iframe');
           if (ifr && !ifr.getAttribute('allowfullscreen')) ifr.setAttribute('allowfullscreen', '');
@@ -1147,4 +1133,135 @@
     setInterval(syncUI, 300);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  // GB-101 helpers (this block lives in the GB-98 control-bar scope)
+  function q(sel, r) { return (r || document).querySelector(sel); }
+  function qa(sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); }
+  function lsSet2(k, v) { if (v === undefined) return lsGet(k); lsSet(k, v); }
+  var shell = document.querySelector('.player-shell');
+  var controls = q('.controls');
+  function setStick() { if (shell) document.documentElement.style.setProperty('--stick', shell.offsetHeight + 'px'); }
+  var gb101Started = false;
+  // ---- GB-101: font label, merged control bar, collapse/expand ----
+  function addFsLabel() {
+    var minus = q('#fsMinus');
+    if (!minus || !minus.parentNode) return;
+    var fsEl = minus.parentNode;
+    if (fsEl.querySelector('.hw-fs-lbl')) return;
+    var lb = document.createElement('span');
+    lb.className = 'hw-fs-lbl';
+    lb.textContent = '可調文字大小 👉';
+    fsEl.insertBefore(lb, fsEl.firstChild);
+  }
+  addFsLabel();
+
+  var hwBar = null, foldRow = null, foldBtn = null, foldPlay = null;
+  function isPrev(el) { return /上一[期支]/.test(el.textContent || ''); }
+  function isNext(el) { return /下一[期支]/.test(el.textContent || ''); }
+  function relabelControls() {
+    if (!controls) return;
+    qa('.seg [data-mode]', controls).forEach(function (b) {
+      var m = b.getAttribute('data-mode');
+      if (m === 'stop' && b.textContent !== '只播這一段') b.textContent = '只播這一段';
+      if (m === 'cont' && b.textContent !== '播放到影片結束') b.textContent = '播放到影片結束';
+    });
+    qa('a, span.dis, span[style*="opacity"]', controls).forEach(function (el) {
+      var t = (el.textContent || '').trim();
+      if (/^下一期\s*⏭$/.test(t)) el.textContent = '⏭ 下一期';
+    });
+  }
+  function ensureFold() {
+    if (foldRow || !hwBar || !hwBar.parentNode) return;
+    foldRow = document.createElement('div');
+    foldRow.className = 'hw-fold';
+    foldRow.id = 'hwFold';
+    foldPlay = document.createElement('button');
+    foldPlay.type = 'button'; foldPlay.className = 'hw-fold-btn hw-fold-play'; foldPlay.textContent = '▶';
+    foldPlay.setAttribute('aria-label', '播放／暫停');
+    foldPlay.onclick = function () { var b = q('#hwCtlPlay'); if (b) b.click(); };
+    foldBtn = document.createElement('button');
+    foldBtn.type = 'button'; foldBtn.className = 'hw-fold-btn'; foldBtn.id = 'hwFoldBtn';
+    foldBtn.onclick = function () { applyCollapsed(!document.body.classList.contains('hw-collapsed')); };
+    foldRow.appendChild(foldPlay); foldRow.appendChild(foldBtn);
+    hwBar.parentNode.insertBefore(foldRow, hwBar);
+    applyCollapsed(lsSet2('hw_ctl_collapsed') === '1');
+    setInterval(function () {
+      var b = q('#hwCtlPlay');
+      if (b && foldPlay) { var t = /暫停/.test(b.textContent) ? '⏸' : '▶'; if (foldPlay.textContent !== t) foldPlay.textContent = t; }
+    }, 400);
+  }
+  function applyCollapsed(c) {
+    document.body.classList.toggle('hw-collapsed', !!c);
+    if (foldBtn) {
+      foldBtn.textContent = c ? '▼ 展開控制' : '▲ 收合控制';
+      foldBtn.setAttribute('aria-expanded', c ? 'false' : 'true');
+    }
+    lsSet2('hw_ctl_collapsed', c ? '1' : '0');
+    setStick();
+    setTimeout(setStick, 60);
+  }
+  function layoutControls() {
+    var hwCtl = q('#hwCtl');
+    if (!shell) return;
+    if (!hwBar) {
+      hwBar = document.createElement('div');
+      hwBar.id = 'hwBar';
+      var anchorEl = hwCtl || controls;
+      if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(hwBar, anchorEl);
+      else return;
+    }
+    if (hwCtl && hwCtl.parentNode !== hwBar) hwBar.appendChild(hwCtl);
+    if (controls && controls.parentNode !== hwBar) hwBar.appendChild(controls);
+    relabelControls();
+    var seq = [];
+    function push(el) { if (el && seq.indexOf(el) < 0) seq.push(el); }
+    push(q('#hwCtlBack')); push(q('#hwCtlPlay')); push(q('#hwCtlFwd'));
+    if (hwCtl) push(q('.hw-ctl-rate'));
+    push(q('#sizeToggle'));
+    push(q('#hwCtlFs'));
+    push(q('#jumpNow') || q('#jumpCur'));
+    push(q('#autoFollowBtn'));
+    qa('#hwBar button').forEach(function (b) {
+      if (/只看中文|英中對照/.test(b.textContent || '') && b.id !== 'autoFollowBtn') push(b);
+    });
+    qa('[data-mode]').forEach(push);
+    push(q('#seriesContBtn'));
+    var navs = qa('#hwBar a, #hwBar span.dis, #hwBar span[style*="opacity"]').filter(function (el) { return isPrev(el) || isNext(el); });
+    navs.filter(isPrev).forEach(push);
+    navs.filter(function (el) { return !isPrev(el); }).forEach(push);
+    // keep any unexpected leftovers at the end, in their current order
+    Array.prototype.slice.call(hwBar.children).forEach(function (ch) {
+      if (ch === hwCtl || ch === controls) {
+        Array.prototype.slice.call(ch.children).forEach(function (g) { if (g.classList.contains('seg')) Array.prototype.slice.call(g.children).forEach(push); else push(g); });
+      } else if (ch.classList.contains('seg')) Array.prototype.slice.call(ch.children).forEach(push);
+      else push(ch);
+    });
+    seq.forEach(function (el) { hwBar.appendChild(el); });
+    if (hwCtl) hwBar.insertBefore(hwCtl, hwBar.firstChild);
+    if (controls) hwBar.insertBefore(controls, hwCtl ? hwCtl.nextSibling : hwBar.firstChild);
+    // empty seg wrappers no longer needed visually (display:contents); leave in place
+    ensureFold();
+    setTimeout(setStick, 30);
+  }
+  function gb101Start() {
+  if (gb101Started) { if (hwBar) layoutControls(); return; }
+  gb101Started = true;
+  layoutControls();
+  if (hwBar && window.MutationObserver) {
+    var hwMO = new MutationObserver(function () {
+      var stray = false;
+      if (controls && controls.parentNode !== hwBar) stray = true;
+      if (controls) Array.prototype.slice.call(controls.children).forEach(function (ch) { if (!(ch.classList && ch.classList.contains('seg'))) stray = true; });
+      var hc = q('#hwCtl'); if (hc && hc.parentNode !== hwBar) stray = true;
+      ['hwCtlBack', 'sizeToggle', 'seriesContBtn', 'autoFollowBtn'].forEach(function (id) {
+        var el = document.getElementById(id); if (el && el.parentNode !== hwBar) stray = true;
+      });
+      if (stray) { hwMO.disconnect(); layoutControls(); hwMO.observe(shell || document.body, { childList: true, subtree: true }); }
+      addFsLabel();
+    });
+    hwMO.observe(shell || document.body, { childList: true, subtree: true });
+  }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(gb101Start, 0); }); else setTimeout(gb101Start, 0);
+  window.addEventListener('load', function () { setTimeout(gb101Start, 300); });
 })();

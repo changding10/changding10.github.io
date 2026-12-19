@@ -1,15 +1,15 @@
 /* Web-side SRT Subtitle Overlay Engine (hw-srt.js)
  * Syncs local cues JSON to YouTube IFrame API player.getCurrentTime() for BOTH Chinese dub & original English YouTube video.
- * Modes: off (無字) | zh (中字) | bi (雙語), persisted in localStorage 'hw_srt_mode'.
+ * Modes: off (無字) | zh (中字) | bi (雙語), persisted in localStorage 'hw_srt_mode_v2' (default off / 無字).
  * GB-94: never revert to the idle "press play" prompt once playback has started; hold the previous cue through gaps.
  */
 (function () {
   var D = window.EP;
   if (!D) return;
   var cues = Array.isArray(window.HW_SRT_CUES) ? window.HW_SRT_CUES : [];
-  var mode = 'zh';
+  var mode = 'off';
   try {
-    var saved = localStorage.getItem('hw_srt_mode');
+    var saved = localStorage.getItem('hw_srt_mode_v2');
     if (saved === 'off' || saved === 'zh' || saved === 'bi') mode = saved;
   } catch (e) {}
 
@@ -89,6 +89,7 @@
   function renderTime(t, opts) {
     if (mode === 'off') {
       box.hidden = true;
+      setTimeout(setStick, 30);
       return;
     }
     box.hidden = false;
@@ -129,7 +130,7 @@
   function applyMode(m) {
     mode = m;
     lastKey = '';
-    try { localStorage.setItem('hw_srt_mode', m); } catch (e) {}
+    try { localStorage.setItem('hw_srt_mode_v2', m); } catch (e) {}
     pills.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-srt') === m); });
     var t = 0;
     try {
